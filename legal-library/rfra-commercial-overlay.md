@@ -87,10 +87,7 @@ State RFRA map; federal RFRA business docket post-2014; *Little Sisters* as a fo
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The closely held corporation is more equal than the *Smith* individual.
-- **Rule 18 (Authority: chosen or imposed?).** The mandate is imposed on the analog firm and lifted for the RFRA person.
-- **Rule 22 (Legalism as Idol).** "Person" in RFRA becomes the law of the mandate.
-- **Rule 33 (Dominion: stewardship or ownership).** Religious language as ownership of a commercial exemption.
-- **Rule 38 (Consequences: natural or artificial).** Who is burdened is an artificial function of claimant class.
+- **Rule 5 (Impartiality and Status).** The closely held corporation is more equal than the *Smith* individual, and the mandate is lifted for the RFRA person but not for the analog firm.
+- **Rule 17 (Truthfulness and Concealment).** RFRA was written against the *Smith* result; in the headline case its religious language serves a commercial exemption.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

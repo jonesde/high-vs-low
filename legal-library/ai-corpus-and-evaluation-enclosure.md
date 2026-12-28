@@ -93,10 +93,8 @@ Fair-use holdings if and when they land; systematic ToS snapshots of anti-benchm
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 4 (Machiavellianism vs Compassion).** The first crawl is treated as fact; the second is treated as theft.
-- **Rule 22 (Legalism as Idol).** ToS paragraphs become the law of measurement.
-- **Rule 33 (Dominion: stewardship or ownership).** Incumbents claim the training commons as a private estate.
-- **Rule 40 (Safeguards: principled or procedural).** Fair use and *Van Buren* are hedges. Contract fills them.
-- **Rule 42 (Production: distributed or centralized).** Independent labs are distributed production. Corpus-plus-ToS centralizes who may learn.
+- **Rule 5 (Impartiality and Status).** The first crawl is treated as fact; the second is treated as theft.
+- **Rule 23 (Knowledge and Speech).** ToS paragraphs decide who may learn from the models and who may measure them.
+- **Rule 42 (Production, Wealth, and Power).** Independent labs are distributed production. Incumbents claim the training commons as a private estate.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

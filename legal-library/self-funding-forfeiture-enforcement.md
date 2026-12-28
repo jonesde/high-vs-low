@@ -78,9 +78,9 @@ Sharing receipts by year from DOJ AFMS; state opt-outs; 1984 vs. CAFRA volume.
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 15 (Response to loss: retake or expand).** Agencies take more than any victim's loss; the agency is the residual claimant.
-- **Rule 22 (Legalism as Idol).** *In rem* caption plus sharing rules are the operating budget.
-- **Rule 36 (Treatment of the Least).** Cash-carrying poor owners fund the raids.
-- **Rule 42 (Production: distributed or centralized).** Local policing becomes a node of a federal forfeiture economy.
+- **Rule 7 (Individual Domain).** Agencies take cash, cars, and real property, often without a conviction, and keep a share.
+- **Rule 13 (Treatment of the Other).** Cash-carrying poor owners are handled as the revenue that funds the raids.
+- **Rule 21 (Accountability of Power).** *In rem* caption plus sharing rules are the operating budget, so enforcement does not answer to a legislature for its money.
+- **Rule 42 (Production, Wealth, and Power).** Local policing becomes a node of a federal forfeiture economy.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

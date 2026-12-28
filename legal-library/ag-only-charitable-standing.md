@@ -87,9 +87,8 @@ charity, protected-complexes
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 7 (Individual Domain).** The analog beneficiary's claim is not a domain a court will hear.
-- **Rule 22 (Legalism as Idol).** "Indefinite beneficiary" becomes the law of no plaintiff.
-- **Rule 36 (Treatment of the Least).** The poor person the gift named is the least, and has no standing.
-- **Rule 40 (Safeguards: principled or procedural).** AG protection is a procedural hole that often does not fire.
+- **Rule 5 (Impartiality and Status).** A private trust's beneficiary can sue; the analog beneficiary of a charitable trust has no claim a court will hear.
+- **Rule 21 (Accountability of Power).** Trustees answer only to an AG who often does not act, and the poor person the gift named has no standing.
+- **Rule 22 (Law and Legalism).** A rule meant to protect the "indefinite beneficiary" becomes the law of no plaintiff.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

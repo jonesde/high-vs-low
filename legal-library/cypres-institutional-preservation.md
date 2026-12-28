@@ -84,9 +84,8 @@ UTC enactment map; sample cy-pres petitions (scholarships, hospitals, "impractic
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 15 (Response to loss: retake or expand).** Failed purpose does not restore; the sector expands its claim.
-- **Rule 22 (Legalism as Idol).** "As near as possible" becomes the law of the gift.
-- **Rule 33 (Dominion: stewardship or ownership).** Corpus as the sector's owned remainder.
-- **Rule 40 (Safeguards: principled or procedural).** AG notice is a procedural hole, not a hearing for the analog person.
+- **Rule 5 (Impartiality and Status).** A failed private trust goes back to the settlor; a failed charitable trust stays as the sector's owned remainder.
+- **Rule 21 (Accountability of Power).** AG notice is a procedural hole, not a hearing for the analog person.
+- **Rule 22 (Law and Legalism).** "As near as possible" becomes the law of the gift, and it restores the institution, not the people the gift named.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

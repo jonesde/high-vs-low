@@ -101,10 +101,8 @@ State Blaine-clause status post-*Espinoza*; faith-based office reorganizations b
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 8 (Response to "No").** A state's "no" to funding religious instruction is met with a Free Exercise command to pay.
-- **Rule 18 (Authority: chosen or imposed?).** The funding franchise is imposed as the price of having any private-school aid.
-- **Rule 22 (Legalism as Idol).** "Equal participation" becomes the law of the check.
-- **Rule 33 (Dominion: stewardship or ownership).** Public money as a ministry's owned stream.
-- **Rule 42 (Production: distributed or centralized).** Storefront belief is distributed; the eligible provider list is centralized.
+- **Rule 5 (Impartiality and Status).** "Equal participation" gives the religious provider an entitlement to the check that the secular contractor does not have.
+- **Rule 8 (Consent and Refusal).** A state's "no" to funding religious instruction is met with a Free Exercise command to pay, as the price of having any private-school aid.
+- **Rule 42 (Production, Wealth, and Power).** Storefront belief is distributed; the eligible provider list is centralized.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

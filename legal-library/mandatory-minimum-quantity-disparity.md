@@ -84,10 +84,8 @@ USSC monitoring reports on race and crack; state 100:1 copies; EQUAL Act proposa
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Same molecule, ranked persons by market form.
-- **Rule 25 (Justice: restorative or punitive).** Mandatory floors are punitive by design.
-- **Rule 28 (Fairness: repair or equal suffering).** Suffering is assigned by weight tables, not by repair of harm.
-- **Rule 36 (Treatment of the Least).** The street crack defendant is the least in the cocaine pair.
-- **Rule 38 (Consequences: natural or artificial).** 5 grams as a five-year event is an artificial line.
+- **Rule 5 (Impartiality and Status).** Same molecule, ranked persons by market form: the street crack defendant gets the heavier track.
+- **Rule 25 (Purpose of Justice).** Mandatory floors are punitive by design. Suffering is assigned by weight tables, not by repair of harm.
+- **Rule 38 (Source of Consequences).** 5 grams as a five-year event is an artificial line.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

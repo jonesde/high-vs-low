@@ -82,9 +82,9 @@ State-by-state cover vs independent-homeschool table; a named umbrella academy's
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Autonomy).** Exit is conditioned on a covering status.
-- **Rule 18 (Authority: chosen or imposed?).** The cover is the price of the exception.
-- **Rule 22 (Legalism as Idol).** "Homeschool" in the code becomes the law of the family.
-- **Rule 42 (Production: distributed or centralized).** Household instruction is distributed; the umbrella is a node.
+- **Rule 8 (Consent and Refusal).** The cover is the price of the exception; a family that refuses it takes truancy process.
+- **Rule 17 (Truthfulness and Concealment).** Homeschool is sold as exit; in cover states it is enrollment in a different franchise.
+- **Rule 23 (Knowledge and Speech).** Teaching at home is conditioned on a covering status, or on notice, hours, testing, or a credential.
+- **Rule 42 (Production, Wealth, and Power).** Household instruction is distributed; the umbrella is a node.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

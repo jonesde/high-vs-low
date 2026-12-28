@@ -82,9 +82,9 @@ State answer-period tables; source-of-income ordinance map; default-judgment sha
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
+- **Rule 5 (Impartiality and Status).** The landlord's claim gets a docket of days or weeks; the same dollars in any other civil case wait on the ordinary calendar.
 - **Rule 7 (Individual Domain).** The occupant's dwelling is treated as a chattel of the owner.
-- **Rule 22 (Legalism as Idol).** Summary process becomes the law of the home.
-- **Rule 36 (Treatment of the Least).** Occupants without counsel on a short calendar are the least.
-- **Rule 40 (Safeguards: principled or procedural).** The short docket is a procedural hole, not a principle that housing disputes are simple.
+- **Rule 16 (Conflict Resolution).** The short docket closes the matter with a writ, as if housing disputes were simple.
+- **Rule 36 (Treatment of the Least).** Occupants without counsel on a short calendar are the least, and they are the ones locked out.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

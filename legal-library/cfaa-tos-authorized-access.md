@@ -88,10 +88,8 @@ DOJ charging memos post-*Van Buren*; CFAA civil filings against API scrapers; st
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 8 (Response to "No").** Using a reachable system in a disapproved way is met with a federal crime theory, not only a contract dispute.
-- **Rule 21 (Compulsion).** CFAA as ToS-enforcer is compulsion beyond stopping a break-in.
-- **Rule 22 (Legalism as Idol).** "Authorization" is stretched from a locked door to a clickwrap paragraph.
-- **Rule 40 (Safeguards: principled or procedural).** *Van Buren*'s gates metaphor is a judicial hedge. Contract fills the hole.
-- **Rule 42 (Production: distributed or centralized).** Independent collection is distributed. The platform's own crawl is the centralized exception.
+- **Rule 5 (Impartiality and Status).** Independent collection of public pages is treated as a violation. The platform's own crawl is the exception.
+- **Rule 14 (Force and Compulsion).** CFAA as ToS-enforcer is compulsion beyond stopping a break-in. "Authorization" is stretched from a locked door to a clickwrap paragraph.
+- **Rule 19 (Coercion vs Persuasion).** Using a reachable system in a disapproved way is met with a federal crime threat, not only a contract dispute.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -95,9 +95,8 @@ SO counts by type in EO BMF; NFI Type III distribution failures; conservation-ea
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The founder is not equal to a taxable owner of the same pile.
-- **Rule 22 (Legalism as Idol).** "Supported organization" becomes the law of non-ownership.
-- **Rule 33 (Dominion: stewardship or ownership).** Control without title is still ownership in function.
-- **Rule 42 (Production: distributed or centralized).** The supported charity is the distributed face; the SO is the node.
+- **Rule 5 (Impartiality and Status).** The founder is not equal to a taxable owner of the same pile.
+- **Rule 17 (Truthfulness and Concealment).** "Supported organization" means non-ownership on paper, but control without title is still ownership in function.
+- **Rule 42 (Production, Wealth, and Power).** The supported charity is the distributed face; the SO is the node.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

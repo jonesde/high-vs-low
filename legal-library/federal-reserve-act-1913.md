@@ -87,10 +87,8 @@ Original eligible-paper rules vs. later "any acceptable collateral"; 1917 and 19
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 2 (Power hierarchy).** Membership ranks who may approach the window.
-- **Rule 22 (Legalism as Idol).** "Elastic currency" is the stated public good; member discount is the operating grant.
-- **Rule 33 (Dominion: stewardship or ownership).** Issue is owned as a franchise, not stewarded as a commons.
-- **Rule 38 (Consequences: natural or artificial).** Elasticity is an artificial seasonal/panic offset assigned to a class.
-- **Rule 42 (Production: distributed or centralized).** Twelve Reserve Banks are regional; first access is still centralized in members.
+- **Rule 5 (Impartiality and Status).** Membership ranks who may approach the window; elasticity is assigned to a class.
+- **Rule 17 (Truthfulness and Concealment).** "Elastic currency" is the stated public good; member discount is the operating grant.
+- **Rule 42 (Production, Wealth, and Power).** Issue is owned as a franchise. Twelve Reserve Banks are regional; first access is still centralized in members.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -83,9 +83,8 @@ CMS CMP counts for non-posting; a named chargemaster-to-Medicare ratio study; fa
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Insured, uninsured, and cash-pay are not equal on the same service.
-- **Rule 15 (Response to loss: expand?).** The list expands the claim beyond a cash analog.
-- **Rule 22 (Legalism as Idol).** "Standard charge" becomes the law of a price that is not the price.
-- **Rule 38 (Consequences: natural or artificial).** Status-dependent billing is a man-made price.
+- **Rule 5 (Impartiality and Status).** Insured, uninsured, and cash-pay are not equal on the same service.
+- **Rule 17 (Truthfulness and Concealment).** The "standard charge" is posted as a price that is not the price.
+- **Rule 30 (Exchange, Work, and Debt).** The list expands the claim beyond a cash analog, and the hospital's gain is the patient's cost.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

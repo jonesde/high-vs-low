@@ -90,9 +90,8 @@ AIRFA 1978/1994 scope; state polygamy prosecutions after *Reynolds*; *Church of 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The unfavored practitioner is not equal to the later RFRA person.
-- **Rule 6 (Individual autonomy).** Practice of the analog is subordinated to a general crime.
-- **Rule 22 (Legalism as Idol).** "Belief is free, conduct is crime" becomes the law of the ritual.
-- **Rule 36 (Treatment of the Least).** Territorial Mormons and Native peyote users were the least in their moments.
+- **Rule 5 (Impartiality and Status).** The unfavored practitioner is not equal to the later RFRA person.
+- **Rule 6 (Individual Autonomy).** Belief is free, but practice of the analog is subordinated to a general crime.
+- **Rule 36 (Treatment of the Least).** Territorial Mormons and Native peyote users were the least in their moments, and took the criminal or benefit-denial track.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

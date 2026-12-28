@@ -95,12 +95,10 @@ Property-level CATS/Treasury data; post-reform state comparisons; equitable-shar
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
+- **Rule 5 (Impartiality and Status).** An agency can take cash or a car without a conviction, and the proceeds fund the seizing institutions. A private party who wants the same property must sue and prove a claim.
 - **Rule 7 (Individual Domain).** The seizure takes the owner's domain. Restoration is conditional on surviving a process designed around default, not around making the owner whole.
-- **Rule 9 (Who defines harm).** The seizing authority defines the property as tainted. The owner's account of legitimate cash or an innocent vehicle is an affirmative climb, not the starting point.
-- **Rule 13 (Subject or object).** The caption against the property recasts the person as a claimant attached to an object.
-- **Rule 15 (Response to loss: retake or expand).** Agencies take more than any demonstrated loss to a victim; proceeds fund the seizing institutions.
-- **Rule 22 (Legalism as Idol).** CAFRA's notice and innocent-owner text look like protection. Administrative default and cost barriers are what actually dispose of most property.
-- **Rule 36 (Treatment of the Least).** Lower-income and less-educated owners are the least able to contest and the most likely to lose the property.
-- **Rule 40 (Safeguards: principled or procedural).** Deadlines, bonds, and hearings are procedural safeguards that function as filters, not as principled limits on taking.
+- **Rule 12 (Starting Posture).** The seizing authority starts from the assumption that the property is tainted. The owner's account of legitimate cash or an innocent vehicle is an affirmative climb, not the starting point.
+- **Rule 13 (Treatment of the Other).** The caption against the property recasts the person as a claimant attached to an object.
+- **Rule 22 (Law and Legalism).** CAFRA's notice and innocent-owner text look like protection. Deadlines, bonds, cost barriers, and administrative default are what actually dispose of most property, at the cost of the owners the text was meant to protect. Lower-income and less-educated owners are the least able to contest and the most likely to lose the property.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

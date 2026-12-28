@@ -88,9 +88,8 @@ charity, protected-complexes, financial
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The founding family is not equal to the analog recipient in control of deducted capital.
-- **Rule 22 (Legalism as Idol).** Five percent becomes the law of "enough."
-- **Rule 33 (Dominion: stewardship or ownership).** Perpetual corpus as ownership.
-- **Rule 41 (Durability: eternal or temporary).** The vehicle is designed to outlast the need it names.
+- **Rule 10 (Help and Need).** The founding family and its board, not the analog recipient, decide who gets the annual slice.
+- **Rule 17 (Truthfulness and Concealment).** The 1969 Act is sold as constraint, but five percent becomes the law of "enough" and makes perpetual control lawful.
+- **Rule 42 (Production, Wealth, and Power).** Perpetual corpus stays in family hands, designed to outlast the need it names.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

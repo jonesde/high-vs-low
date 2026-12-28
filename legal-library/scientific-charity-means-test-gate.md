@@ -86,10 +86,9 @@ COS "worthy poor" manuals; municipal outdoor-relief abolition campaigns; social-
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 9 (Who defines harm).** The investigator defines who is poor enough.
-- **Rule 13 (Subject or object).** The applicant is an object of the file.
-- **Rule 22 (Legalism as Idol).** The case record becomes the law of bread.
-- **Rule 36 (Treatment of the Least).** The denied applicant is the least.
-- **Rule 20 (Manipulation vs Teaching).** "Not alms, but a friend" as a teaching that withholds alms.
+- **Rule 10 (Help and Need).** The investigator defines who is poor enough, and "Not alms, but a friend" gives what the charity chose, not the alms the person needed.
+- **Rule 13 (Treatment of the Other).** The applicant is an object of the file.
+- **Rule 22 (Law and Legalism).** The case record becomes the law of bread, and many of the people the movement claimed to protect are denied.
+- **Rule 26 (Mercy and Forgiveness).** Aid is for the "deserving poor," and the applicant must pass the test of worth to get it.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

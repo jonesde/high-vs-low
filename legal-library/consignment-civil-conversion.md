@@ -99,10 +99,9 @@ UCC 9-102/9-319 case law on "consignment" vs. "sale or return"; other franchise-
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
+- **Rule 5 (Impartiality and Status).** A stranger who walks out with the same goods is a theft defendant. When a commercial party keeps them, "it's a civil matter" decides the property question at the scene. Criminal statutes then attach to the outsider who applies public pressure, not to the inventory.
 - **Rule 7 (Individual Domain).** Consigned goods remain, in the consignor's understanding, the consignor's domain. Civil routing treats that domain as a contract residual.
-- **Rule 13 (Subject or object).** The commercial parties remain subjects in civil court. The outsider who applies public pressure is recast as a threat to be charged.
 - **Rule 16 (Conflict Resolution).** The system imposes a commercial-process outcome and treats relationship repair (return the boxes, account for sales) as optional pending litigation.
-- **Rule 22 (Legalism as Idol).** "It's a civil matter" is the hedge that decides the property question at the scene. Criminal statutes then attach to the advocacy, not to the inventory.
-- **Rule 25 (Justice: restorative or punitive).** Restoration of identified goods would be the high-law analog. The observed mix is delayed civil process plus punitive overlay on the noisier, less-resourced advocates.
+- **Rule 25 (Purpose of Justice).** Restoration of identified goods would be the high-law analog. The observed mix is delayed civil process plus punitive overlay on the noisier, less-resourced advocates.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

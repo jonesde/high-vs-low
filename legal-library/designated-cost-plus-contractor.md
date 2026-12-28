@@ -101,10 +101,9 @@ GAO OWS/BARDA contract tables; OT vs FAR protest outcomes; DPA Title III awards;
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The designated contractor is not equal to the analog bidder.
-- **Rule 15 (Response to loss: retake or expand).** Cost-reimbursement expands the claim on the Treasury rather than capping the vendor's loss.
-- **Rule 33 (Dominion: stewardship or ownership).** Public money becomes a private franchise to make the product.
-- **Rule 38 (Consequences: natural or artificial).** OT and intermediary vehicles are man-made tracks around competition.
-- **Rule 42 (Production: distributed or centralized).** Many shops could make vials or code; the award list is centralized.
+- **Rule 5 (Impartiality and Status).** The designated contractor is not equal to the analog bidder.
+- **Rule 21 (Accountability of Power).** OT and intermediary vehicles are tracks around competition and the FAR protest, where the firms left out could question the award.
+- **Rule 30 (Exchange, Work, and Debt).** Cost-reimbursement puts the overrun on the Treasury and still pays the vendor a fee.
+- **Rule 42 (Production, Wealth, and Power).** Many shops could make vials or code; the award list is centralized. Public money becomes a private franchise to make the product.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

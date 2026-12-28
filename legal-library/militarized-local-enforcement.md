@@ -85,9 +85,8 @@ protected-complexes, policing-revenue
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 14 (Defensive Force).** Force for a drug search is not force limited to stopping an assault.
-- **Rule 21 (Compulsion).** Militarized entry is compulsion as a teaching and extraction method.
-- **Rule 36 (Treatment of the Least).** The raided block is the least.
-- **Rule 42 (Production: distributed or centralized).** Local peacekeeping is recoded as a node of a national drug war.
+- **Rule 3 (Adversary Model).** The raided block is policed as the enemy in a war.
+- **Rule 14 (Force and Compulsion).** Force for a drug search is not force limited to stopping an assault. Militarized entry is compulsion as a teaching and extraction method.
+- **Rule 42 (Production, Wealth, and Power).** Local peacekeeping is recoded as a node of a national drug war.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

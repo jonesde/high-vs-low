@@ -92,10 +92,9 @@ Post-*Myriad* BRCA market entry studies; current diagnostic-method Federal Circu
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** A physician-lab's ordinary diagnostic work is subordinated to the exclusive claim.
-- **Rule 9 (Who defines harm).** The patentee defines unauthorized testing as the harm, not the patient's missed diagnosis at a second lab.
-- **Rule 22 (Legalism as Idol).** Isolation of a sequence becomes "invention."
-- **Rule 36 (Treatment of the Least).** Patients and smaller labs are the least able to fund eligibility litigation.
-- **Rule 42 (Production: distributed or centralized).** Sequencing capacity is distributed. Exclusive claims centralize who may interpret.
+- **Rule 8 (Consent and Refusal).** A patient who needed the test had to use the patentee's channel. No second lab could lawfully run it.
+- **Rule 19 (Coercion vs Persuasion).** Cease-and-desist letters did the work. Most labs stopped rather than fund eligibility litigation.
+- **Rule 23 (Knowledge and Speech).** Isolation of a sequence becomes "invention," and ordinary diagnostic work needs the claimant's license. Variant databases stay proprietary.
+- **Rule 42 (Production, Wealth, and Power).** Sequencing capacity is distributed. Exclusive claims centralize who may run the test.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

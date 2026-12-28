@@ -81,9 +81,9 @@ One city's 311-to-inspection lag vs eviction filing speed; receivership docket c
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 10 (Help: wanted or unwanted?).** A warranty without a repair is not the help the occupant defined.
-- **Rule 22 (Legalism as Idol).** The code on the books becomes the law of "habitability" without the heat.
-- **Rule 36 (Treatment of the Least).** Tenants on a summary docket are the least.
-- **Rule 40 (Safeguards: principled or procedural).** Inspection queues are a procedural hole in a mandatory code.
+- **Rule 4 (Compassion and Empathy).** Tenants can wait without heat or plumbing, and the lockout runs faster than the repair.
+- **Rule 5 (Impartiality and Status).** The same code is a quick ticket for the analog occupant and a complaint queue for the landlord.
+- **Rule 17 (Truthfulness and Concealment).** The code on the books promises "habitability" without the heat; the tenant gets a warranty without a repair.
+- **Rule 40 (Safeguards Against Wrong).** Inspection queues are a procedural hole in a mandatory code.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

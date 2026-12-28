@@ -87,10 +87,9 @@ State-by-state clergy mandatory-reporter map; discovery orders that pierced vs. 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 7 (Individual Domain).** The child's body is a domain the archive wall keeps off the docket.
-- **Rule 9 (Who defines harm).** The institution defines the file as penitential; the injured person does not define the record.
-- **Rule 22 (Legalism as Idol).** Privilege plus autonomy become the law of the file.
-- **Rule 36 (Treatment of the Least).** Child claimants without the file are the least.
-- **Rule 40 (Safeguards: principled or procedural).** Privilege is a procedural hole, not a principle that concealment preserves anyone's belief.
+- **Rule 17 (Truthfulness and Concealment).** Privilege plus autonomy keep documented harm to a child off the public docket.
+- **Rule 21 (Accountability of Power).** The institution captions its own file as penitential, and the injured person cannot question it.
+- **Rule 22 (Law and Legalism).** A liberty meant for belief is used to close the victim's speech and suit; concealment preserves no one's belief.
+- **Rule 36 (Treatment of the Least).** Child claimants without the file are the least, given up so that the archive stays closed.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

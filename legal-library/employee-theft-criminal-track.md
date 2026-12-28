@@ -89,10 +89,8 @@ Charging and conviction counts for employee embezzlement vs. criminal wage-theft
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The employee's taking is crime. The employer's taking of wages is a dispute. Equality of persons would charge the act, not the roster status.
-- **Rule 25 (Justice: restorative or punitive).** Punitive justice is applied downward. Restorative-sounding civil process is applied upward, usually without even restoration.
-- **Rule 28 (Fairness: repair or equal suffering).** Fairness here is not repair of harm. It is suffering imposed on the lower-status taker and not on the higher-status taker of larger sums.
-- **Rule 36 (Treatment of the Least).** The worker is the least in the employment pair and the one who receives the criminal overlay.
-- **Rule 38 (Consequences: natural or artificial).** Felony classification at $500 or $950 is an artificial line. It is enforced against employees and, until recent state experiments, not against employers.
+- **Rule 5 (Impartiality and Status).** The employee's taking is crime. The employer's taking of wages is a dispute. Equality of persons would charge the act, not the roster status.
+- **Rule 25 (Purpose of Justice).** Punitive justice is applied downward. Restorative-sounding civil process is applied upward, usually without even restoration.
+- **Rule 38 (Source of Consequences).** Felony classification at $500 or $950 is an artificial line. It is enforced against employees and, until recent state experiments, not against employers.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

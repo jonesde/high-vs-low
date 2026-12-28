@@ -82,8 +82,8 @@ Gainful-employment rule history; a named unaccredited school's license-block cas
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 18 (Authority: chosen or imposed?).** The stamp is imposed as the price of aid and of many trades.
-- **Rule 22 (Legalism as Idol).** Accreditation becomes the law of whether the analog may teach or borrow.
-- **Rule 42 (Production: distributed or centralized).** Independent shops are distributed; the recognized agency is the node.
+- **Rule 5 (Impartiality and Status).** The same teaching brings federal aid to a school with the stamp and none to an equipped shop without it.
+- **Rule 23 (Knowledge and Speech).** The stamp is the price of many trades; equipped graduates without it often cannot sit for the license.
+- **Rule 42 (Production, Wealth, and Power).** Independent shops are distributed; the recognized agency is the node, a private actor with a public purse.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

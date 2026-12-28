@@ -96,9 +96,9 @@ Venetian 1474 patent statute as an even earlier privilege if a tight citation is
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 2 (Power hierarchy).** Privilege presents incumbent practice as the natural order.
-- **Rule 18 (Authority: chosen or imposed?).** The outsider did not choose the charter or the tariff.
-- **Rule 22 (Legalism as Idol).** A tariff line or a company charter becomes the law of the machine.
-- **Rule 42 (Production: distributed or centralized).** Independent presses, mills, and devices are distributed. The privilege centralizes who may produce.
+- **Rule 7 (Individual Domain).** A tariff line or a company charter controls the outsider's own press, machine, or device. The emigration ban held the artisan's own body.
+- **Rule 18 (Authority and Obedience).** The outsider did not choose the charter or the tariff.
+- **Rule 23 (Knowledge and Speech).** The privilege decides who may print, and what, and who may carry a technique abroad.
+- **Rule 42 (Production, Wealth, and Power).** Independent presses, mills, and devices are distributed. The privilege centralizes who may produce.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

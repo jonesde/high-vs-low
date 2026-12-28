@@ -85,8 +85,9 @@ Tiny-house IRC appendix; ADU owner-builder paths by state; FHA manufactured-hous
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 18 (Authority: chosen or imposed?).** The occupant did not choose the HUD label as the price of a roof.
-- **Rule 22 (Legalism as Idol).** The code becomes the law of occupancy, not of whether the analog can live.
-- **Rule 42 (Production: distributed or centralized).** Owner-built is distributed; factory label plus permit is the node.
+- **Rule 8 (Consent and Refusal).** The occupant did not choose the HUD label as the price of a roof, and cannot do without a roof.
+- **Rule 22 (Law and Legalism).** The safety code is kept even when it puts the occupant out of a dwelling that stands.
+- **Rule 23 (Knowledge and Speech).** The owner-builder's technique does not count until a permit or a label approves it.
+- **Rule 42 (Production, Wealth, and Power).** Owner-built is distributed; factory label plus permit is the node.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

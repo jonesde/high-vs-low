@@ -84,9 +84,8 @@ IRS SOI DAF tables when published; commercial vs community vs single-issue spons
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 15 (Response to loss: retake or expand).** Treasury forgoes tax now; the meal may never be bought.
-- **Rule 22 (Legalism as Idol).** Exclusive legal control plus advisory privileges is the law of the unspent gift.
-- **Rule 33 (Dominion: stewardship or ownership).** AUM as ownership dressed as charity.
-- **Rule 40 (Safeguards: principled or procedural).** 4966/4967 are procedural holes around a missing payout duty.
+- **Rule 5 (Impartiality and Status).** A private foundation must pay out 5%; a DAF sponsor holding the same deducted capital has no payout duty.
+- **Rule 10 (Help and Need).** Exclusive legal control plus advisory privileges leaves the sponsor and donor to decide if and when anyone is helped.
+- **Rule 17 (Truthfulness and Concealment).** Treasury forgoes tax for charity now, but the meal may never be bought: AUM is ownership dressed as charity.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

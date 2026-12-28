@@ -83,8 +83,8 @@ education, land-use, resources
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 33 (Dominion: stewardship or ownership).** Public domain recoded as a college endowment.
-- **Rule 36 (Treatment of the Least).** 1890 colleges exist because the first desk excluded.
-- **Rule 42 (Production: distributed or centralized).** Farm and shop knowledge is distributed; the station and the agent are nodes.
+- **Rule 5 (Impartiality and Status).** 1890 colleges exist because the first desk excluded Black students.
+- **Rule 23 (Knowledge and Speech).** Farm and shop knowledge is distributed; the station and the agent are a desk between it and the people.
+- **Rule 42 (Production, Wealth, and Power).** Public domain is recoded as a college endowment; un-endowed local shops get no land and no federal money.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

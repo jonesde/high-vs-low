@@ -86,10 +86,8 @@ Sprague 1910 panic tables; exact 1864 reserve percentages by city class; Pujo ma
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Note issue is a status, not a general liberty.
-- **Rule 2 (Power hierarchy).** The reserve pyramid is a legal ranking of cities and banks.
-- **Rule 22 (Legalism as Idol).** Bond-backing and reserve ratios become the money.
-- **Rule 38 (Consequences: natural or artificial).** Panic rationing is an artificial consequence of the pyramid, not of harvest itself.
-- **Rule 42 (Production: distributed or centralized).** Interior production sits downstream of New York cash.
+- **Rule 5 (Impartiality and Status).** Note issue is a status, not a general liberty, and the reserve pyramid is a legal ranking of cities and banks.
+- **Rule 38 (Source of Consequences).** Panic rationing is an artificial consequence of the pyramid, not of harvest itself.
+- **Rule 42 (Production, Wealth, and Power).** Interior production sits downstream of New York cash.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

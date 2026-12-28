@@ -86,9 +86,9 @@ Mount Laurel (N.J.) as a state-law crack; Minneapolis 2019 end of citywide singl
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 2 (Power hierarchy).** The incumbent map is presented as the natural order of the block.
-- **Rule 9 (Who defines harm).** "Character" is defined by those already housed; exclusion of the next household is not the official harm.
-- **Rule 22 (Legalism as Idol).** "Health and safety" becomes the law of who may dwell.
+- **Rule 5 (Impartiality and Status).** The house already there stands; the next dwelling of the same residential use is kept out.
+- **Rule 9 (Definition of Harm).** "Character" is defined by those already housed; exclusion of the next household is not the official harm.
+- **Rule 17 (Truthfulness and Concealment).** "Health and safety" is the stated purpose; who may dwell is the operating one.
 - **Rule 36 (Treatment of the Least).** Lower-resource would-be residents are the ones the map screens out.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

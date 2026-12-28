@@ -86,10 +86,9 @@ Stanford NPE Litigation Database win/invalidation rates by owner type; AIPLA eco
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 4 (Machiavellianism vs Compassion).** Value is extracted because the cost of resistance exceeds the cost of paying, independent of harm to a working product relationship.
-- **Rule 15 (Response to loss: retake or expand).** Assertion often claims more than any working invention's lost market; the patent is a lever, not a restoration of a making practice.
-- **Rule 22 (Legalism as Idol).** Validity, infringement, and damages are the formal questions. Settlement under cost pressure is the actual disposition.
-- **Rule 40 (Safeguards: principled or procedural).** Venue, joinder, IPR, and fee-shifting are procedural. They are usable mainly by parties who can staff them.
-- **Rule 42 (Production: distributed or centralized).** Operating production is distributed among firms that ship products. Assertion portfolios concentrate exclusion rights in entities that do not make.
+- **Rule 5 (Impartiality and Status).** The statute is formally the same for everyone. Venue, joinder, IPR, and fee-shifting are usable mainly by parties who can staff them, so small patentees and small firms cannot assert or resist in the same way.
+- **Rule 15 (Response to Loss).** Assertion often claims more than any working invention's lost market; the patent is a lever, not a restoration of a making practice.
+- **Rule 30 (Exchange, Work, and Debt).** Value is extracted because the cost of resistance exceeds the cost of paying. Validity, infringement, and damages are the formal questions. Settlement under cost pressure is the actual disposition.
+- **Rule 42 (Production, Wealth, and Power).** Operating production is distributed among firms that ship products. Assertion portfolios concentrate exclusion rights in entities that do not make.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -83,10 +83,10 @@ State post-*Kelo* maps; *PennEast* and later NGA sovereign-immunity / condemnati
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** The occupant's "no" is legally insufficient.
+- **Rule 5 (Impartiality and Status).** Ownership is reassigned to a designated consolidator; the certificate is the ranking.
 - **Rule 7 (Individual Domain).** The parcel is taken from the person's domain.
-- **Rule 8 (Response to "No").** Refusal is met with a petition, not a walk-away.
-- **Rule 9 (Who defines harm).** The taker defines "public use" as expected benefits.
-- **Rule 33 (Dominion: stewardship or ownership).** Ownership is reassigned to a designated consolidator.
+- **Rule 8 (Consent and Refusal).** The occupant's "no" is legally insufficient. Refusal is met with a petition, not a walk-away.
+- **Rule 9 (Definition of Harm).** The court, not the occupant, decides what payment makes up for the loss.
+- **Rule 17 (Truthfulness and Concealment).** "Public use" is the stated purpose; transfer to a private taker for expected benefits is the operating one.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

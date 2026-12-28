@@ -100,11 +100,9 @@ One city as a worked example (permit grant rates by applicant type; enforcement 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 2 (Power hierarchy: natural or equal?).** Zoning presents the incumbent map as the natural order of the block. Newcomers are the disturbance.
-- **Rule 9 (Who defines harm).** Nuisance and "character" are defined by those already there. The newcomer's harm (exclusion) is not the official harm.
-- **Rule 18 (Authority and obedience: chosen or imposed?).** Local land-use power is imposed on people who did not agree to that particular map.
-- **Rule 22 (Legalism as Idol).** The text of the zone is general. Grandfathering, variance, and non-enforcement are the real law.
-- **Rule 34 (Perfecting: elevation or exclusion?).** Alignment with the existing pattern is rewarded; difference is refined out.
-- **Rule 36 (Treatment of the Least).** Lower-resource applicants and would-be residents are the ones the process screens out.
+- **Rule 5 (Impartiality and Status).** The text of the zone is general. Grandfathering, variance, and non-enforcement excuse the incumbent, while the newcomer in the same kind of use takes the strict reading.
+- **Rule 9 (Definition of Harm).** Nuisance and "character" are defined by those already there. The newcomer is the disturbance, and the newcomer's harm (exclusion) is not the official harm.
+- **Rule 11 (Group Decisions).** Local land-use decisions are imposed on people who did not agree to that particular map.
+- **Rule 36 (Treatment of the Least).** Lower-resource applicants and would-be residents are the ones the process screens out. Alignment with the existing pattern is rewarded; difference is kept out.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

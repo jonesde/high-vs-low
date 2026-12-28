@@ -94,10 +94,9 @@ Acreage tables for land-grant railroads; measured pass-through of 2025–26 232 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Franchise acres and protected prices are ranked slots.
-- **Rule 15 (Response to loss: retake or expand).** Grants expand the franchisee's domain; duties expand protected margins.
-- **Rule 22 (Legalism as Idol).** "National security" or "reciprocity" captions can change; 232 and 301 remain the machines.
-- **Rule 38 (Consequences: natural or artificial).** The domestic price gap is an artificial wedge.
-- **Rule 42 (Production: distributed or centralized).** Homestead and import competition are distributed; grants and protective duties centralize claims.
+- **Rule 5 (Impartiality and Status).** Franchise acres and protected prices are ranked slots.
+- **Rule 17 (Truthfulness and Concealment).** "National security" or "reciprocity" captions can change; 232 and 301 remain the machines.
+- **Rule 30 (Exchange, Work, and Debt).** Duties expand protected margins; the domestic price gap is an artificial wedge that consumers pay.
+- **Rule 42 (Production, Wealth, and Power).** Homestead and import competition are distributed; grants and protective duties centralize claims.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

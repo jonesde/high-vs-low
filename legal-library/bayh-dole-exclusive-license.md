@@ -94,10 +94,9 @@ NIH march-in petition docket (Norvir, Xtandi, etc.); share of US university pate
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Public payment does not yield public practice. The exclusive licensee is more equal as to the technique.
-- **Rule 22 (Legalism as Idol).** March-in text looks like a limit. Non-use of march-in is the operating law.
-- **Rule 33 (Dominion: stewardship or ownership).** Stewardship of a public investment becomes private ownership of the technique.
-- **Rule 40 (Safeguards: principled or procedural).** § 203 is a procedural safeguard that does not fire.
-- **Rule 42 (Production: distributed or centralized).** Other equipped firms are distributed capacity. Exclusive license centralizes who may produce.
+- **Rule 5 (Impartiality and Status).** Public payment does not yield public practice. The exclusive licensee is more equal as to the technique.
+- **Rule 17 (Truthfulness and Concealment).** March-in text looks like a limit. Non-use of march-in is the operating law.
+- **Rule 21 (Accountability of Power).** § 203 is a safeguard only the funding agency can fire, and none has. Competitors and the public can petition, not compel.
+- **Rule 42 (Production, Wealth, and Power).** A public investment becomes private ownership of the technique. Other equipped firms are distributed capacity. Exclusive license centralizes who may produce.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

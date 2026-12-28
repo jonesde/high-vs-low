@@ -86,9 +86,7 @@ DOJ RLUIPA case list by year; assessor treatment of parking and unused acreage i
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Religious land is not equal to analog commercial land on the roll.
-- **Rule 22 (Legalism as Idol).** "Substantial burden" on land use becomes the law of the parcel.
-- **Rule 33 (Dominion: stewardship or ownership).** Campus exemption as ownership of a tax and zoning franchise.
-- **Rule 42 (Production: distributed or centralized).** Storefront assemblies are distributed; the large campus is a centralized node of the same statute.
+- **Rule 5 (Impartiality and Status).** Religious land is not equal to analog commercial land on the roll, and only the religious owner can plead a "substantial burden" against zoning.
+- **Rule 42 (Production, Wealth, and Power).** Storefront assemblies are distributed; the large campus is a centralized node of the same statute.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

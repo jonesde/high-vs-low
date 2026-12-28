@@ -94,11 +94,9 @@ State-by-state tables of criminal wage-theft statutes vs. felony theft threshold
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The same taking of value is a crime when the taker is a customer or employee and a recoverable debt when the taker is an employer. Status, not the act, selects the track.
-- **Rule 7 (Individual Domain).** Unpaid wages are a taking from the worker's domain. The civil track treats that taking as an account to be settled if someone sues, not as a violation of the person.
-- **Rule 22 (Legalism as Idol).** FLSA § 216(a) exists; the hedge of civil procedure, agency discretion, and willfulness-plus-prior-conviction for imprisonment is what actually governs. People serve the procedure.
-- **Rule 25 (Justice: restorative or punitive).** Ordinary theft is punitive. Wage underpayment, when addressed at all, is billed as restorative (back wages) without the punitive overlay applied to the lower-status taker — and usually without even full restoration.
-- **Rule 36 (Treatment of the Least).** Low-wage workers, the parties with the least capacity to sue or wait, absorb the residual loss.
-- **Rule 38 (Consequences: natural or artificial).** The felony consequence for shoplifting is an artificial, authority-imposed penalty. The consequence for wage underpayment is often no imposed penalty at all, which is itself an artificial exemption from the theft frame.
+- **Rule 5 (Impartiality and Status).** The same taking of value is a crime when the taker is a customer or employee and a recoverable debt when the taker is an employer. Status, not the act, selects the track.
+- **Rule 22 (Law and Legalism).** FLSA § 216(a) exists; the hedge of civil procedure, agency discretion, and willfulness-plus-prior-conviction for imprisonment is what actually governs. The procedure is kept, and low-wage workers, the parties with the least capacity to sue or wait, absorb the loss the Act was meant to prevent.
+- **Rule 25 (Purpose of Justice).** Ordinary theft is punitive. Wage underpayment, when addressed at all, is billed as restorative (back wages) without the punitive overlay applied to the lower-status taker — and usually without even full restoration.
+- **Rule 30 (Exchange, Work, and Debt).** Wages owed are withheld, and the employer gains what the worker loses. The civil track treats that taking as an account to be settled if someone sues, not as a violation of the person.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

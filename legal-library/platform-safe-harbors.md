@@ -98,10 +98,9 @@ Account-termination case table post-2024; state laws attempting to constrain mod
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 8 (Response to "No").** The user's "no" to a moderation decision, or to a contract of adhesion, is met with termination. Consent to ToS is not withdrawal-without-cost.
-- **Rule 18 (Authority and obedience: chosen or imposed?).** Platform authority is imposed as a condition of reaching other people, not chosen in a setting where exit is cheap.
-- **Rule 22 (Legalism as Idol).** § 230 and the ToS become the container. Speech and livelihood exist only inside it.
-- **Rule 40 (Safeguards: principled or procedural).** Internal appeals and transparency reports are procedural. They do not give the excluded user a principled hearing.
-- **Rule 42 (Production: distributed or centralized).** User speech and creator income are distributed production running across a centralized gate.
+- **Rule 8 (Consent and Refusal).** The user's "no" to a moderation decision, or to a contract of adhesion, is met with termination. The terms are a condition of reaching other people, in a setting where exit is not cheap.
+- **Rule 21 (Accountability of Power).** Statutory immunity shields many moderation choices from suit. Internal appeals and transparency reports do not give the excluded user a hearing as of right.
+- **Rule 23 (Knowledge and Speech).** § 230 and the ToS become the gate. Speech, and the livelihood that depends on it, continue only with the platform's permission.
+- **Rule 42 (Production, Wealth, and Power).** User speech and creator income are distributed production running across a centralized gate.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

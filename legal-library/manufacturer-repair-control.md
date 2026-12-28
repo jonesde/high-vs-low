@@ -108,10 +108,10 @@ Specific 2024 repair exemption classes; preemption litigation on state right-to-
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** The owner's "no" to manufacturer-only repair is met with legal and technical penalty, not with a respected alternative.
-- **Rule 22 (Legalism as Idol; hedge-as-law).** A copyright anti-circumvention rule, written for access controls on works, is elevated into a repair ban. The hedge becomes the law.
-- **Rule 33 (Dominion: stewardship or ownership).** The manufacturer continues to act as owner after sale. The buyer is a licensee of function.
-- **Rule 40 (Safeguards: principled or procedural).** The triennial exemption is a procedural safeguard. It does not establish a principled owner-repair right.
-- **Rule 42 (Production: distributed or centralized).** Independent, local, open repair is the distributed pattern. TPM-plus-pairing is centralized, proprietary, and fragile by design.
+- **Rule 7 (Individual Domain).** The manufacturer continues to act as owner after sale. The buyer is a licensee of function.
+- **Rule 8 (Consent and Refusal).** The owner's "no" to manufacturer-only repair is met with legal and technical penalty, not with a respected alternative.
+- **Rule 17 (Truthfulness and Concealment).** A copyright anti-circumvention rule, written for access controls on works, is used as a repair ban. The stated purpose is copyright; the operating one is control of parts and service.
+- **Rule 23 (Knowledge and Speech).** Repair that bypasses a lock needs permission. The triennial exemption is temporary, must be renewed, and does not free the tools. It does not establish a principled owner-repair right.
+- **Rule 42 (Production, Wealth, and Power).** Independent, local, open repair is the distributed pattern. TPM-plus-pairing is centralized, proprietary, and fragile by design.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

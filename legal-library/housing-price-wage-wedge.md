@@ -88,9 +88,9 @@ FHFA HPI vs BLS median usual weekly earnings as a second ratio; GSE conservators
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The owner and the first-receiver are not equal to the wage-earner on the same roof.
-- **Rule 15 (Response to loss: retake or expand?).** Asset inflation expands the owner's claim beyond a wage equivalent.
-- **Rule 38 (Consequences: natural or artificial).** The multiple is a man-made distribution of new money and tax preference.
-- **Rule 42 (Production: distributed or centralized).** New purchasing power is centralized at designated desks.
+- **Rule 5 (Impartiality and Status).** The owner and the first-receiver are not equal to the wage-earner on the same roof.
+- **Rule 30 (Exchange, Work, and Debt).** Asset inflation expands the owner's claim, and the would-be buyer pays for it out of a lagging wage.
+- **Rule 38 (Source of Consequences).** The multiple is a man-made distribution of new money and tax preference.
+- **Rule 42 (Production, Wealth, and Power).** New purchasing power is centralized at designated desks.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

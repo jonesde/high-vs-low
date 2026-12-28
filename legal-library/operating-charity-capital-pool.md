@@ -89,9 +89,8 @@ Schedule H community-benefit totals vs estimated exemption value in a scoped GAO
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The exempt system is not equal to the analog patient before the bill.
-- **Rule 22 (Legalism as Idol).** Schedule H and 501(r) process become the law of "community benefit."
-- **Rule 33 (Dominion: stewardship or ownership).** Exempt capital as owned pile.
-- **Rule 40 (Safeguards: principled or procedural).** Reporting without a percent floor is a procedural hole.
+- **Rule 5 (Impartiality and Status).** The exempt system bills the patient as a taxable hospital does, without paying the same taxes.
+- **Rule 17 (Truthfulness and Concealment).** Charity is the caption; exempt capital is the owned pile.
+- **Rule 41 (Righteousness and Sin).** "Community benefit" is met by Schedule H and 501(r) process, with no percent floor on the care given.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

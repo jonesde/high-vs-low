@@ -86,9 +86,9 @@ Marihuana Tax Act 1937; *Gonzales v. Raich*; cannabis rescheduling dockets; fent
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 22 (Legalism as Idol).** A schedule number is the crime.
-- **Rule 38 (Consequences: natural or artificial).** Analog liability is an artificial chemical similarity, not a completed harm.
-- **Rule 40 (Safeguards: principled or procedural).** Section 811 hearings are procedural. Street possession does not get one.
-- **Rule 2 (Power hierarchy).** AG/DEA rank substances; registrants rank persons.
+- **Rule 5 (Impartiality and Status).** AG/DEA rank substances, and registration ranks persons: the same molecule is a prescription for one and a crime for another.
+- **Rule 21 (Accountability of Power).** Section 811 gives the schedule a hearing. Street possession does not get one.
+- **Rule 23 (Knowledge and Speech).** "No accepted medical use" is an agency conclusion that bars research and licensed practice at once.
+- **Rule 41 (Righteousness and Sin).** A schedule number is the crime. Analog liability is a chemical similarity, not a completed harm.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

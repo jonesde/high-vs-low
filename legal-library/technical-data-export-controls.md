@@ -94,10 +94,8 @@ Current CCL entries at time of next expansion; Wassenaar crypto history; deemed-
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 2 (Power hierarchy).** License lists present geopolitical hierarchy as the natural order of who may use a technique.
-- **Rule 18 (Authority: chosen or imposed?).** Publication and teaching are made licensed events.
-- **Rule 22 (Legalism as Idol).** An export-control classification becomes a speech and science rule.
-- **Rule 40 (Safeguards: principled or procedural).** Country groups and open-weight carve-outs are procedural maps, not a principle that knowledge is free to those who can do the work.
-- **Rule 42 (Production: distributed or centralized).** Independent labs are distributed. Licensed incumbents and listed destinations are the permitted nodes.
+- **Rule 5 (Impartiality and Status).** Country groups and destination tiers decide who may do the same work without a license.
+- **Rule 23 (Knowledge and Speech).** Publication and teaching are made licensed events. An export-control classification becomes a speech and science rule.
+- **Rule 42 (Production, Wealth, and Power).** Independent labs are distributed. Chip and technique licenses keep practice with incumbents and listed destinations.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

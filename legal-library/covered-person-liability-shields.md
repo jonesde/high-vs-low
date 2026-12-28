@@ -90,10 +90,9 @@ CICP petitions/paid/denied by year; PREP willful-misconduct dockets; comparison 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The maker is not equal to the recipient before a court.
-- **Rule 7 (Individual Domain).** Bodily harm from a covered product is not a domain the recipient can vindicate in tort.
-- **Rule 22 (Legalism as Idol).** "Covered countermeasure" is the law of the suit.
-- **Rule 40 (Safeguards: principled or procedural).** CICP is a procedural hole, not a jury.
-- **Rule 36 (Treatment of the Least).** Injured recipients without counsel for CICP are the least.
+- **Rule 5 (Impartiality and Status).** The covered maker is exempt from the product suit that the maker of an ordinary drug must face.
+- **Rule 17 (Truthfulness and Concealment).** Recipients were often told "vaccine"; the statute that closes the suit said "covered countermeasure" and "emergency use."
+- **Rule 21 (Accountability of Power).** The recipient cannot make the maker answer in ordinary tort for bodily harm from a covered product. CICP is a limited fund, not a jury.
+- **Rule 36 (Treatment of the Least).** Injured recipients are given up so the program can run at the scale it wants.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

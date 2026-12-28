@@ -87,10 +87,9 @@ Confirmed-plan payout tables by diocese; SOL-window filings; BSA as a non-church
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 7 (Individual Domain).** Bodily harm is converted into a claims-register number.
-- **Rule 15 (Response to loss: retake or expand).** The estate protects remaining assets rather than restoring the injured first.
-- **Rule 22 (Legalism as Idol).** The plan becomes the law of the injury.
-- **Rule 36 (Treatment of the Least).** Late-filing and low-document claimants are the least.
-- **Rule 40 (Safeguards: principled or procedural).** The stay and bar date are procedural holes.
+- **Rule 13 (Treatment of the Other).** Bodily harm is converted into a claims-register number.
+- **Rule 16 (Conflict Resolution).** The plan fixes a percentage and closes the matter.
+- **Rule 21 (Accountability of Power).** The stay and bar date keep the institution from an ordinary trial, and the estate protects remaining assets rather than repairing the harm first.
+- **Rule 36 (Treatment of the Least).** Late-filing and low-document claimants are the least, and the closed class leaves them out.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -81,10 +81,8 @@ Colorado River compact and shortage tiers; Reclamation acreage-limit history; qu
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Seniority is a legal ranking of persons on the same river.
-- **Rule 7 (Individual Domain).** The junior's access to a mortal necessity is cut off by paper date.
-- **Rule 22 (Legalism as Idol).** The priority date is the law of thirst.
-- **Rule 36 (Treatment of the Least).** Later arrivals and unquantified reserved rights are the least in a call.
-- **Rule 38 (Consequences: natural or artificial).** Drought is natural; who goes dry is artificial.
+- **Rule 5 (Impartiality and Status).** Seniority is a legal ranking of persons on the same river.
+- **Rule 22 (Law and Legalism).** The priority date is kept even when it cuts off a mortal necessity from a junior permit holder, a later arrival, or a tribe without quantified rights.
+- **Rule 38 (Source of Consequences).** Drought is natural; who goes dry is artificial.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

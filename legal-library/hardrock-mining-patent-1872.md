@@ -80,9 +80,8 @@ Patent moratorium appropriations riders; claim counts and acres; 1872 vs. 1920 r
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 7 (Individual Domain).** The public domain's mineral is moved into a private domain at a statutory price.
-- **Rule 15 (Response to loss: retake or expand).** Patent at $5/acre expands the claimant beyond a use right.
-- **Rule 33 (Dominion: stewardship or ownership).** Ownership of the mineral, not a royalty stewardship to the residual public.
-- **Rule 42 (Production: distributed or centralized).** Location is formally open; paper and capital concentrate who holds claims.
+- **Rule 30 (Exchange, Work, and Debt).** The public domain's mineral is moved into private title at a statutory price, not the market value of the metal.
+- **Rule 33 (Use of Dominion).** The mineral is owned, not stewarded for the residual public; later users of the same land take what is left.
+- **Rule 42 (Production, Wealth, and Power).** Location is formally open; paper and capital concentrate who holds claims.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

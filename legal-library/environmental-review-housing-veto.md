@@ -79,9 +79,9 @@ Named CEQA housing-litigation study if one is pinned; other state mini-NEPAs as 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 9 (Who defines harm).** Neighbors define the environmental harm; exclusion of the next household is not the official harm.
-- **Rule 22 (Legalism as Idol).** The environmental document becomes the law of whether someone may live.
-- **Rule 36 (Treatment of the Least).** People not yet in the jurisdiction cannot appear at the hearing as equals.
-- **Rule 40 (Safeguards: principled or procedural).** Comment periods and citizen suits are procedural holes in a housing duty.
+- **Rule 5 (Impartiality and Status).** The house already there is grandfathered; the next one takes the document, the delay, and the lawsuit.
+- **Rule 9 (Definition of Harm).** Neighbors define the environmental harm; exclusion of the next household is not the official harm.
+- **Rule 17 (Truthfulness and Concealment).** The review is sold as protection of air and water; on housing it operates as a veto on whether someone may live there.
+- **Rule 36 (Treatment of the Least).** People not yet in the jurisdiction cannot appear at the hearing as equals, and are kept out for the good of those already housed.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

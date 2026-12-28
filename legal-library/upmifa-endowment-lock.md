@@ -80,9 +80,7 @@ NACUBO spending-rate tables by year; state UPMIFA variations; underwater policie
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 22 (Legalism as Idol).** "Prudence" becomes the law of not spending.
-- **Rule 33 (Dominion: stewardship or ownership).** Purchasing-power preservation as ownership of the gift.
-- **Rule 36 (Treatment of the Least).** Current students and patients are the least relative to the perpetual fund.
-- **Rule 41 (Durability: eternal or temporary).** The endowment is designed to be eternal.
+- **Rule 22 (Law and Legalism).** "Prudence" becomes the law of not spending, and the perpetual fund comes before the current students and patients it was given for.
+- **Rule 42 (Production, Wealth, and Power).** Purchasing-power preservation keeps the gift as the property of the endowed institution, and is designed to be eternal.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

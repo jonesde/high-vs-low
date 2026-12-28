@@ -87,8 +87,8 @@ EO BMF counts by subsection; grant-agreement 501(c)(3)-only clauses as a sample;
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 18 (Authority: chosen or imposed?).** The IRS definition is imposed as the price of being "charity."
-- **Rule 22 (Legalism as Idol).** Operational test becomes the law of help.
-- **Rule 42 (Production: distributed or centralized).** Mutual aid is distributed; the EIN list is centralized.
+- **Rule 5 (Impartiality and Status).** The same help is "charity" with a determination letter, and taxable or non-deductible without one.
+- **Rule 41 (Righteousness and Sin).** The operational test, not the person fed, decides what counts as charity.
+- **Rule 42 (Production, Wealth, and Power).** Mutual aid is distributed; the EIN list is centralized.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -88,10 +88,8 @@ technology-access, regulatory-control
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 18 (Authority: chosen or imposed?).** Communication of independently derived knowledge is made a licensed (here, forbidden) event.
-- **Rule 20 (Manipulation vs Teaching).** Teaching the technique is the crime.
-- **Rule 21 (Compulsion).** Prior restraint beyond stopping an imminent use of a weapon.
-- **Rule 22 (Legalism as Idol).** A statutory category ("all data") replaces a document-marking system.
-- **Rule 40 (Safeguards: principled or procedural).** Declassification is a procedural exit, not a principle that independently public knowledge is free to share.
+- **Rule 14 (Force and Compulsion).** Prior restraint beyond stopping an imminent use of a weapon.
+- **Rule 21 (Accountability of Power).** Declassification is the only exit, and it is an agency act, not a court finding that the knowledge is already public.
+- **Rule 23 (Knowledge and Speech).** Teaching the technique is the crime, even when the knowledge is independently derived. The category is "all data," not data the government marked.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

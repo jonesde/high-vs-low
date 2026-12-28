@@ -85,10 +85,9 @@ Medicinal-whiskey permit counts; state dry laws after 1933; Bureau of Prohibitio
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** Adult consumption is subordinated to a purity command.
-- **Rule 22 (Legalism as Idol).** A 0.5% line and an amendment become the law of a beverage.
-- **Rule 21 (Compulsion).** Force beyond stopping a trespass or assault.
-- **Rule 36 (Treatment of the Least).** Selective enforcement on poorer and immigrant districts.
-- **Rule 40 (Safeguards: principled or procedural).** Exceptions for church, doctor, and factory are the procedural holes.
+- **Rule 5 (Impartiality and Status).** Church, doctor, and factory are exempt; ordinary sellers and drinkers take the criminal track, and enforcement falls hardest on poorer and immigrant districts.
+- **Rule 6 (Individual Autonomy).** Adult consumption is subordinated to a purity command.
+- **Rule 14 (Force and Compulsion).** Force beyond stopping a trespass or assault.
+- **Rule 41 (Righteousness and Sin).** A 0.5% line and an amendment make a beverage a crime, whether or not anyone is harmed.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

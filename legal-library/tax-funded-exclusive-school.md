@@ -82,9 +82,8 @@ State ESA/voucher enrollment as a share of K-12; millage incidence on renters.
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 18 (Authority: chosen or imposed?).** The levy is imposed; the analog parent did not choose that desk.
-- **Rule 22 (Legalism as Idol).** "Free school" becomes the law of a compulsory purse.
-- **Rule 33 (Dominion: stewardship or ownership).** The millage is owned by the LEA.
-- **Rule 42 (Production: distributed or centralized).** Household instruction is distributed; the LEA is the node.
+- **Rule 7 (Individual Domain).** The levy is taken from the analog parent, who did not choose that desk and may not redirect the money.
+- **Rule 17 (Truthfulness and Concealment).** "Free school" is free at the door and compulsory at the levy.
+- **Rule 42 (Production, Wealth, and Power).** Household instruction is distributed; the LEA is the node and holds the millage.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

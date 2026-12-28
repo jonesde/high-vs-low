@@ -88,9 +88,8 @@ Kirtsaeng international exhaustion contrast; EU used-software *UsedSoft* (CJEU) 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** The buyer's use of a paid copy is subordinated to a form license.
-- **Rule 22 (Legalism as Idol).** "License" as a word in a EULA becomes the law that empties § 109.
-- **Rule 33 (Dominion: stewardship or ownership).** The vendor remains owner after the money has moved.
-- **Rule 42 (Production: distributed or centralized).** Used markets and local copies are distributed. Authentication servers and subscription stacks are centralized.
+- **Rule 7 (Individual Domain).** The buyer's use of a paid copy is controlled by a form license. The vendor remains owner after the money has moved.
+- **Rule 22 (Law and Legalism).** "License" as a word in a EULA empties § 109 for the buyer it was meant to protect.
+- **Rule 42 (Production, Wealth, and Power).** Used markets and local copies are distributed. Authentication servers and subscription stacks are centralized.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -90,10 +90,8 @@ Final reserve and capital rules when issued; whether any issuer holds Fed balanc
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 2 (Power hierarchy).** Issue is a permitted status.
-- **Rule 22 (Legalism as Idol).** "Payment stablecoin" plus a reserve list becomes the law of private money.
-- **Rule 33 (Dominion: stewardship or ownership).** Float and T-bill carry are owned by the issuer class.
-- **Rule 38 (Consequences: natural or artificial).** Non-interest is an artificial wedge between the ticket and bill rates.
-- **Rule 42 (Production: distributed or centralized).** Token rails can be distributed; the issuer license is centralized.
+- **Rule 5 (Impartiality and Status).** Issue is a permitted status.
+- **Rule 30 (Exchange, Work, and Debt).** Float and T-bill carry go to the issuer class; the holder is paid no interest.
+- **Rule 42 (Production, Wealth, and Power).** Token rails can be distributed; the issuer license is centralized.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

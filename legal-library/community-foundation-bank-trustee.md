@@ -82,8 +82,7 @@ CF Insights AUM by year; bank-trustee vs corporate-form community foundations; c
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 33 (Dominion: stewardship or ownership).** Perpetual endowment as ownership of the community's gift.
-- **Rule 42 (Production: distributed or centralized).** Local needs are distributed; the trust is a centralized node.
-- **Rule 22 (Legalism as Idol).** "Community foundation" becomes the law of the unspent gift.
+- **Rule 10 (Help and Need).** Living recipients take whatever the committee grants, when it grants.
+- **Rule 42 (Production, Wealth, and Power).** Local needs are distributed; the trust is a centralized node that holds the community's gift in perpetuity.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

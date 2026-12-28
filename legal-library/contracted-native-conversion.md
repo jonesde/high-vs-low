@@ -88,10 +88,10 @@ Denomination-level contract tables from Volume II appendices; Carlisle outing sy
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** The child's belief and language are not left as a "no."
-- **Rule 8 (Response to "No").** Family refusal is met with custody and contract.
-- **Rule 20 (Manipulation vs Teaching).** Conversion capacity is paid for, not offered as teaching one may refuse.
-- **Rule 21 (Compulsion).** Force beyond stopping an assault.
-- **Rule 36 (Treatment of the Least).** Native children in federal-church custody were the least.
+- **Rule 6 (Individual Autonomy).** The child's belief and language are not left to the child or the family.
+- **Rule 8 (Consent and Refusal).** Family refusal is met with custody and contract.
+- **Rule 14 (Force and Compulsion).** Force beyond stopping an assault.
+- **Rule 19 (Coercion vs Persuasion).** Conversion is enforced by punishment, not offered as teaching one may refuse.
+- **Rule 36 (Treatment of the Least).** Native children in federal-church custody were the least, and took the loss of family, the loss of language, and, in documented cases, death at school.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

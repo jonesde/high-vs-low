@@ -16,19 +16,20 @@ Read it on its own as a catalog of legal instruments and enforcement patterns.
 
 Use it with the High Law vs. Low Law skill when a text, policy, or institution needs concrete legal examples rather than only distinction-rule language. The skill's [Distinction Rule Table](../SKILL.md) is the conceptual layer; these entries are the applied layer. Each entry's **Framework notes** section names the relevant distinction rules by number and topic. It does not score the entry, assign an alignment percentage, or run the evaluation protocol.
 
-Typical rule clusters for this library:
+Rule numbers in this library refer to rule table v2.0; for v1.0 numbers, see the [rule crosswalk](../references/rule-crosswalk-v1-v2.md). Typical rule clusters for this library:
 
 | Cluster | Rules | What they pick up in these entries |
 | ------- | ----- | ---------------------------------- |
-| Status and hierarchy | 1, 2 | Some parties treated as above others; hierarchy presented as the natural legal order |
-| Domain and taking | 7, 13, 15 | Taking or damaging another party's domain; treating the counterpart as an object; expanding rather than restoring |
-| Legalism and punishment | 21, 22, 25, 28 | Compulsion beyond preservation; law as idol; punitive vs restorative justice; fairness as equal suffering for the lower-status party only |
-| Artificial process | 38, 40 | Man-made, status-dependent consequences; procedural safeguards that function as loopholes |
-| Enclosure and centralization | 6, 8, 33, 36, 42 | Restricted autonomy; "no" with cost; ownership over stewardship; sacrifice of the least; centralized proprietary control |
-| First-receiver and interposition | 15, 38, 42 | New purchasing power or a title wedge at a designated desk; street lag; man-made distribution |
-| Franchise inversion | 18, 22, 33 | Belief, aid, or technique recoded as an institution's owned license |
+| Status and double standard | 5 | The same act treated as a crime, a debt, or a privilege depending on who does it |
+| Enclosure and centralization | 23, 42 | Practice, teaching, or speech that needs a license, a label, or an owner's leave; centralized control of production, wealth, and power |
+| Franchise inversion | 17, 22 | A stated purpose (belief, aid, safety) that differs from the operating one; a law kept, or used, at the cost of the people it was meant to protect |
+| Immunity and imposed authority | 18, 21 | Institutions and officials that those affected did not choose, or cannot question, sue, or correct |
+| Will, domain, and consent | 6, 7, 8 | Restricted autonomy; taking or controlling another party's domain; "no" with cost |
+| Compulsion and punishment | 14, 19, 25, 41 | Compulsion beyond preservation; obedience under threat; punishment for the lower-status party only; a crime defined by the rule, not by harm |
+| First-receiver and extraction | 15, 30, 38 | New purchasing power, a price wedge, or a title that pays one side at the other's cost; claims pressed beyond the loss; man-made, status-dependent consequences |
+| Harm, need, and the least | 9, 10, 13, 26, 36 | Harm or need defined by someone other than the person who has it; aid with a test of worth; the person handled as an object; the least kept out or given up |
 
-The [relational analysis skill](../relational/SKILL.md) is a complementary diagnostic: it asks whether a mechanism keeps pairwise relations mutual and generative or converts them into extraction, exclusion, or hierarchy. These entries supply the legal mechanisms that skill would classify.
+The [relational analysis skill](../relational-analysis/SKILL.md) is a complementary diagnostic: it asks whether a mechanism keeps pairwise relations mutual and generative or converts them into extraction, exclusion, or hierarchy. These entries supply the legal mechanisms that skill would classify.
 
 ---
 
@@ -128,7 +129,7 @@ Do not invent new domain or routing tokens without updating this README and `ind
 8. **Domain Tags** — short list matching frontmatter.
 9. **Sources** — numbered bibliography with titles, authors or publishers, years, and URLs.
 10. **Related Entries** — relative Markdown links to other files in this directory.
-11. **Framework notes** — required. Name the relevant distinction rules from [SKILL.md](../SKILL.md) by number and topic (for example, "Rule 22, Legalism as Idol"). Explain how this routing pattern illustrates those rules. Do not assign a High Law / Low Law score, do not run the evaluation protocol, and do not treat this section as a substitute for the four core elements.
+11. **Framework notes** — required. Name the relevant distinction rules from [SKILL.md](../SKILL.md) by number and topic (for example, "Rule 22, Law and Legalism"). Explain how this routing pattern illustrates those rules. Do not assign a High Law / Low Law score, do not run the evaluation protocol, and do not treat this section as a substitute for the four core elements.
 
 ### Optional body sections
 

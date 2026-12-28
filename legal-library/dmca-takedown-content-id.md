@@ -92,10 +92,9 @@ Lumen database notice studies; § 512(f) case outcomes (*Online Policy Group v. 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 8 (Response to "No"; consent).** An uploader's fair-use or originality claim is a "no" that triggers strikes, demonetization, or a counter-notice that invites a lawsuit.
-- **Rule 20 (Manipulation vs Teaching).** Automated claims change behavior (take down, mute, divert revenue) without teaching a copyright conclusion a court would reach.
-- **Rule 22 (Legalism as Idol).** The notice checklist and safe-harbor conditions become the law of the platform. The underlying copyright question is optional.
-- **Rule 40 (Safeguards: principled or procedural).** Counter-notice, disputes, and § 512(f) are procedural. They are slow relative to the automated claim and risky relative to the uploader's account.
-- **Rule 42 (Production: distributed or centralized).** User production is distributed. Matching and monetization control are centralized in catalog owners and the platform.
+- **Rule 8 (Consent and Refusal).** An uploader's fair-use or originality claim is a "no" that triggers strikes, demonetization, or a counter-notice that invites a lawsuit.
+- **Rule 21 (Accountability of Power).** Counter-notice, disputes, and § 512(f) are the uploader's ways to question a claim. They are slow relative to the automated claim, and the platform is immune for a good-faith takedown even if the material is later found noninfringing.
+- **Rule 23 (Knowledge and Speech).** Automated claims take down, mute, or divert revenue from published work without a copyright conclusion a court would reach. The notice checklist decides what stays up. The underlying copyright question is optional.
+- **Rule 42 (Production, Wealth, and Power).** User production is distributed. Matching and monetization control are centralized in catalog owners and the platform.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

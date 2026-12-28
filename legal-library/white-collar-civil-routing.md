@@ -99,11 +99,8 @@ SEC vs. DOJ dual-track counts by year; benefits-fraud charging vs. loss amount; 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The same deceit is a case about "markets" and "compliance" when the defendant is a firm, and a case about "fraud" when the defendant is a person without one.
-- **Rule 22 (Legalism as Idol).** Collateral-consequence doctrine and settlement procedure become the law that decides whether a crime is named.
-- **Rule 25 (Justice: restorative or punitive).** Street-level financial crime is punitive. Institutional financial crime is framed as remedial (disgorgement, monitors) even when victims are many.
-- **Rule 28 (Fairness: repair or equal suffering).** Headline penalties are presented as fairness. They do not equalize suffering with ordinary fraud defendants and often do not restore victims first.
-- **Rule 36 (Treatment of the Least).** Lower-income benefits and small-fraud defendants are the least, and they receive the criminal track.
-- **Rule 40 (Safeguards: principled or procedural).** DPAs, NPAs, and neither-admit-nor-deny orders are procedural off-ramps, not a principled line about culpability.
+- **Rule 5 (Impartiality and Status).** The same deceit is a case about "markets" and "compliance" when the defendant is a firm, and a case about "fraud" when the defendant is a person without one.
+- **Rule 17 (Truthfulness and Concealment).** DPAs, NPAs, and neither-admit-nor-deny orders resolve a case without a conviction, and often leave culpability unstated. Settlement procedure decides whether a crime is named.
+- **Rule 25 (Purpose of Justice).** Street-level financial crime is punitive. Institutional financial crime is framed as remedial (disgorgement, monitors) even when victims are many, and headline penalties often do not restore victims first.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

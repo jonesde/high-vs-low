@@ -80,9 +80,9 @@ State "gold and silver as tender" experiments and preemption; *Thompson v. Butle
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 8 (Response to "No").** Refusing the privileged ticket as payment of a dollar debt is not a permitted no.
-- **Rule 22 (Legalism as Idol).** Face value on the note is made the law of the debt.
-- **Rule 33 (Dominion: stewardship or ownership).** The issuer owns the unit that discharges everyone else's obligations.
-- **Rule 38 (Consequences: natural or artificial).** Discharge at par is an artificial consequence assigned to a class of paper.
+- **Rule 6 (Individual Autonomy).** Face value on the note overrides the unit the parties contracted for.
+- **Rule 8 (Consent and Refusal).** Refusing the privileged ticket as payment of a dollar debt is not a permitted no.
+- **Rule 38 (Source of Consequences).** Discharge at par is an artificial consequence assigned to a class of paper.
+- **Rule 42 (Production, Wealth, and Power).** The issuer owns the unit that discharges everyone else's obligations.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

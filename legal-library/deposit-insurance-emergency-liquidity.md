@@ -84,10 +84,8 @@ Dodd-Frank 13(3) "broad-based" and solvency constraints; 2023 uninsured-deposit 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Insured and window-eligible claims are more equal in a run.
-- **Rule 22 (Legalism as Idol).** "Unusual and exigent" is the hedge that opens a facility for a class.
-- **Rule 36 (Treatment of the Least).** Uninsured remainder and non-member claims are the least protected.
-- **Rule 40 (Safeguards: principled or procedural).** Insurance limits and 13(3) votes are procedural. They do not treat all dollar claims alike.
-- **Rule 42 (Production: distributed or centralized).** Funding centralizes into the designated core in stress.
+- **Rule 5 (Impartiality and Status).** Insured and window-eligible claims are more equal in a run. "Unusual and exigent" opens a facility for a class, not for a household.
+- **Rule 36 (Treatment of the Least).** Uninsured remainder and non-member claims are left to take the run while the core is kept safe.
+- **Rule 42 (Production, Wealth, and Power).** Funding centralizes into the designated core in stress.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

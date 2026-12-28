@@ -81,9 +81,9 @@ Repeal-state before/after facility counts if a named study; nursing-home CON as 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 2 (Power hierarchy).** The incumbent hospital is presented as the natural order of capacity.
-- **Rule 9 (Who defines harm).** "Need" is defined with the incumbent at the table.
-- **Rule 22 (Legalism as Idol).** "Certificate of need" becomes the law of whether the analog may treat.
-- **Rule 42 (Production: distributed or centralized).** Independent clinics are distributed; CON is the node.
+- **Rule 5 (Impartiality and Status).** The incumbent's beds stand; the same beds in the next clinic go to a hearing where the incumbent is a party.
+- **Rule 10 (Help and Need).** "Need" is defined with the incumbent at the table, not by the people who need care.
+- **Rule 23 (Knowledge and Speech).** An equipped analog may not treat until a "certificate of need" approves it.
+- **Rule 42 (Production, Wealth, and Power).** Independent clinics are distributed; CON is the node.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

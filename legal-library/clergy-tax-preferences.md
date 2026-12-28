@@ -96,9 +96,8 @@ Latest JCT table in place of the late-2010s range once a current JCX is pulled; 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The minister is not equal to the analog worker on the same house.
-- **Rule 22 (Legalism as Idol).** "Minister of the gospel" is the law of the exclusion.
-- **Rule 28 (Fairness: repair or equal suffering).** The exclusion is presented as fairness to clergy; it is not a repair of a taking.
-- **Rule 38 (Consequences: natural or artificial).** Untaxed housing is an artificial, status-dependent consequence.
+- **Rule 5 (Impartiality and Status).** The minister is not equal to the analog worker on the same house.
+- **Rule 17 (Truthfulness and Concealment).** The exclusion is presented as fairness to clergy; the Code does not scale it to poverty.
+- **Rule 38 (Source of Consequences).** Untaxed housing is an artificial reward added by the Code, not a result of the work.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

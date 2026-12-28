@@ -86,9 +86,7 @@ monetary, property, regulatory-control
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
 - **Rule 7 (Individual Domain).** Coin in hand is taken into the Treasury's domain at a set price.
-- **Rule 15 (Response to loss: retake or expand).** Redefinition expands the issuer's claims on the same metal.
-- **Rule 22 (Legalism as Idol).** "Hoarding" is the statutory name for holding the old unit.
-- **Rule 33 (Dominion: stewardship or ownership).** The metal becomes United States property.
-- **Rule 38 (Consequences: natural or artificial).** The new $35 price is an artificial unit, not a discovered weight.
+- **Rule 19 (Coercion vs Persuasion).** "Hoarding" is the statutory name for holding the old unit, and it carries a penalty.
+- **Rule 30 (Exchange, Work, and Debt).** The new $35 price gives the issuer the gain on the same metal, at the prior holder's cost.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

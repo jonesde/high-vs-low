@@ -105,9 +105,8 @@ TIGTA church-inquiry counts by year; 990-T filing among large churches; corporat
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The church is not equal to the analog charity on paper.
-- **Rule 22 (Legalism as Idol).** "Church" in § 508/6033/7611 is the law of the books.
-- **Rule 33 (Dominion: stewardship or ownership).** Public-facing exemption without public books is ownership of the dark franchise.
-- **Rule 40 (Safeguards: principled or procedural).** § 7611 is a procedural hole in examination, not a principle that large treasuries are private.
+- **Rule 5 (Impartiality and Status).** The church is not equal to the analog charity on paper.
+- **Rule 17 (Truthfulness and Concealment).** Public-facing exemption without public books keeps donors and members from seeing the money.
+- **Rule 21 (Accountability of Power).** § 7611 walls the church off from ordinary audit; it is not a principle that large treasuries are private.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

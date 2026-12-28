@@ -82,9 +82,8 @@ PVPA farmer's-exemption case law; Canadian *Schmeiser*; documented bag-tag enfor
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** The farmer's ordinary next-season planting is forbidden.
-- **Rule 22 (Legalism as Idol).** "Making" a soybean by planting becomes infringement.
-- **Rule 33 (Dominion: stewardship or ownership).** The vendor remains owner of the reproductive technique after sale.
-- **Rule 42 (Production: distributed or centralized).** Saved seed is distributed, local production. Single-season licensed seed centralizes the next generation.
+- **Rule 7 (Individual Domain).** The farmer's own harvest may not be planted next season. The vendor remains owner of the reproductive technique after sale.
+- **Rule 23 (Knowledge and Speech).** Saving and breeding seed is an old technique. Practicing it without a license becomes infringement.
+- **Rule 42 (Production, Wealth, and Power).** Saved seed is distributed, local production. Single-season licensed seed centralizes the next generation.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -88,10 +88,8 @@ CISA "switchboarding" timelines; post-*Murthy* state AG suits; § 230 reform bil
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 8 (Response to "No").** Dissent is met with invisibility, not argument.
-- **Rule 18 (Authority: chosen or imposed?).** Platform authority plus official flags are imposed as the price of an audience.
-- **Rule 20 (Manipulation vs Teaching).** "Misinformation" routing substitutes for teaching the disputed claim.
-- **Rule 22 (Legalism as Idol).** ToS plus "public health" becomes the law of the sentence.
-- **Rule 40 (Safeguards: principled or procedural).** Standing and § 230 are procedural exits from a merits hearing.
+- **Rule 8 (Consent and Refusal).** Platform terms plus official flags are imposed as the price of an audience.
+- **Rule 21 (Accountability of Power).** Standing and § 230 are exits from a merits hearing, so neither the official nor the platform has to answer the speaker.
+- **Rule 23 (Knowledge and Speech).** Dissent is met with invisibility, not argument. "Misinformation" routing substitutes for teaching the disputed claim.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

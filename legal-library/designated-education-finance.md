@@ -91,9 +91,8 @@ VA approved-school list vs Title IV overlap; a named Catholic mission-scholarshi
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The designated student is not equal to the analog instructor's pupil on the money.
-- **Rule 18 (Authority: chosen or imposed?).** The gate (recommend, veteran status, accreditation) is the price of the purse.
-- **Rule 22 (Legalism as Idol).** Status becomes the law of who may borrow to learn.
-- **Rule 33 (Dominion: stewardship or ownership).** Human capital is steered as an institutional residual.
+- **Rule 5 (Impartiality and Status).** The designated student is not equal to the analog instructor's pupil on the money; status decides who may borrow to learn.
+- **Rule 10 (Help and Need).** The giver steers the student, as human capital, to approved schools and endorsed careers.
+- **Rule 26 (Mercy and Forgiveness).** The aid is conditional: the gate (recommend, veteran status, accreditation) is the price of the purse.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

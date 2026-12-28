@@ -102,10 +102,8 @@ Chapter 7 and Chapter 13 distribution statistics from AOUSC; foreclosure timelin
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Priority is a legal ranking of persons' claims. The secured party is "more equal" as to the asset.
-- **Rule 15 (Response to loss: retake or expand).** Deficiency judgments and continuing collection expand beyond the collateral. Self-help plus deficiency is more than restoration of the unpaid loan from the pledged thing.
-- **Rule 22 (Legalism as Idol).** Perfection and priority are formal. Missing a filing statement can erase a lifetime of "true" credit. The container is the right.
-- **Rule 33 (Dominion: stewardship or ownership).** Collateral is treated as the creditor's to take, not as a relationship to restructure first.
-- **Rule 42 (Production: distributed or centralized).** Access to capital is centralized in parties who can run Article 9 and mortgage machinery. Household and small-firm production sits downstream of that stack.
+- **Rule 5 (Impartiality and Status).** Priority is a legal ranking of persons' claims, and it turns on a filing that takes paper, systems, and counsel. The secured party is "more equal" as to the asset.
+- **Rule 15 (Response to Loss).** Collateral is treated as the creditor's to take, not as a relationship to restructure first. Deficiency judgments and continuing collection then pursue everything owed beyond the pledged thing.
+- **Rule 42 (Production, Wealth, and Power).** Access to capital is centralized in parties who can run Article 9 and mortgage machinery. Household and small-firm production sits downstream of that stack.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

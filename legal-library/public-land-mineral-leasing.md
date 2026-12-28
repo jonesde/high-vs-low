@@ -82,9 +82,8 @@ Onshore royalty rates after Inflation Reduction Act changes; idle-acreage statis
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 2 (Power hierarchy).** Competitive sale still ranks who may extract.
-- **Rule 22 (Legalism as Idol).** The lease is the law of the mineral.
-- **Rule 33 (Dominion: stewardship or ownership).** Title stays public; exclusive use is private.
-- **Rule 42 (Production: distributed or centralized).** Extraction capacity is distributed; the lease slot is centralized.
+- **Rule 5 (Impartiality and Status).** Competitive sale still ranks who may extract.
+- **Rule 30 (Exchange, Work, and Debt).** Title stays public; exclusive use is private, and the residual public gets nothing from acreage held off production.
+- **Rule 42 (Production, Wealth, and Power).** Extraction capacity is distributed; the lease slot is centralized.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -91,9 +91,8 @@ State COVID mandate maps; federal-contractor EO litigation; Title IX / education
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** The body's "no" costs the job or the grant.
-- **Rule 8 (Response to "No").** Refusal is met with exclusion from the federally touched livelihood.
-- **Rule 18 (Authority: chosen or imposed?).** The condition is imposed as the price of remaining in the system.
-- **Rule 22 (Legalism as Idol).** "Condition of participation" is the law of the needle.
+- **Rule 5 (Impartiality and Status).** The caption of the agency decides the same "no": hospital workers under a "condition of participation" lost; many private-sector workers under the ETS did not.
+- **Rule 6 (Individual Autonomy).** The person's choice about their own body is subordinated to a federal condition.
+- **Rule 8 (Consent and Refusal).** The body's "no" costs the job or the grant. The condition is imposed as the price of remaining in the system.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -91,11 +91,10 @@ TRO grant rates in selected business courts; wage-threshold maps; DTSA filing co
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy and self-determination).** The worker's will to leave and work is subordinated to a prior form contract.
-- **Rule 8 (Response to "No").** Quitting, or saying no to a non-compete as a condition of a new job, carries injunctions, fees, and lost offers.
-- **Rule 11 (Consensus: voluntary or imposed?).** "Agreement" here is often a condition of getting or keeping work, not a negotiated consensus.
-- **Rule 22 (Legalism as Idol).** Reasonableness tests and legitimate-interest language look like limits. The TRO calendar is the operating law.
-- **Rule 33 (Dominion: stewardship or ownership).** The employer claims ownership of the worker's future labor, not stewardship of an identified secret.
-- **Rule 42 (Production: distributed or centralized).** Independent practice and new firms are distributed production. Non-competes centralize who may produce.
+- **Rule 6 (Individual Autonomy).** The worker's will to leave and work is subordinated to a prior form contract.
+- **Rule 8 (Consent and Refusal).** Quitting, or saying no to a non-compete as a condition of a new job, carries injunctions, fees, and lost offers. "Agreement" here is often a condition of getting or keeping work.
+- **Rule 22 (Law and Legalism).** Reasonableness tests and legitimate-interest language look like limits that protect the worker. The TRO calendar is the operating law, and the worker absorbs the delay even after a later win.
+- **Rule 23 (Knowledge and Speech).** The employer claims the worker's general skill and future labor as if they were an identified secret.
+- **Rule 42 (Production, Wealth, and Power).** Independent practice and new firms are distributed production. Non-competes centralize who may produce.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

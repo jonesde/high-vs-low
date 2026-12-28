@@ -84,9 +84,9 @@ State truancy-court volumes; age-bound tables; 1647 Massachusetts "Old Deluder S
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Autonomy).** The child's days are not the family's to allocate as of right.
-- **Rule 18 (Authority: chosen or imposed?).** Attendance is imposed; *Pierce* is a paid analog, not a chosen no.
-- **Rule 21 (Compulsion).** Compulsory days are not limited to stopping assault.
-- **Rule 22 (Legalism as Idol).** The day-count becomes the law of instruction.
+- **Rule 6 (Individual Autonomy).** The child's days are not the family's to allocate as of right.
+- **Rule 14 (Force and Compulsion).** Compulsory days are not limited to stopping assault.
+- **Rule 19 (Coercion vs Persuasion).** Attendance is demanded under threat of truancy process; *Pierce* is a paid analog, not a chosen no.
+- **Rule 22 (Law and Legalism).** The day-count is enforced against the family, with no showing that the child cannot read.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -93,10 +93,9 @@ Fifty-state exemption map with repeal dates; CHILD case tables; FLDS charging ti
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 7 (Individual Domain).** The child's body is not restored; the parent's statutory faith is.
-- **Rule 21 (Compulsion).** The child cannot refuse the withholding.
-- **Rule 22 (Legalism as Idol).** The exemption line is the law of the death.
-- **Rule 36 (Treatment of the Least).** The child is the least.
-- **Rule 38 (Consequences: natural or artificial).** Criminal exposure for the analog parent is artificial; so is the exemption.
+- **Rule 5 (Impartiality and Status).** The analog parent is prosecuted for the same omission the exempt parent may make.
+- **Rule 7 (Individual Domain).** The parent's statutory faith governs the child's body, and the child cannot refuse the withholding.
+- **Rule 22 (Law and Legalism).** The child-protection code keeps the exemption at the cost of the child it was meant to protect.
+- **Rule 36 (Treatment of the Least).** The child is the least, given up for the group whose tradition is written into the code.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

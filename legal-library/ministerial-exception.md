@@ -86,9 +86,8 @@ Circuit table post-*Our Lady*; FLSA ministerial cases; religious-hospital employ
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The religious employer is not equal to the analog school before Title VII.
-- **Rule 8 (Response to "No").** The worker's statutory "no" (disability, retaliation) is met with dismissal.
-- **Rule 22 (Legalism as Idol).** "Minister" becomes the law of the civil-rights statute.
-- **Rule 40 (Safeguards: principled or procedural).** The exception is a procedural hole in Title VII, not a principle that disability has no workplace meaning.
+- **Rule 5 (Impartiality and Status).** The religious employer is not equal to the analog school before Title VII.
+- **Rule 8 (Consent and Refusal).** The worker's "no" can be met with retaliation, and the statutory claim is closed.
+- **Rule 21 (Accountability of Power).** The exception puts the religious employer beyond a civil-rights suit by the worker it fired.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

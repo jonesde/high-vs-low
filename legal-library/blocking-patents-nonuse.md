@@ -86,9 +86,7 @@ ITC exclusion orders as a working-requirement-free veto; documented sleeping-pat
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 15 (Response to loss: retake or expand).** The owner takes exclusion beyond any working use of the invention.
-- **Rule 22 (Legalism as Idol).** The exclusive right is the law even when nothing is made.
-- **Rule 33 (Dominion: stewardship or ownership).** Ownership without stewardship of the technique.
-- **Rule 42 (Production: distributed or centralized).** Equipped firms are distributed capacity. The unworked exclusive right idles them.
+- **Rule 23 (Knowledge and Speech).** A technique others know how to practice needs the owner's leave, even when the owner makes nothing.
+- **Rule 42 (Production, Wealth, and Power).** Equipped firms are distributed capacity. The unworked exclusive right idles them.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

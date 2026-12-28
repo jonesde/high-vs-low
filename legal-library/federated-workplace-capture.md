@@ -89,8 +89,8 @@ CFC participation rules over time; state solicitation-bond amounts; UW designati
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 18 (Authority: chosen or imposed?).** The allocation committee is imposed as the price of workplace giving.
-- **Rule 22 (Legalism as Idol).** One campaign becomes the law of the gift.
-- **Rule 42 (Production: distributed or centralized).** Local shops are distributed; the card is a centralized node.
+- **Rule 6 (Individual Autonomy).** One campaign decides the gift; the worker does not choose the end agency.
+- **Rule 18 (Authority and Obedience).** The allocation committee is imposed by the employer's contract, and neither the giver nor the recipient sits on it.
+- **Rule 42 (Production, Wealth, and Power).** Local shops are distributed; the card is a centralized node.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

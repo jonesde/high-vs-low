@@ -102,11 +102,9 @@ Length of wage lag vs. asset-price response in specific QE episodes (cite series
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** Access to new balances is a ranked slot, not a general condition.
-- **Rule 15 (Response to loss: retake or expand).** Issue expands claims on real resources before the unit is marked down in wages.
-- **Rule 22 (Legalism as Idol).** Par on the note plus dealer eligibility is the operating law of distribution.
-- **Rule 36 (Treatment of the Least).** Lagging wages and cash are the delayed end.
-- **Rule 38 (Consequences: natural or artificial).** Dilution is an artificial, path-dependent consequence of who is wired to the Desk.
-- **Rule 42 (Production: distributed or centralized).** Street production is distributed; the impulse is centralized.
+- **Rule 5 (Impartiality and Status).** Access to new balances is a ranked slot, not a general condition.
+- **Rule 30 (Exchange, Work, and Debt).** Issue expands first receivers' claims on real resources before the unit is marked down; lagging wages and cash bear the cost.
+- **Rule 38 (Source of Consequences).** Dilution is an artificial, path-dependent consequence of who is wired to the Desk.
+- **Rule 42 (Production, Wealth, and Power).** Street production is distributed; the impulse is centralized.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

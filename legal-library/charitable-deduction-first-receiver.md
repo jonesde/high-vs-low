@@ -85,9 +85,8 @@ JCT expenditure totals by year and income class; Pease limitation history; non-i
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The high-bracket itemizer is not equal to the analog giver after tax.
-- **Rule 15 (Response to loss: retake or expand).** The Treasury forgoes revenue in excess of any identified beneficiary's receipt.
-- **Rule 22 (Legalism as Idol).** The receipt from a qualifying org is the law of the gift.
-- **Rule 38 (Consequences: natural or artificial).** Deductibility is an artificial, status-dependent consequence.
+- **Rule 5 (Impartiality and Status).** The high-bracket itemizer is not equal to the analog giver after tax, and the same gift is deductible only with a receipt from a qualifying org.
+- **Rule 17 (Truthfulness and Concealment).** The Treasury forgoes revenue in the name of helping people, but the Code scores the donor, not the meal.
+- **Rule 38 (Source of Consequences).** Deductibility is an artificial, status-dependent consequence.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

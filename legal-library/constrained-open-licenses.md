@@ -93,9 +93,8 @@ Distro and cloud-vendor responses to SSPL; Redis trademark/fork history; systema
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 8 (Response to "No").** Using the published technique to compete is met with copyright, not a fork.
-- **Rule 22 (Legalism as Idol).** "Open" in the README is the hedge. The additional use grant is the law.
-- **Rule 33 (Dominion: stewardship or ownership).** Stewardship language (community, commons) over an ownership reservation.
-- **Rule 42 (Production: distributed or centralized).** Visible source looks distributed. Field-of-use and dual-license exceptions centralize who may produce at scale.
+- **Rule 5 (Impartiality and Status).** The originator may sell the reserved use. The same use by a competitor with the same code is met with copyright.
+- **Rule 17 (Truthfulness and Concealment).** "Open" in the README is not what the additional use grant says. Stewardship language (community, commons) covers an ownership reservation.
+- **Rule 42 (Production, Wealth, and Power).** Visible source looks distributed. Field-of-use and dual-license exceptions centralize who may produce at scale.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

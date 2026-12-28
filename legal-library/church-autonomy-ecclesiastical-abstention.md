@@ -85,9 +85,9 @@ Circuit table on negligent-supervision vs autonomy; congregation-property fights
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The institution is not equal to the member before a court.
-- **Rule 18 (Authority: chosen or imposed?).** The church tribunal is imposed as the last word on the member's civil claim.
-- **Rule 22 (Legalism as Idol).** "Ecclesiastical question" becomes the law of the injury.
-- **Rule 40 (Safeguards: principled or procedural).** Abstention is a procedural hole, not a principle that battery has a hearing.
+- **Rule 5 (Impartiality and Status).** The institution is not equal to the member before a court.
+- **Rule 18 (Authority and Obedience).** The church tribunal is imposed as the last word on the member's civil claim.
+- **Rule 21 (Accountability of Power).** Abstention can put the institution beyond suit, even for battery or fraud.
+- **Rule 22 (Law and Legalism).** A liberty meant for belief and expression protects the institution at the injured member's cost.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

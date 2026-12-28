@@ -92,10 +92,8 @@ Copyright Office security-research exemption text by cycle; documented talk canc
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 6 (Individual autonomy).** Studying a device you have is subordinated to the vendor's lock.
-- **Rule 20 (Manipulation vs Teaching).** Teaching how a TPM works is recast as trafficking.
-- **Rule 22 (Legalism as Idol; hedge-as-law).** A copyright anti-circumvention rule becomes a publication ban.
-- **Rule 40 (Safeguards: principled or procedural).** Exemptions and bounty NDAs are procedural. They do not establish a right to know.
-- **Rule 42 (Production: distributed or centralized).** Independent literature is distributed knowledge. Vendor-only research centralizes it.
+- **Rule 5 (Impartiality and Status).** Vendor labs and invited bounty hunters may study the lock. An uninvited researcher with the same machines does so at legal risk.
+- **Rule 7 (Individual Domain).** A device you own stays under the vendor's lock, even for study.
+- **Rule 23 (Knowledge and Speech).** Teaching how a TPM works is recast as trafficking. A copyright anti-circumvention rule becomes a publication ban, and exemptions do not establish a right to know.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

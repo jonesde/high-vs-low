@@ -96,10 +96,9 @@ Circuit grant-rate tables; state PECRA-style statutes; *Bivens* constriction as 
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The official is not equal to the private analog before a damages jury.
-- **Rule 14 (Defensive Force).** The shield covers force that is not limited to stopping an assault.
-- **Rule 22 (Legalism as Idol).** "Clearly established" in a nearly identical case becomes the law of the Constitution.
-- **Rule 36 (Treatment of the Least).** Raided and jailed people without counsel for a § 1983 appeal are the least.
-- **Rule 40 (Safeguards: principled or procedural).** Interlocutory appeal and factual-match doctrine are procedural holes, not a principle that rights have a remedy.
+- **Rule 5 (Impartiality and Status).** The official is not equal to the private analog before a damages jury.
+- **Rule 14 (Force and Compulsion).** The shield covers force that is not limited to stopping an assault.
+- **Rule 21 (Accountability of Power).** Interlocutory appeal and factual-match doctrine let the official avoid answering to the people raided, shot, or jailed.
+- **Rule 22 (Law and Legalism).** Section 1983 was written for people deprived of a right. The "clearly established" gloss leaves it to them on paper and closes the damages action in practice.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

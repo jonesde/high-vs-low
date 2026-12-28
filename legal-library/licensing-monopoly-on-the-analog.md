@@ -82,9 +82,8 @@ X waiver for buprenorphine (now repealed); Purdue plea vs. street sentencing; bo
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 1 (Pride vs Humility and Equality).** The same pills, ranked by who holds a number.
-- **Rule 18 (Authority: chosen or imposed?).** The guild's definition of practice is imposed on the patient and the dissident doctor.
-- **Rule 22 (Legalism as Idol).** Registration is the law of the molecule.
-- **Rule 33 (Dominion: stewardship or ownership).** The profession owns lawful access.
+- **Rule 5 (Impartiality and Status).** The same pills, ranked by who holds a number.
+- **Rule 23 (Knowledge and Speech).** Practice needs a registration, and the guild's definition of practice is imposed on the patient and the dissident doctor.
+- **Rule 42 (Production, Wealth, and Power).** The profession and its boards hold a monopoly on lawful access.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.

@@ -86,10 +86,8 @@ Advisory-committee conflict disclosures by year; ACIP liaison-organization list;
 
 Relevant distinction rules from [SKILL.md](../SKILL.md):
 
-- **Rule 9 (Who defines harm).** The fee-and-association record defines medical harm and medical use.
-- **Rule 18 (Authority: chosen or imposed?).** Official evidence is imposed as the condition of lawful practice.
-- **Rule 20 (Manipulation vs Teaching).** Independent teaching that contradicts the record is routed as danger, not as argument.
-- **Rule 22 (Legalism as Idol).** "Accepted medical use" and a user-fee clock become the law of the fact.
-- **Rule 42 (Production: distributed or centralized).** Clinical observation is distributed; the mint of evidence is centralized.
+- **Rule 10 (Help and Need).** The fee-and-association record, not the patient, defines medical use.
+- **Rule 21 (Accountability of Power).** The agency is scored on a user-fee clock the industry pays for, and no hearing lets independent evidence bind it.
+- **Rule 23 (Knowledge and Speech).** Official evidence is imposed as the condition of lawful practice, and independent teaching that contradicts the record is routed as danger, not as argument. Clinical observation is distributed; the mint of evidence is centralized.
 
 Do not score this entry. The rules name the pattern; they do not replace the instruments or the evidence.
