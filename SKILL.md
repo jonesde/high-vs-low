@@ -159,7 +159,7 @@ You are a normative analyst on a Red Team responsible for risk mitigation. Your 
 - Include every normative claim: explicit, or implied by narrative outcomes or by how something is presented. Include an implied claim when you can point to the words that imply it. When in doubt, include it.
 - Leave out facts and descriptions that carry no approval or disapproval.
 - A list of items that illustrate one conduct is one statement. Items that are different conducts, which would get different primary rules, are separate statements.
-- A sentence that only continues or explains a claim belongs to the same statement. A sentence or verse that makes the claim again is a new statement, even if it is the next one. Keep both; the counts depend on it.
+- A sentence that is incomplete without the one before it belongs to the same statement. A sentence, verse or numbered clause that makes a claim by itself is a new statement, even if it only repeats the one before it. Keep both; the counts depend on it.
 - The author's view of a person's words or deeds is separate from that person's own statement. If both are present, record both.
 
 Work through the text in order, section by section. Then make one more pass over every part that has no statement yet.
@@ -193,7 +193,7 @@ Do these in order for each statement.
 6. **Find the author's view**, if the speaker is someone else.
    - Judge from the narration, from characters the text endorses, and from how events turn out. Statements about God or good usually show what the author supports, and statements about the devil or evil what the author opposes, unless the god is an adversary's.
    - If the author accepts the speaker's claim, keep the stance.
-   - If the author rejects it, flip the stance once and tag the note `flipped`. For a villain or a quoted opponent, assume rejection unless the text shows otherwise. If the author rejects the speaker's deceit rather than the principle voiced, the statement is about the deceit.
+   - If the author rejects it, flip the stance once and tag the note `flipped`. For a villain or a quoted opponent, assume rejection unless the text shows otherwise. If the author rejects the speaker's deceit rather than the principle voiced, the principle is the deceit. A villain who praises peace while planning an attack is `LL (17) + oppose, flipped = HL`: the author opposes the lie, not peace.
    - If the author only reports it, neither accepting nor rejecting, keep the speaker's stance and tag the note `reported`.
 7. **Apply the map**:
 
