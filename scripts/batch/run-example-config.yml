@@ -4,11 +4,11 @@
 # Usage:
 #   python3 run-sqlite.py run-example-config.yml
 #
-# All fields are optional. CLI arguments override YAML values.
+# Only db is required. Command line options override the values here. An empty value means the default.
 # Fields with defaults shown as comments indicate the fallback value.
 # ---------------------------------------------------------------------------
 
-# Database file path (required unless --db passed via CLI)
+# Database file path
 db: my_documents.db
 
 # ---------------------------------------------------------------------------
@@ -25,24 +25,32 @@ api-key: ""
 # Model name (passed to the LLM client), default: ""
 model: ""
 
+# Extra fields for each request, added to the defaults shown here. Use null to leave out a field that the
+# endpoint does not accept. Raise the token limits if replies are cut off.
+# request-options:
+#   reasoning_effort: high
+#   reasoning: "on"
+#   max_completion_tokens: 40000
+#   max_tokens: 40000
+
 # Human-readable name for this endpoint (shown in progress lines), default: "main"
 name: "main"
 
 # Number of parallel threads for the main endpoint, default: 1
 parallel: 1
 
-# Number of review iterations per record (0 = skip review phase), default: 3
+# Most review passes per document, default: 3. Reviewing stops when a pass changes no statements. 0 = no review
 reviews: 3
 
 # ---------------------------------------------------------------------------
 # Record selection
 # ---------------------------------------------------------------------------
 
-# Process only the first N matching records, default: None (no limit)
-limit: 100
+# Process at most N of the matching documents that have work to do, default: None (no limit)
+# limit: 100
 
 # Start processing from this record ID (inclusive), default: None (start from beginning)
-start-id: 0
+# start-id: 1
 
 # Custom SQL WHERE clause (without the "WHERE" keyword), default: None (no filter)
 where: ""
@@ -57,31 +65,29 @@ table: documents
 # Column containing the document text to evaluate, default: "doc_text"
 document-column: doc_text
 
-# TODO: add support for id-column, and the 4 eval cols (count_hl, count_ll, score, evaluation)
-
 # ---------------------------------------------------------------------------
 # Operation mode flags
 # ---------------------------------------------------------------------------
 
-# Use stub AI client for testing (deterministic responses, no LLM calls), default: false
+# Use fixed answers instead of a model, for testing on a copy of the database, default: false
 stub: false
 
-# Skip the evaluation phase entirely (only do reviews/merges), default: false
+# Only review documents that already have an evaluation, default: false. Drafts are ignored when this is on
 skip-evaluation: false
 
 # Skip the review phase (equivalent to reviews: 0), default: false
 skip-review: false
 
-# Merge records from another database into this one, default: None (no merge)
+# Merge the evaluations of another database into this one, default: None (no merge). Back up this one first
 # merge-from: other_database.db
 
-# Print planned actions without modifying the database, default: false
+# List the selected documents and their next step, and change nothing, default: false
 dry-run: false
 
-# Reset all evaluation data before processing, default: false
+# First clear the evaluations, drafts and extracted statements of the selected documents, default: false
 reset: false
 
-# Only reset evaluation data and exit (do not process), default: false
+# Clear the selected documents as above and exit, default: false
 reset-only: false
 
 # Produce detailed evaluation reports (longer LLM calls, more context), default: false
@@ -92,32 +98,35 @@ detailed: false
 # ---------------------------------------------------------------------------
 # Draft mode: send documents to secondary LLM endpoints for parallel
 # evaluation. Each draft endpoint gets its own thread pool and review
-# iterations. After all drafts complete, a merge thread consolidates
-# results into the main evaluation.
+# iterations. When all drafts of a document are done, the main endpoint
+# merges them into its evaluation and reviews the result.
+#
+# The order matters: the first draft has priority when drafts disagree,
+# so list the best model first.
 #
 # When 'drafts' is non-empty, the script runs in draft mode:
 #   - Draft endpoints process documents (eval + review)
-#   - A merge thread consolidates draft results into main eval
-#   - The main endpoint config above is used only for the merge step
+#   - The main endpoint above only merges and reviews
+#   - If a draft fails, its document waits and the next run tries it again
 #
-# Each draft endpoint supports these fields:
+# Each draft endpoint supports the fields below, and request-options:
 
 drafts:
   # --- Draft endpoint 1 ---
-  - endpoint: "http://10.1.0.243:8080/v1"
-    api-key: ""
-    model: ""
-    name: "Gemma4 12B"
-    parallel: 2
-    reviews: 2
-
-  # --- Draft endpoint 2 ---
   - endpoint: "http://10.1.0.191:1234/v1"
     api-key: ""
     model: ""
     name: "Qwen3.6 35B"
     parallel: 1
     reviews: 1
+
+  # --- Draft endpoint 2 ---
+  - endpoint: "http://10.1.0.243:8080/v1"
+    api-key: ""
+    model: ""
+    name: "Gemma4 12B"
+    parallel: 2
+    reviews: 2
 
   # --- Draft endpoint 3 (example with skip review) ---
   # - endpoint: "10.1.0.100"

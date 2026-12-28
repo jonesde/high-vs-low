@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""
+Tests for verify-report.py, db_stmt_extract.py and run-sqlite.py. Standard library only; needs no model.
+
+Usage: python3 tests/test_scripts.py
+
+run-sqlite.py is run as a real command against a small local server that answers like an OpenAI-compatible endpoint.
+"""
+import importlib.util
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RUN = os.path.join(ROOT, "scripts", "batch", "run-sqlite.py")
+EXTRACT = os.path.join(ROOT, "scripts", "db_stmt_extract.py")
+VERIFY = os.path.join(ROOT, "scripts", "verify-report.py")
+MARKER = "_END_OF_UPDATED_REPORT_"
+
+try:
+    import yaml  # noqa: F401  run-sqlite.py needs it for config files
+    HAS_YAML = True
+except ImportError:
+    HAS_YAML = False
+
+
+def read(*path):
+    with open(os.path.join(ROOT, *path), "r", encoding="utf-8") as f:
+        return f.read()
+
+
+spec = importlib.util.spec_from_file_location("verify_report", VERIFY)
+verify = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(verify)
+
+REPORT, SOURCE = read("scripts", "batch", "test-report.md"), read("tests", "texts", "villain-speech.txt")
+REPORT_V1 = REPORT.replace("**Rule Table**: v2.0\n\n", "")
+DDL = read("scripts", "batch", "default-tables.sql")
+
+
+class VerifyReportTest(unittest.TestCase):
+    def issues(self, old="", new="", source=None):
+        self.assertIn(old, REPORT)
+        return "\n".join(verify.verify(REPORT.replace(old, new, 1), source)["issues"])
+
+    def test_good_report(self):
+        self.assertEqual(self.issues(source=SOURCE), "")
+        self.assertEqual(verify.fix(REPORT), REPORT)
+
+    def test_rule_cells(self):
+        self.assertIn("rule 99 does not exist", self.issues("| 4-LL |", "| 99-LL |"))
+        self.assertIn("not in the form", self.issues("| 4-LL |", "| 4-XX |"))
+        self.assertIn("not in the form", self.issues("| 4-LL |", "| banana |"))
+        self.assertIn("listed 2 times", self.issues("| 4-LL |", "| 4-LL,4-LL |"))
+
+    def test_decision_notes(self):
+        note = "LL (4) + oppose, flipped = HL;"
+        self.assertIn("gives HL, but the note says LL", self.issues(note, "LL (4) + oppose, flipped = LL;"))
+        self.assertIn("the row is in the HL table", self.issues(note, "LL (4) + support = LL;"))
+        self.assertIn("names rule 5 as primary", self.issues(note, "LL (5) + oppose, flipped = HL;"))
+        self.assertIn("principle should be LL", self.issues(note, "HL (4) + support, flipped = HL;"))
+        self.assertNotIn("principle should be", self.issues(note, "HL (4) + support, test, flipped = HL;"))
+        self.assertIn("do not start like", self.issues(note, "because it is good"))
+
+    def test_cells(self):
+        self.assertIn("9 columns", self.issues('"\'You call me hard', '"\'You | call me hard'))
+        self.assertIn("empty Decision Notes", self.issues(re.search(r"LL \(4\) \+ oppose, flipped[^|]*", REPORT).group(0), " "))
+
+    def test_quotes_and_locations(self):
+        self.assertIn("not in the source text", self.issues("You are not here to ask why", "You are not here to question", SOURCE))
+        self.assertIn("location is L013", self.issues("| 3 | L005 |", "| 3 | L013 |", SOURCE))
+
+    def test_counts_are_checked_and_fixed(self):
+        broken = REPORT.replace("(14 statements)", "(11 statements)").replace("**Score**: (100.0 - 0.0) / 10 = **10.0**", "**Score**: (80.0 - 20.0) / 10 = **6.0**")
+        self.assertGreaterEqual(len(verify.verify(broken)["issues"]), 2)
+        self.assertEqual(verify.fix(broken), REPORT)
+
+    def test_fix_refuses_damaged_reports(self):
+        for old, new in (("| 3 | L005 |", "| 3 |"), ("## Scoring Summary", "## Scores")):
+            with self.assertRaises(verify.ReportError):
+                verify.fix(REPORT.replace(old, new, 1))
+
+    def test_missing_section_and_topics(self):
+        self.assertIn("Missing section: ## Overview", self.issues("## Overview", "## Introduction"))
+        other_topic = re.sub(r"(\| 1 \| L005 \|[^|]*\|[^|]*\|)[^|]*\|", r"\1 Other: Topic |", REPORT, count=1)
+        self.assertIn("not in the Key Topics list: Other: Topic", "\n".join(verify.verify(other_topic)["issues"]))
+
+    def test_v1_reports_do_not_get_rule_errors(self):
+        result = verify.verify(REPORT_V1.replace("| 4-LL |", "| 4-LL (primary) |"))
+        self.assertEqual((result["version"], result["issues"]), ("v1.0", []))
+
+    def test_scores_round_half_up(self):
+        self.assertEqual([str(verify.calc_score(*c)) for c in ((9, 7), (7, 9), (0, 0), (3, 0))], ["1.3", "-1.3", "0.0", "10.0"])
+
+
+class FakeModel:
+    """A local endpoint. answer(kind, title, n) returns the reply text, or a dict to misbehave in other ways."""
+
+    def __init__(self, answer=None):
+        self.answer = answer or (lambda kind, title, n: "## CHANGES SUMMARY\nNO_CHANGES" if kind == "review" else REPORT)
+        self.calls, self.prompts = [], []
+        fake = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                prompt = body["messages"][1]["content"]
+                kind = prompt.split()[0].lower()
+                title = re.search(r'titled "(.*?)"', prompt).group(1)
+                fake.calls.append((kind, title))
+                fake.prompts.append(prompt)
+                reply = fake.answer(kind, title, sum(c == (kind, title) for c in fake.calls))
+                reply = reply if isinstance(reply, dict) else {"text": reply}
+                self.send_response(reply.get("status", 200))
+                self.end_headers()
+                if reply.get("status", 200) != 200:
+                    self.wfile.write(b"no")
+                    return
+                chunks = [{"choices": [{"delta": {"content": reply.get("text", "")}}], "usage": None}]
+                if "error" in reply:
+                    chunks.append({"error": {"message": reply["error"]}})
+                elif reply.get("finish", "stop"):
+                    chunks.append({"choices": [{"delta": {}, "finish_reason": reply.get("finish", "stop")}],
+                                   "usage": {"prompt_tokens": 5, "completion_tokens": 7, "completion_tokens_details": None}})
+                for chunk in chunks:
+                    self.wfile.write(f"data: {json.dumps(chunk)}\n\n".encode())
+                if reply.get("finish", "stop") and "error" not in reply:
+                    self.wfile.write(b"data: [DONE]\n\n")
+
+            def log_message(self, *_):
+                pass
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.url = f"http://127.0.0.1:{self.server.server_port}/v1"
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
+class RunSqliteTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = folder.name
+        self.db = self.make_db("docs.db", [(n, None, None) for n in range(1, 6)])
+
+    def make_db(self, name, rows, ddl=DDL):
+        """rows: (id, evaluation, eval_status); the year is 1970 + id."""
+        path = os.path.join(self.folder, name)
+        conn = sqlite3.connect(path)
+        conn.executescript(ddl)
+        conn.executemany("INSERT INTO documents (id, doc_title, year, doc_text, evaluation, eval_status) VALUES (?, ?, ?, ?, ?, ?)",
+                         [(n, f"Doc {n}", 1970 + n, SOURCE, evaluation, status) for n, evaluation, status in rows])
+        conn.commit()
+        conn.close()
+        return path
+
+    def model(self, answer=None):
+        model = FakeModel(answer)
+        self.addCleanup(model.close)
+        return model
+
+    def sql(self, query, db=None):
+        conn = sqlite3.connect(db or self.db)
+        try:
+            with conn:
+                return conn.execute(query).fetchall()
+        finally:
+            conn.close()
+
+    def run_batch(self, *options, first=None, code=0):
+        result = subprocess.run([sys.executable, RUN, first or self.db, *map(str, options)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, code, result.stdout[-3000:] + result.stderr[-2000:])
+        return result.stdout + result.stderr
+
+    def statuses(self):
+        return dict(self.sql("SELECT id, eval_status FROM documents"))
+
+    def write_config(self, text):
+        path = os.path.join(self.folder, "config.yml")
+        with open(path, "w") as f:
+            f.write(text)
+        return path
+
+    # Evaluating and selecting
+
+    def test_evaluates_and_reviews(self):
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--limit", 2)
+        self.assertEqual(model.calls, [("evaluate", "Doc 1"), ("review", "Doc 1"), ("evaluate", "Doc 2"), ("review", "Doc 2")])
+        self.assertEqual(self.sql("SELECT id, eval_status, count_hl, count_ll, score, rules_version FROM documents WHERE evaluation IS NOT NULL"),
+                         [(1, 9, 14, 0, 10.0, "v2.0"), (2, 9, 14, 0, 10.0, "v2.0")])
+        self.assertIn("L005 ", model.prompts[0])
+
+    def test_filters_apply_together(self):
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--where", "year = 1971 OR year = 1974", "--start-id", 2, "--reviews", 0)
+        self.assertEqual(model.calls, [("evaluate", "Doc 4")])
+
+    def test_threads_share_the_work(self):
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--parallel", 3, "--reviews", 0)
+        self.assertEqual(sorted(model.calls), [("evaluate", f"Doc {n}") for n in range(1, 6)])
+
+    def test_finished_work_is_not_repeated(self):
+        model = self.model()
+        self.run_batch("--endpoint", model.url)
+        count = len(model.calls)
+        self.run_batch("--endpoint", model.url)
+        self.assertEqual(len(model.calls), count)
+
+    def test_dry_run_changes_nothing(self):
+        def state():
+            with open(self.db, "rb") as f:
+                return f.read(), os.listdir(self.folder)
+        before = state()
+        output = self.run_batch("--dry-run", "--reset", "--limit", 2)
+        self.assertIn("evaluate ID=2", output)
+        self.assertNotIn("ID=3", output)
+        self.assertEqual(state(), before)
+
+    def test_reset_clears_only_selected_documents(self):
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--reviews", 0)
+        subprocess.run([sys.executable, EXTRACT, self.db], check=True, capture_output=True, timeout=60)
+        self.run_batch("--reset-only", "--start-id", 2, "--limit", 2)
+        self.assertEqual(self.sql("SELECT id FROM documents WHERE evaluation IS NULL"), [(2,), (3,)])
+        self.assertEqual(self.sql("SELECT DISTINCT doc_id FROM statement"), [(1,), (4,), (5,)])
+        self.assertEqual(self.sql("SELECT COUNT(*) FROM statement_rule WHERE statement_id NOT IN (SELECT statement_id FROM statement)"), [(0,)])
+
+    def test_review_only(self):
+        self.db = self.make_db("review.db", [(1, REPORT, None), (2, None, None), (3, REPORT, 9)])
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--skip-evaluation")
+        self.assertEqual(model.calls, [("review", "Doc 1"), ("review", "Doc 3")])
+        self.run_batch("--skip-evaluation", "--skip-review", code=2)
+
+    def test_older_database_is_upgraded(self):
+        ddl = "CREATE TABLE documents (id INTEGER PRIMARY KEY, doc_text TEXT, doc_title TEXT, year INTEGER, evaluation TEXT, count_hl INTEGER, count_ll INTEGER, score REAL, eval_status INTEGER)"
+        self.db = self.make_db("old.db", [(1, REPORT_V1, None), (2, REPORT, 2), (3, None, None)], ddl)
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--reviews", 0)
+        self.assertEqual(self.sql("SELECT id, eval_status, rules_version FROM documents"), [(1, 9, "v1.0"), (2, 9, "v2.0"), (3, 9, "v2.0")])
+        self.assertEqual(model.calls, [("evaluate", "Doc 3")])
+
+    # Replies that must not be saved
+
+    def test_unusable_replies_are_not_saved(self):
+        bad = {"Doc 1": "I can't help with that.", "Doc 2": {"text": REPORT[:3000], "finish": None}, "Doc 3": REPORT,
+               "Doc 4": {"text": REPORT, "finish": "length"}, "Doc 5": {"text": REPORT, "error": "overloaded"}}
+        model = self.model(lambda kind, title, n: bad[title])
+        output = self.run_batch("--endpoint", model.url, "--reviews", 0, code=1)
+        self.assertEqual(self.sql("SELECT id FROM documents WHERE evaluation IS NOT NULL"), [(3,)])
+        self.assertEqual(self.statuses(), {1: 1, 2: 1, 3: 9, 4: 1, 5: 1})
+        for text in ("No report in the reply", "cut off", "token limit", "overloaded"):
+            self.assertIn(text, output)
+        model.answer = lambda kind, title, n: REPORT
+        self.run_batch("--endpoint", model.url, "--reviews", 0)
+        self.assertEqual(set(self.statuses().values()), {9})
+
+    def test_stops_after_failures_in_a_row_or_a_refused_login(self):
+        model = self.model(lambda kind, title, n: {"status": 500})
+        self.run_batch("--endpoint", model.url, code=1)
+        self.assertEqual(len(model.calls), 3)
+        model = self.model(lambda kind, title, n: {"status": 401})
+        self.run_batch("--endpoint", model.url, code=1)
+        self.assertEqual(len(model.calls), 1)
+        self.assertIn("Cannot connect", self.run_batch("--endpoint", "http://127.0.0.1:9/v1", code=1))
+
+    def test_wrong_counts_are_corrected_before_saving(self):
+        model = self.model(lambda kind, title, n: "Here it is:\n" + REPORT.replace("(14 statements)", "(3 statements)").replace("v2.0", "v7.7"))
+        self.run_batch("--endpoint", model.url, "--reviews", 0, "--limit", 1)
+        self.assertEqual(self.sql("SELECT evaluation, count_hl FROM documents WHERE id = 1"), [(REPORT, 14)])
+
+    # Reviews
+
+    def test_review_changes_are_saved_and_reviewed_again(self):
+        shorter = verify.fix(re.sub(r"\| 14 \| L015.*\n", "", REPORT))
+        def answer(kind, title, n):
+            if kind == "evaluate":
+                return REPORT
+            return f"{shorter}\n{MARKER}\n## CHANGES SUMMARY\n- STATEMENTS_REMOVED one" if n == 1 else "## CHANGES SUMMARY\nNO_CHANGES"
+        model = self.model(answer)
+        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.assertEqual([kind for kind, _ in model.calls], ["evaluate", "review", "review"])
+        self.assertEqual(self.sql("SELECT count_hl, eval_status FROM documents WHERE id = 1"), [(13, 9)])
+        self.assertIn("STATEMENTS_REMOVED one", model.prompts[2])
+
+    def test_lost_review_is_asked_for_again(self):
+        def answer(kind, title, n):
+            return REPORT if kind == "evaluate" else "## CHANGES SUMMARY\nSTATEMENTS_ADDED" if n == 1 else "NO_CHANGES"
+        model = self.model(answer)
+        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.assertEqual((len(model.calls), self.statuses()[1]), (3, 9))
+
+    def test_review_that_never_answers_is_not_marked_done(self):
+        model = self.model(lambda kind, title, n: REPORT if kind == "evaluate" else "I would rather not.")
+        self.run_batch("--endpoint", model.url, "--limit", 1, code=1)
+        self.assertEqual(self.statuses()[1], 8)
+        model.answer = lambda kind, title, n: "NO_CHANGES"
+        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.assertEqual((self.statuses()[1], model.calls[-1]), (9, ("review", "Doc 1")))
+
+    # Rule table versions
+
+    def test_reports_of_another_version_are_left_alone(self):
+        self.db = self.make_db("mixed.db", [(1, REPORT_V1, 2), (2, REPORT, 2)])
+        source = self.make_db("source.db", [(1, REPORT, 9), (2, REPORT_V1, 9)])
+        model = self.model()
+        self.assertIn("another version", self.run_batch("--endpoint", model.url))
+        self.assertEqual(model.calls, [("review", "Doc 2")])
+        self.run_batch("--endpoint", model.url, "--merge-from", source)
+        self.assertEqual(len(model.calls), 1)
+        self.assertEqual(self.sql("SELECT evaluation, eval_status FROM documents WHERE id = 1"), [(REPORT_V1, 2)])
+
+    # Merging
+
+    def test_merge_from_database(self):
+        self.db = self.make_db("target.db", [(1, REPORT, 9), (2, None, None), (3, REPORT, None), (4, REPORT, 9)])
+        source = self.make_db("source.db", [(1, REPORT, 9), (2, REPORT, None), (3, REPORT, 9), (4, None, None)])
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--merge-from", source, "--parallel", 2)
+        self.assertEqual(sorted(model.calls), [("merge", "Doc 1"), ("merge", "Doc 3"), ("review", "Doc 1"), ("review", "Doc 2"), ("review", "Doc 3")])
+        self.assertEqual(self.statuses(), {1: 9, 2: 9, 3: 9, 4: 9})
+
+    def test_interrupted_merge_continues(self):
+        self.db = self.make_db("target.db", [(1, REPORT, 9), (2, REPORT, 5), (3, REPORT, 4), (4, REPORT, 3)])
+        source = self.make_db("source.db", [(n, REPORT, 9) for n in range(1, 5)])
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--merge-from", source)
+        self.assertEqual([call for call in model.calls if call[0] == "merge"], [("merge", "Doc 3"), ("merge", "Doc 4")])
+        self.assertEqual(set(self.statuses().values()), {9})
+
+    # Configuration and drafts
+
+    @unittest.skipUnless(HAS_YAML, "needs PyYAML")
+    def test_command_line_overrides_config(self):
+        model = self.model()
+        config = self.write_config(f"db: {self.db}\nendpoint: '{model.url}'\nreviews: 0\nlimit: 1\n")
+        self.run_batch("--reviews", 3, "--limit", 2, first=config)
+        self.assertEqual([kind for kind, _ in model.calls], ["evaluate", "review", "evaluate", "review"])
+        self.assertIn("unknown setting", self.run_batch(first=self.write_config("db: x.db\nreview: 1\n"), code=2))
+
+    def draft_config(self, main, first, second, reviews=1, table="documents"):
+        return self.write_config(f"""db: {self.db}
+table: {table}
+endpoint: '{main.url}'
+reviews: {reviews}
+limit: 2
+drafts:
+  - {{name: one, endpoint: '{first.url}', reviews: 1, parallel: 2}}
+  - {{name: two, endpoint: '{second.url}', reviews: 0}}
+""")
+
+    @unittest.skipUnless(HAS_YAML, "needs PyYAML")
+    def test_drafts_are_merged_and_reviewed(self):
+        self.sql("ALTER TABLE documents RENAME TO papers")
+        self.sql("DROP TABLE doc_eval_draft")
+        main, one, two = self.model(), self.model(), self.model()
+        self.run_batch(first=self.draft_config(main, one, two, table="papers"))
+        self.assertEqual(sorted(one.calls), [("evaluate", "Doc 1"), ("evaluate", "Doc 2"), ("review", "Doc 1"), ("review", "Doc 2")])
+        self.assertEqual(sorted(two.calls), [("evaluate", "Doc 1"), ("evaluate", "Doc 2")])
+        self.assertEqual(sorted(main.calls), [("merge", "Doc 1"), ("merge", "Doc 2"), ("review", "Doc 1"), ("review", "Doc 2")])
+        self.assertEqual(self.sql("SELECT id, eval_status FROM papers WHERE evaluation IS NOT NULL"), [(1, 9), (2, 9)])
+        self.assertEqual(self.sql("SELECT draft_status, COUNT(*) FROM doc_eval_draft GROUP BY 1"), [(6, 4)])
+
+    @unittest.skipUnless(HAS_YAML, "needs PyYAML")
+    def test_failed_draft_waits_and_the_next_run_continues(self):
+        main, one = self.model(), self.model()
+        two = self.model(lambda kind, title, n: "no" if title == "Doc 2" else REPORT)
+        config = self.draft_config(main, one, two)
+        self.run_batch(first=config, code=1)
+        self.assertEqual((self.statuses()[1], self.statuses()[2]), (9, 6))
+        self.assertEqual(self.sql("SELECT evaluation FROM documents WHERE id = 2"), [(None,)])
+        two.answer, calls = (lambda kind, title, n: REPORT), len(one.calls)
+        self.run_batch("--where", "id = 2", first=config)
+        self.assertEqual((self.statuses()[2], len(one.calls)), (9, calls))
+
+    @unittest.skipUnless(HAS_YAML, "needs PyYAML")
+    def test_drafts_marked_done_without_a_report_are_redone(self):
+        self.sql("UPDATE documents SET eval_status = 6 WHERE id = 1")
+        self.sql("INSERT INTO doc_eval_draft (doc_id, draft_seq, draft_status) VALUES (1, 0, 4), (1, 1, 4)")
+        main, one, two = self.model(), self.model(), self.model()
+        self.run_batch("--limit", 1, first=self.draft_config(main, one, two, reviews=0))
+        self.assertEqual((one.calls[0], two.calls[0], self.statuses()[1]), (("evaluate", "Doc 1"), ("evaluate", "Doc 1"), 7))
+
+    def test_stub(self):
+        self.run_batch("--stub")
+        self.assertEqual(set(self.statuses().values()), {9})
+
+
+class ExtractTest(RunSqliteTest):
+    """Uses the database helpers of RunSqliteTest."""
+
+    def extract(self):
+        return subprocess.run([sys.executable, EXTRACT, self.db], check=True, capture_output=True, text=True, timeout=60).stdout
+
+    def test_extract_twice(self):
+        self.db = self.make_db("statements.db", [(1, REPORT, 9), (2, REPORT_V1.replace("| 4-LL |", "| 10-HL (primary), 4-LL |"), 9)])
+        self.assertIn("2 stored", self.extract())
+        self.assertIn("2 unchanged", self.extract())
+        self.assertEqual(self.sql("SELECT doc_id, rules_version, COUNT(*) FROM statement GROUP BY 1, 2"), [(1, "v2.0", 14), (2, "v1.0", 14)])
+        self.assertEqual(self.sql("SELECT location, r.rule_id, r.law_align FROM statement s JOIN statement_rule r USING (statement_id) WHERE doc_id = 2 AND doc_group_seq = 1 ORDER BY r.rule_id DESC"),
+                         [("L005", 10, 1), ("L005", 4, 0)])
+
+
+def load_tests(loader, _tests, _pattern):
+    suite = unittest.TestSuite()
+    suite.addTests(loader.loadTestsFromTestCase(VerifyReportTest))
+    suite.addTests(loader.loadTestsFromTestCase(RunSqliteTest))
+    suite.addTest(ExtractTest("test_extract_twice"))
+    return suite
+
+
+if __name__ == "__main__":
+    unittest.main()

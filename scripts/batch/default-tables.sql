@@ -1,27 +1,29 @@
 -- high-vs-low table definitions (for SQLite)
 
--- Eval/Draft Status Workflows
+-- How run-sqlite.py uses the status columns. An interrupted run leaves a document at an "in progress" status, and the
+-- next run repeats that step.
 -- 1. Evaluate (default)
---    - eval_status: 0 -> 1 (eval begin), 1 -> 2 (eval end), 2 -> 8 (eval review begin), 8 -> 9 (eval review end)
---    - in each thread iteratively query (and work on): search for eval_status 2 first (begin review, set to 8; at end set to 9), if none found then search for NULL/0 next (begin eval, set to 1; at end set to 2), if none found then done; also warn about 1,8 in progress?
--- 2. Merge
---    - eval_status: 2/5/7/9 -> 3 (plan merge: set status on all planned to track); 3 -> 4 (merge begin), 4 -> 5 (merge end), 5 -> 8 (merge review begin), 8 -> 9 (merge review end)
---    - pre-step: find all 2/5/7/9 with matching IDs in the merge-from file, set eval_status to 3
---    - query (work): search for eval_status 5 first (set to 8, begin review; at end set to 9), if none then search for 3 (set to 4, begin merge; at end set to 5)
+--    - eval_status: NULL/0 -> 1 (evaluating) -> 2 (evaluated) -> 8 (reviewing) -> 9 (reviewed)
+-- 2. Merge from another database
+--    - eval_status: any finished status -> 3 (planned) -> 4 (merging) -> 5 (merged) -> 8 -> 9
 -- 3. Drafts
---    - eval_status: 0 -> 6 (begin drafts), 6 -> 7 (drafts end; ie all merged, status 6), 7 -> 8 (review begin), 8 -> 9 (review end)
---    - draft_status: 0 -> 1 (draft begin), 1 -> 2 (draft end), 2 -> 3 (draft review begin), 3 -> 4 (draft review end), 4 -> 5 (merge begin, by main/merge endpoint not draft endpoint), 5 -> 6 (merge end)
---    - pre-step: create doc_eval_draft records for all planned drafts (one for each draft endpoint specified)
---    - draft query (work), for each draft endpoint, ie N (draft_seq) threads: search for draft_status 2 first (set to 3, begin review; at end set to 4; if draft-reviews is 0 then skip review and set to 4), if none found then search for draft_status NULL/0 (set to 1, begin draft evel; at end set to 2), if none found then done
---    - merge/main query (work) thread: search for eval_status 7 (); if none then search for eval drafts in 4 (set to 5, begin merge; at end set to 6); if none then search for eval drafts where draft_status is null or draft_status <> 6, if any found wait 5s then continue loop (repeat searches from beginning); if none found done (set eval_status to 7)
+--    - eval_status: NULL/0 -> 6 (drafting) -> 7 (all drafts merged) -> 8 -> 9; ends at 7 when reviews are off
+--    - draft_status, for each draft endpoint: 0 -> 1 (evaluating) -> 2 (evaluated) -> 3 (reviewing) -> 4 (reviewed) -> 5 (merging) -> 6 (merged)
+--    - a document is merged when all of its drafts are at 4; draft_seq 0, the first draft in the config, has priority
+-- A document without review (reviews: 0) goes straight to 9, except in the drafts workflow.
 
-CREATE TABLE IF NOT EXISTS documents (  
+-- rules_version is the version of the Distinction Rule Table that a report was made with, such as v2.0. Rule numbers mean
+-- different things in different major versions, so do not combine rows of v1 and v2 when counting by rule.
+-- run-sqlite.py and db_stmt_extract.py add the rules_version and location columns to databases that lack them.
+
+CREATE TABLE IF NOT EXISTS documents (
     id INTEGER PRIMARY KEY AUTOINCREMENT, -- reference id, no meaning
     doc_text TEXT,
     count_hl INTEGER DEFAULT NULL,
     count_ll INTEGER DEFAULT NULL,
     score REAL DEFAULT NULL,
     evaluation TEXT DEFAULT NULL,
+    rules_version TEXT DEFAULT NULL,
     -- eval_status: NULL/0=planned, 1=eval-in-progress, 2=eval-complete, 3=merge-planned, 4=merge-in-progress, 5=merge-complete, 6=drafts-in-progress, 7=drafts-complete, 8=review-in-progress, 9=review-complete
     eval_status INTEGER,
     type TEXT, -- book, scripture, speech, article, whitepaper, etc
@@ -35,7 +37,6 @@ CREATE TABLE IF NOT EXISTS documents (
     source_name TEXT DEFAULT NULL,
     source_url TEXT DEFAULT NULL
 );
--- if needed, newer col: ALTER TABLE documents ADD COLUMN eval_status INTEGER;
 
 CREATE TABLE IF NOT EXISTS doc_eval_draft (
     doc_id INTEGER,
@@ -43,6 +44,7 @@ CREATE TABLE IF NOT EXISTS doc_eval_draft (
     -- draft_status: NULL/0=planned, 1=draft-in-progress, 2=draft-complete, 3=review-in-progress, 4=review-complete, 5=merge-in-progress, 6=merge-complete
     draft_status INTEGER DEFAULT 0,
     evaluation TEXT DEFAULT NULL,
+    rules_version TEXT DEFAULT NULL,
     count_hl INTEGER DEFAULT NULL,
     count_ll INTEGER DEFAULT NULL,
     score REAL DEFAULT NULL,
@@ -56,6 +58,8 @@ CREATE TABLE IF NOT EXISTS statement (
     doc_id INTEGER,
     law_group INTEGER, -- HL=1 / LL=0
     doc_group_seq INTEGER,
+    rules_version TEXT DEFAULT NULL,
+    location TEXT DEFAULT NULL,
     rules TEXT,
     decision_notes TEXT,
     key_topics TEXT,
