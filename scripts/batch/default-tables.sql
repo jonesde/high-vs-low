@@ -6,7 +6,7 @@
 --    - eval_status: NULL/0 -> 1 (evaluating) -> 2 (evaluated) -> 8 (reviewing) -> 9 (reviewed)
 -- 2. Merge from another database
 --    - eval_status: any finished status -> 4 (merging) -> 5 (merged) -> 8 -> 9 (3, merge planned, is from older versions)
---    - merged_from lists the file names of the databases merged in so far, separated by ";", so that none is merged twice
+--    - merged_from lists the evaluations merged in so far as "file name#hash", separated by ";", so that none is merged twice
 -- 3. Drafts
 --    - eval_status: NULL/0 -> 6 (drafting) -> 7 (all drafts merged) -> 8 -> 9; ends at 7 when reviews are off
 --    - draft_status, for each draft endpoint: 0 -> 1 (evaluating) -> 2 (evaluated) -> 3 (reviewing) -> 4 (reviewed) -> 5 (merging) -> 6 (merged)

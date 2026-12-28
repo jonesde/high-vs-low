@@ -40,6 +40,10 @@ DEFAULT_VERSION = "v1.0"
 VERSION_RE = re.compile(r"^\*\*Rule Table\*\*:\s*(v\d+(?:\.\d+)*)[ \t]*$", re.MULTILINE)
 RULE_RE = re.compile(r"(\d+)-(HL|LL)")
 LOCATION_RE = re.compile(r"(~?)L(\d+)(?:\s*[-\u2010-\u2015]\s*~?L?(\d+))?")
+# Text that a model writes in place of rows it did not repeat, such as "(rows 9-14 unchanged)"
+SHORTENED_RE = re.compile(r"\brows?\b.*\b(?:unchanged|omitted|same as|as before|as above|not shown)\b|"
+                          r"\bstatements?\b.*\b(?:unchanged|same as|as before|as above)\b|"
+                          r"\bremaining (?:rows|statements)\b|^\W*(?:\.\.\.|\u2026)", re.IGNORECASE)
 PLACEHOLDER_RE = re.compile(r"(?:|-+|[\u2010-\u2015]+|n/?a|none\b.*|no .*(?:statements?|rows?)\b.*)", re.IGNORECASE)
 NOTE_RE = re.compile(r"(HL|LL)\s*\((\d+)\)\s*\+\s*(support|oppose)((?:\s*,\s*(?:test|tie|flipped|reported))*)\s*=\s*(HL|LL)\b")
 
@@ -97,8 +101,9 @@ def split_row(line):
 
 
 def _is_placeholder(cells):
-    """True for a row such as '| (none) | | | |' that says a table is empty."""
-    return all(PLACEHOLDER_RE.fullmatch(cell.strip("*_() .\u2026")) for cell in cells)
+    """True for a row without content, such as '| (none) | | | |' or '| ... | ... |'."""
+    return all(PLACEHOLDER_RE.fullmatch(cell.strip("*_() .\u2026\"'\u201c\u201d")) for cell in cells[1:]) and (
+        cells[0].isdigit() or bool(PLACEHOLDER_RE.fullmatch(cells[0].strip("*_() .\u2026"))))
 
 
 def _section(lines, heading):
@@ -106,19 +111,26 @@ def _section(lines, heading):
     for i, line in enumerate(lines):
         if re.fullmatch(re.escape(heading) + r"(?: \(.*\))?\s*", line):
             end = i + 1
-            while end < len(lines) and not re.match(r"#{1,6} |---\s*$", lines[end]):
+            while end < len(lines) and not re.match(r"#{1,6} (?!\s*\|)|---\s*$", lines[end]):  # "# | Location" is a table header
                 end += 1
             return i, end
     return None
 
 
 def _data_rows(lines, span):
-    """Yield (line index, cells) for each table row that is not a header or separator."""
+    """Return (line index, cells) for each table row that is not a header or separator."""
+    rows, separated = [], False
     for i in range(span[0] + 1, span[1]):
         cells = split_row(lines[i])
-        if cells is None or all(re.fullmatch(r":?-+:?", c) for c in cells if c) or cells[0] in ("#", "Key Topic", "Category"):
+        if cells is None:
             continue
-        yield i, cells
+        if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+            if any(cells) and not separated:
+                separated = True
+                rows = [row for row in rows if row[0] != i - 1]  # the header, however it is written
+        elif cells[0].strip("* ").lower() not in ("#", "no.", "key topic", "category"):
+            rows.append((i, cells))
+    return rows
 
 
 def parse_report(text):
@@ -129,7 +141,7 @@ def parse_report(text):
         raise ReportError("The report has no High Law Aligned or Low Law Aligned table")
     rows, placeholders = [], []
     for side, heading in (("HL", HL_HEADING), ("LL", LL_HEADING)):
-        found = list(_data_rows(lines, spans[heading]))
+        found = _data_rows(lines, spans[heading])
         if found and all(_is_placeholder(cells) for _, cells in found):
             placeholders.extend(i for i, _ in found)
             continue
@@ -150,14 +162,28 @@ def _stated_count(report, heading):
 
 
 def lost_rows(report):
-    """Return a message if a table has less than half of the rows its heading states, as when a model writes '(14 rows, unchanged)'."""
+    """Return a message if a statement table seems to have been shortened, or an empty string."""
     total = Counter(r["side"] for r in report["rows"])
     for side, heading in (("HL", HL_HEADING), ("LL", LL_HEADING)):
-        stated = _stated_count(report, heading)
-        if stated and total[side] * 2 < stated:
+        for row in report["rows"]:
+            if row["side"] == side and _is_placeholder(row["cells"]):
+                return f"{row['label']} is a placeholder, so rows of '{heading}' seem to be left out"
+        for line in report["lines"][slice(*report["spans"][heading])][1:]:
+            if split_row(line) is None and SHORTENED_RE.search(line):
+                return f"'{heading}' seems to be shortened: {line.strip()[:80]}"
+        stated = _stated_count(report, heading) or 0
+        if stated - total[side] > 3 and total[side] * 2 < stated:
             return (f"'{heading}' says {stated} statements, but the table has {total[side]}, so rows seem to be missing. "
                     "If none are, correct the number in the heading")
     return ""
+
+
+def missing_rows(report):
+    """Return a message for each table with fewer rows than its heading states. fix() removes this sign of a lost statement."""
+    total = Counter(r["side"] for r in report["rows"])
+    stated = {heading: (_stated_count(report, heading) or 0, total[side]) for side, heading in (("HL", HL_HEADING), ("LL", LL_HEADING))}
+    return [f"'{heading}' said {count} statements, but the table had {rows}. Check whether a statement was left out"
+            for heading, (count, rows) in stated.items() if count > rows]
 
 
 def _row_topics(row):
@@ -389,6 +415,8 @@ def verify(text, source=None, skill_path=SKILL_PATH):
     if not check_rules:
         notes.append(f"Rules were not checked: the report uses {version} and SKILL.md has {skill_version or 'no rule table'}")
 
+    if lost_rows(report):
+        issues.append(lost_rows(report))
     seen, topic_use = {}, set()
     source_text = SourceText(source) if source else None
     for row in report["rows"]:
@@ -458,6 +486,8 @@ def fix(text):
 
     total, by_topic = _tally(report)
     hl, ll = total["HL"], total["LL"]
+    for i in report["placeholders"]:
+        lines[i] = None  # removed at the end, so that the other line numbers stay valid
     for row in report["rows"]:
         lines[row["line"]] = "| " + " | ".join([str(row["n"])] + row["cells"][1:]) + " |"
     lines[spans[HL_HEADING][0]] = f"{HL_HEADING} ({hl} statements)"
@@ -476,9 +506,7 @@ def fix(text):
     # Replace the later section first so the earlier line numbers stay valid
     for start, end, body in sorted([(*spans[SUMMARY_HEADING], summary), (*spans[SCORE_TABLE_HEADING], table)], reverse=True):
         lines[start + 1:end] = body
-    for i in sorted(report["placeholders"], reverse=True):  # the statement tables come before those sections
-        del lines[i]
-    return "\n".join(lines)
+    return "\n".join(line for line in lines if line is not None)
 
 
 def main():

@@ -8,24 +8,27 @@ Usage:
 
 Modes:
   evaluate (default)   evaluate each document that has no evaluation, then review it
-  --skip-evaluation    only review. Takes the documents that are not reviewed yet, or if there are none, all of them
+  --skip-evaluation    only review the evaluations that are not reviewed yet, or with --review-again, all of them
   --merge-from DB      merge in the evaluations of another database (same ids), then review
   drafts: in config    evaluate on several draft endpoints, then merge and review on the main endpoint
 
-To continue after an interruption or a failure, run it again with the same options, but without --reset. Finished
-work is kept, and each document continues from the step it had reached. Documents that failed are tried again last.
+To continue after an interruption or a failure, run it again with the same options, but without --reset or
+--review-again. Finished work is kept, and each document continues from the step it had reached. Documents that failed
+are tried again last.
 Do not run two copies on the same documents at the same time.
 
 Every report is checked and corrected by scripts/verify-report.py before it is saved, and saved with the version
 of the rule table in SKILL.md. Reports made with another major version are never reviewed or merged.
 """
 import argparse
+import hashlib
 import http.client
 import importlib.util
 import json
 import logging
 import os
 import queue
+import random
 import re
 import shutil
 import sqlite3
@@ -60,9 +63,9 @@ BAD_REPLY_LIMIT = 10  # unusable replies in a row before an endpoint is given up
 RETRY_DELAY = float(os.environ.get("HVL_RETRY_DELAY", 10))  # seconds, longer after each failed request in a row
 LOCK_WAIT = 600  # seconds to wait for a database that another program has locked
 
-REPORT_TITLE_RE = re.compile(r"^#\s+High Law vs Low Law Alignment Evaluation\b(?!\s+Report)", re.MULTILINE)
+REPORT_TITLE_RE = re.compile(r"^[ \t]*#{1,3}[ \t]+\**High Law vs Low Law Alignment Evaluation\b(?!\s+Report\s+Review)", re.MULTILINE)
 REPORT_END_MARKER = "_END_OF_UPDATED_REPORT_"
-REPORT_END_RE = re.compile(rf"^\W*{REPORT_END_MARKER}|^#+\s*CHANGES SUMMARY", re.MULTILINE | re.IGNORECASE)
+REPORT_END_RE = re.compile(rf"^\W*(?:{REPORT_END_MARKER}|CHANGES SUMMARY\b)", re.MULTILINE | re.IGNORECASE)
 CHANGE_MARKERS = ("STATEMENTS_ADDED", "STATEMENTS_MOVED", "STATEMENTS_REMOVED")
 
 # documents.eval_status
@@ -95,6 +98,10 @@ class EndpointDown(RuntimeError):
 
 class BadReply(RuntimeError):
     """The model's reply was refused, cut off, or is not a complete report."""
+
+
+class UnusableReport(BadReply):
+    """The reply is complete, but its report is not. Asking again can help."""
 
 
 # ---------------------------------------------------------------------------
@@ -204,7 +211,20 @@ class Report(NamedTuple):
 
 def strip_thinking(reply: str) -> str:
     """Remove reasoning that the endpoint left in the reply. The opening tag is often part of the prompt, not of the reply."""
-    return re.sub(r"<think>.*?</think>", "", reply, flags=re.DOTALL).split("</think>")[-1]
+    parts = re.sub(r"<think>.*?</think>", "", reply, flags=re.DOTALL).split("</think>")
+    return next((part for part in reversed(parts) if part.strip()), "")
+
+
+def changes_named(notes: str) -> List[str]:
+    """The kinds of changes a review says it made. "STATEMENTS_ADDED: 0" does not count."""
+    notes = re.sub(r"STATEMENTS_\w+[^\w\n]*(?:0|no|none)\b", "", notes, flags=re.IGNORECASE)
+    return [marker for marker in CHANGE_MARKERS if marker in notes]
+
+
+def lost_statements(old: Report, new: Report) -> bool:
+    """True if a report has clearly fewer statements than the one it replaces. A few combined duplicates are normal."""
+    total = old.hl + old.ll
+    return total - (new.hl + new.ll) > max(2, total // 10)
 
 
 def split_reply(reply: str) -> tuple:
@@ -229,18 +249,18 @@ def read_report(text: str, source: str, version: str) -> Report:
         parsed = verify.parse_report(text)
         missing = [heading for heading, span in parsed["spans"].items() if not span]
         if missing:
-            raise BadReply(f"The report is incomplete, missing: {', '.join(missing)}")
+            raise UnusableReport(f"The report is incomplete, missing: {', '.join(missing)}")
         if verify.lost_rows(parsed):
-            raise BadReply(verify.lost_rows(parsed))
-        damage = ""
+            raise UnusableReport(verify.lost_rows(parsed))
+        miscounted, damage = verify.missing_rows(parsed), ""
         try:
             text = verify.fix(text)
         except verify.ReportError as exc:
             damage = str(exc)
         result = verify.verify(text, source)
     except verify.ReportError as exc:
-        raise BadReply(str(exc)) from exc
-    return Report(text, result["hl"], result["ll"], float(result["score"]), version, result["issues"], damage)
+        raise UnusableReport(str(exc)) from exc
+    return Report(text, result["hl"], result["ll"], float(result["score"]), version, miscounted + result["issues"], damage)
 
 
 # ---------------------------------------------------------------------------
@@ -275,7 +295,8 @@ class OpenAIClient:
                 content, finish, usage = self._read_stream(response, progress)
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")[:500]
-            error = EndpointDown if exc.code in (401, 403, 404) else RuntimeError
+            # 400, 413 and 422 are about the request, usually a document longer than the model's context
+            error = EndpointDown if exc.code in (401, 403, 404) else BadReply if exc.code in (400, 413, 422) else RuntimeError
             raise error(f"HTTP {exc.code} from {self.url}: {body}") from exc
         except urllib.error.URLError as exc:
             raise EndpointDown(f"Cannot connect to {self.url}: {exc.reason}") from exc
@@ -589,13 +610,19 @@ class Database:
         row = self.query(f"SELECT id, {self.optional('doc_title')}, {self.doc_column}, evaluation FROM {self.table} WHERE id = ?", (doc_id,))[0]
         return Document(row[0], row[1] or "", row[2], row[3] or "")
 
-    def reset(self, ids: List[int]):
+    def fingerprints(self) -> Dict[int, str]:
+        """{id: 'file name#hash'} of each evaluation, to record what was merged. It changes when the evaluation changes."""
+        name = os.path.basename(self.path).replace(";", "_")
+        return {doc_id: f"{name}#{hashlib.sha256(text.encode('utf-8')).hexdigest()[:12]}"
+                for doc_id, text in self.query(f"SELECT id, evaluation FROM {self.table} WHERE {HAS_EVALUATION}")}
+
+    def reset(self, ids: List[int], status: Optional[int] = None):
         """Clear the evaluations of these documents, with their drafts and extracted statements."""
         keys = [(doc_id,) for doc_id in ids]
 
         def work(conn):
             conn.executemany(f"""UPDATE {self.table} SET evaluation = NULL, rules_version = NULL, merged_from = NULL, count_hl = NULL, count_ll = NULL,
-                score = NULL, eval_status = NULL WHERE id = ?""", keys)
+                score = NULL, eval_status = ? WHERE id = ?""", [(status, doc_id) for doc_id in ids])
             if "doc_eval_draft" in self.tables:
                 conn.executemany("DELETE FROM doc_eval_draft WHERE doc_id = ?", keys)
             if self.table == DEFAULT_TABLE and "statement" in self.tables:
@@ -668,55 +695,70 @@ def same_rules(version_a: Optional[str], version_b: str) -> bool:
     return verify.major(version_a) == verify.major(version_b)
 
 
-def next_step(row: Row, mode: str, reviews: int, waiting: bool, source: Optional[Row], source_name: str) -> Optional[str]:
+class Plan(NamedTuple):
+    """What a run does, apart from the filters."""
+    mode: str
+    version: str
+    reviews: int
+    review_again: bool = False
+    source_rows: Dict[int, Row] = {}
+    fingerprints: Dict[int, str] = {}  # of the evaluations in the source database
+
+
+def is_merged(row: Row, plan: Plan) -> bool:
+    return plan.fingerprints.get(row.id) in row.merged_from.split(";")
+
+
+def next_step(row: Row, plan: Plan) -> Optional[str]:
     """The step a document continues from, or None if this mode has nothing to do for it."""
     needs_evaluation = not row.evaluated or row.status in (PLANNED, EVALUATING)
-    if mode == "review":
-        return "review" if row.evaluated and (row.status in NOT_REVIEWED if waiting else row.status != DRAFTING) else None
-    if mode == "merge":
-        merged = source_name in row.merged_from.split(";")
-        if row.evaluated and (row.status == MERGED or (merged and row.status == REVIEWING)):
-            return "review"
-        if source and (not row.evaluated or not (merged or row.status in (EVALUATING, DRAFTING))):
+    if plan.mode == "review":
+        return "review" if row.evaluated and (row.status in NOT_REVIEWED or (plan.review_again and row.status != DRAFTING)) else None
+    if plan.mode == "merge":
+        if row.evaluated and is_merged(row, plan):
+            return "review" if row.status in (MERGED, REVIEWING) else None
+        if row.id in plan.source_rows and (not row.evaluated or row.status not in (EVALUATING, DRAFTING)):
             return "merge"
-        return None
-    if mode == "draft":
+        return "review" if row.evaluated and row.status == MERGED else None
+    if plan.mode == "draft":
         if row.evaluated and row.status in (DRAFTED, REVIEWING):
-            return "review" if reviews else None
+            return "review" if plan.reviews else None
         return "draft" if row.status == DRAFTING or needs_evaluation else None
     if row.evaluated and row.status in (EVALUATED, MERGED, REVIEWING):
         return "review"
     return "evaluate" if needs_evaluation else None
 
 
-def plan_jobs(rows: List[Row], mode: str, version: str, reviews: int, source_rows: Optional[Dict[int, Row]] = None, source_name: str = "") -> List[Job]:
+def plan_jobs(rows: List[Row], plan: Plan, failed_drafts: frozenset = frozenset()) -> List[Job]:
     """Choose the step each selected document starts from, and log which documents are left out and why."""
-    waiting = any(row.evaluated and row.status in NOT_REVIEWED for row in rows)
-    if mode == "review" and waiting:
-        logger.info("Reviewing only the documents that are not reviewed yet. Run again afterwards to review all of them.")
-    jobs, refused, left_out, merged = [], [], Counter(), 0
+    jobs, refused, left_out, merged, reviewed = [], [], Counter(), 0, 0
     for row in rows:
-        source = source_rows.get(row.id) if source_rows else None
-        step = next_step(row, mode, reviews, waiting, source, source_name)
+        step = next_step(row, plan)
         if not step:
             left_out[row.status] += row.status in (EVALUATING, MERGE_PLANNED, MERGING, DRAFTING)
-            merged += source_name in row.merged_from.split(";") if source_name else 0
-        elif step == "merge" and not same_rules(source.version, version):
-            refused.append(f"{row.id} (source {source.version})")
-        elif (step == "review" or (step == "merge" and row.evaluated)) and not same_rules(row.version, version):
+            merged += plan.mode == "merge" and is_merged(row, plan)
+            reviewed += row.status == REVIEWED
+        elif step == "merge" and not same_rules(plan.source_rows[row.id].version, plan.version):
+            refused.append(f"{row.id} (source {plan.source_rows[row.id].version})")
+        elif (step == "review" or (step == "merge" and row.evaluated)) and not same_rules(row.version, plan.version):
             refused.append(f"{row.id} ({row.version})")
         else:
             jobs.append(Job(row, step))
     if refused:
         logger.warning("Left out %d documents evaluated with another version of the rule table (SKILL.md has %s). "
-                       "Use --reset to evaluate them again. IDs: %s", len(refused), version, ", ".join(refused[:20]) + (" ..." if len(refused) > 20 else ""))
+                       "Use --reset to evaluate them again. IDs: %s", len(refused), plan.version, ", ".join(refused[:20]) + (" ..." if len(refused) > 20 else ""))
     for status, count in left_out.items():
         if count:
             logger.warning("Left out %d documents at status %d (%s). An earlier run did not finish them; continue with the options of that run", count, status, STATUS_NAMES[status])
     if merged:
-        logger.info("%d documents already have the evaluations of %s merged in (see the merged_from column)", merged, source_name)
-    # Documents that failed or were interrupted go last, so that ones that always fail cannot block the others
-    return sorted(jobs, key=lambda job: job.row.status in (EVALUATING, MERGING, REVIEWING))
+        logger.info("%d documents already have this source evaluation merged in (see the merged_from column)", merged)
+    if plan.mode == "review" and reviewed:
+        logger.info("%d documents are already reviewed. Use --review-again to review them again", reviewed)
+    # Documents that failed or were interrupted go last and in random order, so that ones that always fail cannot block the others
+    unfinished = [job for job in jobs if job.row.status in (EVALUATING, MERGING, REVIEWING) or job.row.id in failed_drafts]
+    random.shuffle(unfinished)
+    last = {job.row.id for job in unfinished}
+    return [job for job in jobs if job.row.id not in last] + unfinished
 
 
 # ---------------------------------------------------------------------------
@@ -724,9 +766,10 @@ def plan_jobs(rows: List[Row], mode: str, version: str, reviews: int, source_row
 # ---------------------------------------------------------------------------
 
 class Workflow:
-    def __init__(self, db: Database, main: Endpoint, prompts: Prompts, drafts: Optional[List[Endpoint]] = None, source: Optional[Database] = None, continue_hint: str = ""):
+    def __init__(self, db: Database, main: Endpoint, prompts: Prompts, drafts: Optional[List[Endpoint]] = None, source: Optional[Database] = None,
+                 fingerprints: Optional[Dict[int, str]] = None, continue_hint: str = ""):
         self.db, self.main, self.prompts, self.drafts, self.source = db, main, prompts, drafts or [], source
-        self.continue_hint = continue_hint
+        self.fingerprints, self.continue_hint = fingerprints or {}, continue_hint
         self.results: List[dict] = []
         self.lines: List[ProgressLine] = []
         self._threads: List[threading.Thread] = []
@@ -740,12 +783,18 @@ class Workflow:
 
     def merge(self, endpoint: Endpoint, line: ProgressLine, doc: Document, a: str, b: str) -> Report:
         prompt = document_prompt("Merge the two evaluation reports of", doc, block("Report A", a), block("Report B", b))
-        reply = endpoint.ask(line, "merge", doc, self.prompts.merge, prompt)
-        return self._accept(endpoint, "merge", doc, split_reply(reply)[0], reply)
+        old = self.stored_report(doc, b, allow_damage=True)
+
+        def read(reply):
+            merged = self._accept(endpoint, "merge", doc, split_reply(reply)[0], reply)
+            if lost_statements(old, merged):
+                raise UnusableReport(f"The merged report has fewer statements than report B: {old} became {merged}")
+            return merged
+        return self._ask_twice(endpoint, line, "merge", doc, self.prompts.merge, prompt, read)
 
     def review(self, endpoint: Endpoint, line: ProgressLine, doc: Document, text: str, save: Callable[[Report], None]) -> Report:
         """Review a report until a pass changes no statements, saving each corrected version."""
-        report, notes = self.stored_report(doc, text), None
+        report, notes = self.stored_report(doc, text, allow_damage=True), None
         for number in range(1, endpoint.reviews + 1):
             blocks = [block("Evaluation Report", report.text)]
             if report.issues:
@@ -758,46 +807,54 @@ class Workflow:
             if updated:
                 report = updated
                 save(report)
-            if not updated or not any(marker in notes for marker in CHANGE_MARKERS):
+            if not updated or not changes_named(notes):
                 break
         return report
 
-    def stored_report(self, doc: Document, text: str, where: str = "this database") -> Report:
+    def stored_report(self, doc: Document, text: str, where: str = "this database", allow_damage: bool = False) -> Report:
         try:
-            return read_report(text, doc.text, self.prompts.version)
+            report = read_report(text, doc.text, self.prompts.version)
         except BadReply as exc:
             raise ValueError(f"The evaluation in {where} cannot be used and has to be made again. {exc}") from exc
+        if report.damage and not allow_damage:
+            raise ValueError(f"The evaluation in {where} is damaged and has to be reviewed first. {report.damage}")
+        return report
+
+    @staticmethod
+    def _ask_twice(endpoint: Endpoint, line: ProgressLine, step: str, doc: Document, system_prompt: str, prompt: str, read: Callable[[str], Any]) -> Any:
+        """Ask, and return what read() makes of the reply. If the reply cannot be used, ask once more and say why."""
+        try:
+            return read(endpoint.ask(line, step, doc, system_prompt, prompt))
+        except UnusableReport as exc:
+            logger.warning("[%s] %s ID=%s: asking again. %s", endpoint.name, step, doc.id, exc)
+            prompt = f"{prompt}\nAn earlier reply could not be used. Write the complete reply. The problem was: {exc}\n"
+        return read(endpoint.ask(line, step, doc, system_prompt, prompt))
 
     def _review_pass(self, endpoint: Endpoint, line: ProgressLine, doc: Document, report: Report, prompt: str, number: int) -> tuple:
-        """Return (updated report or None, change notes). A reply that is neither usable nor NO_CHANGES is asked for once more."""
-        for attempt in (1, 2):
-            reply = endpoint.ask(line, f"review {number}", doc, self.prompts.review, prompt)
+        """Return (updated report or None, change notes)."""
+        def read(reply):
             text, notes = split_reply(reply)
-            try:
-                if verify.HL_HEADING not in text:
-                    if "NO_CHANGES" not in reply or any(marker in reply for marker in CHANGE_MARKERS):
-                        raise BadReply(f"The review has neither an updated report nor NO_CHANGES: {' '.join(reply.split())[:150]!r}")
-                    if report.damage:
-                        raise BadReply(f"The review changed nothing, but the report is damaged: {report.damage}")
-                    logger.info("[%s] review %d ID=%s: no changes", endpoint.name, number, doc.id)
-                    return None, notes
-                updated = self._accept(endpoint, f"review {number}", doc, text, reply)
-                if (updated.hl + updated.ll) * 2 < report.hl + report.ll and "STATEMENTS_REMOVED" not in notes:
-                    raise BadReply(f"The review lost statements without saying so: {report} became {updated}")
-                logger.info("[%s] review %d ID=%s changes:\n%s", endpoint.name, number, doc.id, notes.strip() or "(no summary)")
-                return updated, notes.strip()
-            except BadReply as exc:
-                if attempt == 2:
-                    raise
-                logger.warning("[%s] review %d ID=%s: asking again. %s", endpoint.name, number, doc.id, exc)
+            if verify.HL_HEADING not in reply:
+                if "NO_CHANGES" not in reply or changes_named(reply):
+                    raise UnusableReport(f"The review has neither an updated report nor NO_CHANGES: {' '.join(reply.split())[:150]!r}")
+                if report.damage:
+                    raise UnusableReport(f"The review changed nothing, but the report is damaged: {report.damage}")
+                logger.info("[%s] review %d ID=%s: no changes", endpoint.name, number, doc.id)
+                return None, notes
+            updated = self._accept(endpoint, f"review {number}", doc, text, reply)
+            if lost_statements(report, updated) and "STATEMENTS_REMOVED" not in changes_named(notes):
+                raise UnusableReport(f"The updated report has fewer statements, but no STATEMENTS_REMOVED: {report} became {updated}")
+            logger.info("[%s] review %d ID=%s changes:\n%s", endpoint.name, number, doc.id, notes.strip() or "(no summary)")
+            return updated, notes.strip()
+        return self._ask_twice(endpoint, line, f"review {number}", doc, self.prompts.review, prompt, read)
 
     def _accept(self, endpoint: Endpoint, step: str, doc: Document, text: str, reply: str, repair_later: bool = False) -> Report:
         """Read the report in a reply. A damaged one is accepted only where nothing better is replaced and a review follows."""
         if not text:
-            raise BadReply(f"No report in the reply: {' '.join(reply.split())[:150]!r}")
+            raise UnusableReport(f"No report in the reply: {' '.join(reply.split())[:150]!r}")
         report = read_report(text, doc.text, self.prompts.version)
         if report.damage and not repair_later:
-            raise BadReply(f"The report is damaged: {report.damage}")
+            raise UnusableReport(f"The report is damaged: {report.damage}")
         logger.info("[%s] %s ID=%s: %s, %d issues from verify-report%s", endpoint.name, step, doc.id, report, len(report.issues),
                     "".join(f"\n  - {issue}" for issue in report.issues))
         return report
@@ -817,6 +874,8 @@ class Workflow:
 
     def review_job(self, endpoint: Endpoint, line: ProgressLine, doc_id: int, status: Optional[int]) -> Optional[Report]:
         if not endpoint.reviews:
+            doc = self.db.load(doc_id)
+            self.stored_report(doc, doc.evaluation)  # raises if a review is needed first
             self.db.set_status(doc_id, REVIEWED)
             return None
         if not self.db.claim(doc_id, status, REVIEWING):
@@ -839,8 +898,8 @@ class Workflow:
             report = self.merge(endpoint, line, doc, a=source_text, b=doc.evaluation)
         else:
             logger.info("ID=%s has no evaluation, copying it from the source database", row.id)
-            report = self.stored_report(doc, source_text, self.source.path)
-        merged_from = ";".join(filter(None, [row.merged_from if doc.evaluation else "", os.path.basename(self.source.path)]))
+            report = self.stored_report(doc, source_text, self.source.path, allow_damage=endpoint.reviews > 0)
+        merged_from = ";".join(filter(None, [row.merged_from if doc.evaluation else "", self.fingerprints[row.id]]))
         self.db.save(row.id, MERGED, report, merged_from=merged_from)
         return self.review_job(endpoint, line, row.id, MERGED) or report
 
@@ -848,7 +907,7 @@ class Workflow:
         """Evaluate and review one draft. Drafts are saved only to doc_eval_draft."""
         doc = self.db.load(doc_id)
         if status in (D_EVALUATED, D_REVIEWING):
-            report = self.stored_report(doc, self.db.draft_text(doc_id, seq))
+            report = self.stored_report(doc, self.db.draft_text(doc_id, seq), allow_damage=endpoint.reviews > 0)
         else:
             self.db.set_draft(doc_id, seq, D_EVALUATING)
             report = self.evaluate(endpoint, line, doc)
@@ -908,7 +967,7 @@ class Workflow:
         if mode == "draft":
             self._plan_draft_threads(jobs)
         else:
-            if mode == "review":  # mark all of them as not reviewed, so that an interrupted run can continue
+            if mode == "review":  # with --review-again: mark them as not reviewed, so that an interrupted run can continue
                 again = [job.row.id for job in jobs if job.row.status not in NOT_REVIEWED]
                 self.db.transaction(lambda conn: conn.executemany(
                     f"UPDATE {self.db.table} SET eval_status = {EVALUATED} WHERE id = ?", [(doc_id,) for doc_id in again]))
@@ -1024,6 +1083,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--table", default="", help="table name (default: the only table, or 'documents')")
     parser.add_argument("--document-column", default="doc_text", help="column with the document text (default: doc_text)")
     parser.add_argument("--skip-evaluation", action=argparse.BooleanOptionalAction, default=False, help="only review existing evaluations")
+    parser.add_argument("--review-again", action=argparse.BooleanOptionalAction, default=False, help="with --skip-evaluation: also review evaluations that are already reviewed; leave it out to continue such a run")
     parser.add_argument("--skip-review", action=argparse.BooleanOptionalAction, default=False, help="same as --reviews 0")
     parser.add_argument("--merge-from", metavar="DB", help="merge evaluations from another database; back up the target first")
     parser.add_argument("--reset", action=argparse.BooleanOptionalAction, default=False, help="first clear the evaluations, drafts and statements of the selected documents; leave it out to continue such a run")
@@ -1076,6 +1136,8 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
         args.reviews = 0
     args.drafts = [draft_settings(draft, parser) for draft in args.drafts]
     args.mode = "merge" if args.merge_from else "review" if args.skip_evaluation else "draft" if args.drafts else "evaluate"
+    if args.review_again and args.mode != "review":
+        parser.error("--review-again needs --skip-evaluation")
     if args.mode == "review" and not args.reviews and not args.reset_only:
         parser.error("evaluation and review are both skipped, so there is nothing to do")
     return args
@@ -1116,26 +1178,34 @@ def run(args: argparse.Namespace) -> int:
     db = Database(args.db_path, args.table, args.document_column, read_only=args.dry_run)
     logger.info("%s, table %s, mode: %s, rule table %s%s", args.db_path, db.table, args.mode, prompts.version, " (dry run)" if args.dry_run else "")
 
-    source, source_rows = None, None
+    source, source_rows, fingerprints = None, {}, {}
     if args.mode == "merge":
         source = Database(args.merge_from, "", args.document_column, read_only=True, prefer=db.table)
-        source_rows = {row.id: row for row in source.select(None, None) if row.evaluated}
+        source_rows, fingerprints = {row.id: row for row in source.select(None, None) if row.evaluated}, source.fingerprints()
         logger.info("Merging from %s, which has %d evaluations", args.merge_from, len(source_rows))
 
     if not args.dry_run:
         db.prepare(drafts=args.mode == "draft")
 
     rows = db.select(args.where, args.start_id)
+    leave_out = " but with --no-review-again" if args.review_again else ""
     if args.reset or args.reset_only:
         rows = rows[:args.limit] if args.limit else rows
         logger.info("%s the evaluations of %d documents", "Would reset" if args.dry_run else "Resetting", len(rows))
         if not args.dry_run:
-            db.reset([row.id for row in rows])
+            db.reset([row.id for row in rows], None if args.reset_only else PLANNED)
         if args.reset_only:
             return 0
-        rows = [row._replace(status=None, evaluated=False, version=None) for row in rows]
+        leave_out = " but with --no-reset, because --reset would clear the finished work"
+        if not args.dry_run and not {row.id for row in rows} <= {row.id for row in db.select(args.where, args.start_id)}:
+            leave_out += """, and with --where "eval_status IN (0, 1, 2, 6, 8)", because the old condition no longer matches"""
+        rows = [row._replace(status=PLANNED, evaluated=False, version=None, merged_from="") for row in rows]
 
-    jobs = plan_jobs(rows, args.mode, prompts.version, args.reviews, source_rows, os.path.basename(args.merge_from or ""))
+    failed_drafts = frozenset()
+    if args.mode == "draft" and "doc_eval_draft" in db.tables:
+        failed_drafts = frozenset(doc_id for doc_id, in db.query(
+            f"SELECT DISTINCT doc_id FROM doc_eval_draft WHERE draft_status IN ({D_EVALUATING}, {D_REVIEWING})"))
+    jobs = plan_jobs(rows, Plan(args.mode, prompts.version, args.reviews, args.review_again, source_rows, fingerprints), failed_drafts)
     if args.limit:
         jobs = jobs[:args.limit]
     logger.info("Selected %d documents, %d with work to do: %s", len(rows), len(jobs),
@@ -1151,8 +1221,8 @@ def run(args: argparse.Namespace) -> int:
     main_config = {key.replace("_", "-"): getattr(args, key) for key in ("endpoint", "api_key", "model", "name", "parallel", "reviews", "request_options")}
     main = build_endpoint(main_config, args.stub, "main", 3)
     drafts = [build_endpoint(config, args.stub, f"draft-{n}", 1) for n, config in enumerate(args.drafts, 1)] if args.mode == "draft" else []
-    hint = "Run again with the same options to continue" + (", but with --no-reset: --reset would clear the finished work." if args.reset else ".")
-    workflow = Workflow(db, main, prompts, drafts, source, hint)
+    hint = f"Run again with the same options to continue{',' if leave_out else ''}{leave_out}."
+    workflow = Workflow(db, main, prompts, drafts, source, fingerprints, hint)
     workflow.run(jobs, args.mode)
     return 1 if workflow.summary() else 0
 

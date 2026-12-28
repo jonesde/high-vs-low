@@ -75,6 +75,9 @@ stub: false
 # Only review documents that already have an evaluation, default: false. Drafts are ignored when this is on
 skip-evaluation: false
 
+# With skip-evaluation: also review evaluations that are already reviewed, default: false
+review-again: false
+
 # Skip the review phase (equivalent to reviews: 0), default: false
 skip-review: false
 

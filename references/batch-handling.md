@@ -66,16 +66,18 @@ python3 scripts/batch/run-sqlite.py <db_path or config.yml> [options]
 | Do the next 10 documents | `--limit 10` |
 | Do part of the database | `--where "year = 1975"` |
 | Evaluate part of it again | `--reset --where "year = 1975"` |
-| Only review: the documents not reviewed yet, or all of them if there are none | `--skip-evaluation` |
+| Only review evaluations that are not reviewed yet | `--skip-evaluation` |
+| Review finished evaluations again | `--skip-evaluation --review-again` |
 | Merge evaluations made by another model | `--merge-from other.db`, after making a backup copy |
 | Try the workflow without a model | `--stub`, on a copy of the database |
 
-- To continue after an interruption or a failure, run it again with the same options, but without `--reset`: a reset would clear the finished work. If the config file has `reset: true`, add `--no-reset`. Documents that failed are tried again last.
+- To continue after an interruption or a failure, run it again with the same options, but without `--reset` or `--review-again`, which would start over. If the config file turns one of them on, add `--no-reset` or `--no-review-again`. The last lines of the log say what to use. Documents that failed are tried again last.
 - It saves only complete reports, after correcting their counts with `verify-report.py`. One exception: a new evaluation with a damaged table row is kept for its review to repair, so trust an evaluation only when its `eval_status` is 9 (or 7, for drafts without a final review).
+- A review or merge that loses statements without saying so, as models do when they write "rows 2-14 unchanged", is asked for again and never replaces the saved evaluation.
 - It stops at once if the endpoint cannot be reached or refuses the login, and after several failures in a row. It waits while another program has the database locked, for up to 10 minutes.
 - `--reset` also clears the drafts and extracted statements of the selected documents. This cannot be undone.
 - It does not review or merge reports made with another major version of the rule table. Evaluate those again with `--reset`.
-- **Merging**: where both databases have an evaluation, the model merges them, and the target database has priority. Where only the other one has it, it is copied. The `merged_from` column records which databases were merged into each evaluation, so that running it again never merges one twice.
+- **Merging**: where both databases have an evaluation, the model merges them, and the target database has priority. Where only the other one has it, it is copied. The `merged_from` column records what was merged into each evaluation, so that running it again never merges the same evaluation twice.
 - **Drafts**: with `drafts:` in the config, several models each evaluate every document, and the main endpoint merges the results and reviews them. The first draft in the list has priority, so list the best model first.
 - The prompts include SKILL.md and report-review.md as they are, so edits to those files take effect on the next run. Lines are numbered in the prompt only, unless the text has its own verse or section numbers.
 

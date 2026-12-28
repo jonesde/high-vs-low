@@ -56,7 +56,14 @@ EMPTY_TABLE = verify.LL_HEADING + REPORT.split(verify.LL_HEADING)[1].split("\n\n
 SHORTENED = [REPORT.replace(ROWS, new + "\n\n") for new in (
     "(14 rows, unchanged from the original report)",
     ROWS.split("\n")[0] + "\n| ... | (rows 2-14 unchanged) |",
-    ROWS.split("\n")[0] + "\n| ... | ... | ... | ... | ... | ... | ... | ... |")]
+    ROWS.split("\n")[0] + "\n| ... | ... | ... | ... | ... | ... | ... | ... |",
+    "\n".join(ROWS.split("\n")[:8]) + "\n(rows 9-14 unchanged)",
+    "\n".join(ROWS.split("\n")[:7]) + "\n| ... | ... | ... | ... | ... | ... | ... | ... |")]
+
+
+def keep_rows(count):
+    """The report with only its first rows, and correct numbers."""
+    return verify.fix(REPORT.replace(ROWS, "\n".join(ROWS.split("\n")[:count]) + "\n\n").replace("(14 statements)", f"({count} statements)"))
 
 
 class VerifyReportTest(unittest.TestCase):
@@ -108,10 +115,32 @@ class VerifyReportTest(unittest.TestCase):
 
     def test_placeholder_rows_are_not_statements(self):
         for row in ("| (none) |  |  |  |  |  |  |  |", "| (none) | - | - | - | - | - | - | - |", "| N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |",
-                    "| ... | ... | ... | ... | ... | ... | ... | ... |", "| - | - | - | *No Low Law statements found* | - | - | - | - |"):
+                    "| ... | ... | ... | ... | ... | ... | ... | ... |", "| - | - | - | *No Low Law statements found* | - | - | - | - |",
+                    '| - | - | - | - | - | - | "None" | "None" |', "| 1 | (none) | - | - | - | - | - | - |", "\nNo Low Law statements remain."):
             report = REPORT.replace(EMPTY_TABLE, EMPTY_TABLE.rstrip() + "\n" + row)
+            if "remain." in row:
+                self.assertEqual(verify.lost_rows(verify.parse_report(report)), "")
+                continue
             self.assertNotEqual(report, REPORT)
             self.assertEqual((verify.verify(report)["ll"], verify.fix(report)), (0, REPORT), row)
+
+    def test_scores_before_the_statement_tables(self):
+        report = REPORT.replace(EMPTY_TABLE, EMPTY_TABLE.rstrip() + "\n| (none) |  |  |  |  |  |  |  |")
+        start, end = report.index("## Statement Quotes"), report.index("## Scoring Summary")
+        moved = report[:start] + report[end:].rstrip() + "\n\n---\n\n" + report[start:end].rstrip("\n-") + "\n"
+        fixed = verify.fix(moved)
+        self.assertEqual((verify.verify(fixed)["issues"], fixed.count("| L0"), "(none)" in fixed), ([], 14, False))
+
+    def test_small_miscounts_are_corrected(self):
+        self.assertEqual(verify.fix(REPORT.replace("(0 statements)", "(2 statements)")), REPORT)
+
+    def test_other_table_headers(self):
+        for header in ("| **#** | **Location** |", "| No. | Location |", "| Nr | Location |"):
+            self.assertEqual(verify.verify(REPORT.replace("| # | Location |", header))["hl"], 14)
+
+    def test_tables_without_outer_pipes(self):
+        report = "\n".join(line.strip("| ") if line.startswith("|") else line for line in REPORT.split("\n"))
+        self.assertEqual((verify.verify(report)["hl"], verify.fix(report).count("| L0")), (14, 14))
 
     def test_rows_without_outer_pipes(self):
         rows = "\n".join(line.strip("| ") for line in ROWS.rstrip().split("\n")) + "\n\n"
@@ -292,7 +321,9 @@ class RunSqliteTest(unittest.TestCase):
     def test_review_only(self):
         self.db = self.make_db("review.db", [(1, REPORT, None), (2, None, None), (3, REPORT, 9)])
         model = self.model()
-        self.run_batch("--endpoint", model.url, "--skip-evaluation")
+        self.assertIn("Use --review-again", self.run_batch("--endpoint", model.url, "--skip-evaluation"))
+        self.assertEqual(model.calls, [])
+        self.run_batch("--endpoint", model.url, "--skip-evaluation", "--review-again")
         self.assertEqual(model.calls, [("review", "Doc 1"), ("review", "Doc 3")])
         self.run_batch("--skip-evaluation", "--skip-review", code=2)
 
@@ -389,23 +420,38 @@ class RunSqliteTest(unittest.TestCase):
         self.db = self.make_db("target.db", rows)
         source = self.make_db("source.db", [(n, REPORT, 9) for n in range(1, 6)])
         model = self.model(lambda kind, title, n: "no" if (kind, title) == ("review", "Doc 4") else "NO_CHANGES" if kind == "review" else REPORT)
-        merges = lambda: [title for kind, title in model.calls if kind == "merge"]
+        merges = lambda: sorted(title for kind, title in model.calls if kind == "merge")
         self.run_batch("--endpoint", model.url, "--merge-from", source, "--limit", 1)
         self.assertEqual(merges(), ["Doc 1"])
         self.run_batch("--endpoint", model.url, "--merge-from", source, code=1)
-        self.assertEqual((merges(), self.statuses()), (["Doc 1", "Doc 4", "Doc 3"], {1: 9, 2: 9, 3: 9, 4: 8, 5: 9}))
-        model.answer = lambda kind, title, n: "NO_CHANGES" if kind == "review" else REPORT
-        self.run_batch("--endpoint", model.url, "--merge-from", source)  # Doc 2 was merged by a version that kept no record
-        self.assertEqual((merges(), set(self.statuses().values())), (["Doc 1", "Doc 4", "Doc 3", "Doc 2"], {9}))
-        count = len(model.calls)
+        self.assertEqual((merges(), self.statuses()), (["Doc 1", "Doc 2", "Doc 3", "Doc 4"], {1: 9, 2: 9, 3: 9, 4: 8, 5: 9}))
+        model.answer, model.calls[:] = (lambda kind, title, n: "NO_CHANGES" if kind == "review" else REPORT), []
+        self.run_batch("--endpoint", model.url, "--merge-from", source)
+        self.assertEqual(model.calls, [("review", "Doc 4")])
         self.assertIn("5 documents already have", self.run_batch("--endpoint", model.url, "--merge-from", source))
-        self.assertEqual(len(model.calls), count)
+        self.assertEqual(len(model.calls), 1)
+
+    def test_sources_with_the_same_file_name(self):
+        self.db = self.make_db("target.db", [(1, REPORT, 9)])
+        model = self.model()
+        for folder, report in (("a", REPORT), ("b", keep_rows(13))):
+            os.mkdir(os.path.join(self.folder, folder))
+            self.run_batch("--endpoint", model.url, "--merge-from", self.make_db(f"{folder}/docs.db", [(1, report, 9)]), "--reviews", 0)
+        self.assertEqual(model.calls, [("merge", "Doc 1")] * 2)
+
+    def test_merge_must_not_lose_statements(self):
+        self.db = self.make_db("target.db", [(1, REPORT, 9)])
+        source = self.make_db("source.db", [(1, REPORT, 9)])
+        model = self.model(lambda kind, title, n: keep_rows(8) if n == 1 else REPORT)
+        self.assertIn("fewer statements than report B", self.run_batch("--endpoint", model.url, "--merge-from", source, "--reviews", 0))
+        self.assertIn("could not be used", model.prompts[1])
+        self.assertEqual(self.sql("SELECT count_hl, eval_status FROM documents"), [(14, 9)])
 
     def test_source_table_may_have_another_name(self):
         source = self.make_db("source.db", [(1, REPORT, 9)])
         self.sql("ALTER TABLE documents RENAME TO papers")
         self.run_batch("--merge-from", source, "--table", "papers", "--reviews", 0)
-        self.assertEqual(self.sql("SELECT id, merged_from FROM papers WHERE evaluation IS NOT NULL"), [(1, "source.db")])
+        self.assertEqual(self.sql("SELECT id, merged_from LIKE 'source.db#%' FROM papers WHERE evaluation IS NOT NULL"), [(1, 1)])
 
     # Replies that would damage a good evaluation
 
@@ -419,6 +465,41 @@ class RunSqliteTest(unittest.TestCase):
             self.assertEqual(self.sql("SELECT DISTINCT evaluation, count_hl FROM documents"), [(REPORT, None)])
             os.remove(self.db)
             os.remove(source)
+
+    def test_review_must_say_that_it_removed_statements(self):
+        for notes, count in (("- fixed a note", 14), ("- STATEMENTS_REMOVED: 0", 14), ("- STATEMENTS_REMOVED: six duplicates", 8)):
+            self.db = self.make_db("short.db", [(1, REPORT, 2)])
+            model = self.model(lambda kind, title, n: f"{keep_rows(8)}\n{MARKER}\n## CHANGES SUMMARY\n{notes}")
+            self.run_batch("--endpoint", model.url, "--reviews", 1, code=int(count == 14))
+            self.assertEqual(self.sql("SELECT evaluation FROM documents"), [(keep_rows(count),)])
+            os.remove(self.db)
+
+    def test_zero_counts_in_a_review_are_not_changes(self):
+        model = self.model(lambda kind, title, n: REPORT if kind == "evaluate" else "NO_CHANGES\n- STATEMENTS_ADDED: 0\n- STATEMENTS_MOVED: none")
+        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.assertEqual(len(model.calls), 2)
+
+    def test_other_ways_to_write_the_title_and_summary(self):
+        title = REPORT.split(":")[0]
+        for new in (title + " Report", "#" + title, " " + title):
+            self.db = self.make_db("title.db", [(1, None, None)])
+            replies = {"evaluate": REPORT.replace(title, new, 1) + "\n</think>\n",
+                       "review": f"{keep_rows(13).replace(title, new, 1)}\n---\n\n**CHANGES SUMMARY**\n- rows 1-13: NO_CHANGES\n- STATEMENTS_REMOVED: row 14"}
+            model = self.model(lambda kind, title, n: "NO_CHANGES" if n > 1 else replies[kind])
+            self.run_batch("--endpoint", model.url)
+            text, count = self.sql("SELECT evaluation, count_hl FROM documents")[0]
+            self.assertEqual((count, "SUMMARY" in text.upper().replace("SCORING SUMMARY", ""), len(model.calls)), (13, False, 3))
+            os.remove(self.db)
+
+    def test_damaged_evaluation_needs_a_review(self):
+        damaged = REPORT.replace("| 3 | L005 |", "| 3 |", 1)
+        model = self.model(lambda kind, title, n: damaged if kind == "evaluate" else "NO_CHANGES")
+        self.run_batch("--endpoint", model.url, "--limit", 1, code=1)
+        self.run_batch("--endpoint", model.url, "--where", "id = 1", "--reviews", 0, code=1)
+        self.assertEqual(self.statuses()[1], 8)
+        source, self.db = self.db, self.make_db("target.db", [(1, None, None)])
+        self.run_batch("--merge-from", source, "--reviews", 0, code=1)
+        self.assertEqual(self.sql("SELECT evaluation FROM documents"), [(None,)])
 
     def test_only_the_final_report_of_a_reply_counts(self):
         shorter = verify.fix(re.sub(r"\| 14 \| L015.*\n", "", REPORT))
@@ -445,6 +526,11 @@ class RunSqliteTest(unittest.TestCase):
         self.run_batch("--endpoint", model.url, "--reviews", 0, code=1)
         self.assertEqual([n for n, status in self.statuses().items() if status == 9], [2, 4, 6, 7, 8])
 
+    def test_too_long_documents_do_not_end_the_run(self):
+        model = self.model(lambda kind, title, n: {"status": 400} if title < "Doc 5" else REPORT)
+        self.run_batch("--endpoint", model.url, "--reviews", 0, code=1)
+        self.assertEqual(self.statuses(), {1: 1, 2: 1, 3: 1, 4: 1, 5: 9})
+
     def test_one_outage_does_not_end_the_run(self):
         self.db = self.make_db("ten.db", [(n, None, None) for n in range(1, 11)])
         model = self.model(lambda kind, title, n: {"drop": True} if len(model.calls) <= 3 else REPORT)
@@ -460,10 +546,16 @@ class RunSqliteTest(unittest.TestCase):
     def test_review_only_continues(self):
         self.db = self.make_db("review.db", [(n, REPORT, 9) for n in range(1, 5)])
         model = self.model(lambda kind, title, n: "hm" if title == "Doc 3" else "NO_CHANGES")
-        self.run_batch("--endpoint", model.url, "--skip-evaluation", code=1)
+        self.assertIn("--no-review-again", self.run_batch("--endpoint", model.url, "--skip-evaluation", "--review-again", code=1))
         model.answer, model.calls[:] = (lambda kind, title, n: "NO_CHANGES"), []
-        self.run_batch("--endpoint", model.url, "--skip-evaluation")
+        self.run_batch("--endpoint", model.url, "--skip-evaluation", "--review-again", "--no-review-again")
         self.assertEqual(model.calls, [("review", "Doc 3")])
+
+    def test_unusable_v1_report_does_not_block_reviews(self):
+        self.db = self.make_db("review.db", [(1, REPORT_V1, 2), (2, REPORT, 9)])
+        model = self.model()
+        self.run_batch("--endpoint", model.url, "--skip-evaluation", "--review-again")
+        self.assertEqual(model.calls, [("review", "Doc 2")])
 
     def test_waits_for_a_locked_database(self):
         run_sqlite = load("run_sqlite", "scripts", "batch", "run-sqlite.py")
@@ -485,6 +577,15 @@ class RunSqliteTest(unittest.TestCase):
         self.assertIn("--no-reset", self.run_batch("--endpoint", model.url, "--reviews", 0, "--reset", code=1))
         model.answer, model.calls[:] = (lambda kind, title, n: REPORT), []
         self.run_batch("--endpoint", model.url, "--reviews", 0, "--reset", "--no-reset")
+        self.assertEqual(model.calls, [("evaluate", "Doc 2")])
+
+    def test_continue_a_reset_that_selected_by_result(self):
+        self.db = self.make_db("reset.db", [(n, REPORT_V1, 9) for n in range(1, 4)])
+        model = self.model(lambda kind, title, n: "no" if title == "Doc 2" else REPORT)
+        output = self.run_batch("--endpoint", model.url, "--reviews", 0, "--reset", "--where", "rules_version = 'v1.0'", code=1)
+        condition = re.search(r'--where "(.*?)"', output).group(1)
+        model.answer, model.calls[:] = (lambda kind, title, n: REPORT), []
+        self.run_batch("--endpoint", model.url, "--reviews", 0, "--no-reset", "--where", condition)
         self.assertEqual(model.calls, [("evaluate", "Doc 2")])
 
     def test_limit_must_be_positive(self):
@@ -547,6 +648,15 @@ drafts:
         two.answer, calls = (lambda kind, title, n: REPORT), len(one.calls)
         self.run_batch("--where", "id = 2", first=config)
         self.assertEqual((self.statuses()[2], len(one.calls)), (9, calls))
+
+    @unittest.skipUnless(HAS_YAML, "needs PyYAML")
+    def test_failing_drafts_do_not_block_the_others(self):
+        main, one = self.model(), self.model()
+        two = self.model(lambda kind, title, n: "no" if title in ("Doc 1", "Doc 2") else REPORT)
+        config = self.draft_config(main, one, two, reviews=0)  # with limit: 2
+        self.run_batch(first=config, code=1)
+        self.run_batch(first=config)
+        self.assertEqual(self.statuses(), {1: 6, 2: 6, 3: 7, 4: 7, 5: None})
 
     @unittest.skipUnless(HAS_YAML, "needs PyYAML")
     def test_drafts_marked_done_without_a_report_are_redone(self):
