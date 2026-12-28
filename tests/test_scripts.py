@@ -131,6 +131,12 @@ class VerifyReportTest(unittest.TestCase):
         fixed = verify.fix(moved)
         self.assertEqual((verify.verify(fixed)["issues"], fixed.count("| L0"), "(none)" in fixed), ([], 14, False))
 
+    def test_notes_under_a_table_are_not_shortened_rows(self):
+        for note in ("*No Low Law aligned statements were found. The remaining statements are all High Law aligned.*",
+                     "*Note: duplicate rows were omitted.*", "*Statements by Crane are flipped, as above.*"):
+            report = REPORT.replace(EMPTY_TABLE, EMPTY_TABLE.rstrip() + "\n\n" + note)
+            self.assertEqual((verify.verify(report)["issues"], verify.fix(report)), ([], report))
+
     def test_small_miscounts_are_corrected(self):
         self.assertEqual(verify.fix(REPORT.replace("(0 statements)", "(2 statements)")), REPORT)
 
@@ -473,6 +479,50 @@ class RunSqliteTest(unittest.TestCase):
             self.run_batch("--endpoint", model.url, "--reviews", 1, code=int(count == 14))
             self.assertEqual(self.sql("SELECT evaluation FROM documents"), [(keep_rows(count),)])
             os.remove(self.db)
+
+    def test_small_tables_are_protected_too(self):
+        few = keep_rows(2)
+        empty = few.replace("\n".join(ROWS.split("\n")[:2]) + "\n", "").replace("(2 statements)", "(0 statements)")
+        self.assertNotEqual(few.count("| L0"), empty.count("| L0"))
+        self.db = self.make_db("few.db", [(1, few, 2)])
+        source = self.make_db("source.db", [(1, REPORT, 9)])
+        model = self.model(lambda kind, title, n: f"{empty}\n{MARKER}\n## CHANGES SUMMARY\n- reworded the Overview")
+        self.run_batch("--endpoint", model.url, code=1)
+        self.run_batch("--endpoint", model.url, "--merge-from", source, code=1)
+        self.assertEqual(self.sql("SELECT evaluation FROM documents"), [(few,)])
+
+    def test_merge_may_combine_duplicates_if_it_says_so(self):
+        self.db = self.make_db("target.db", [(1, REPORT, 9)])
+        source = self.make_db("source.db", [(1, REPORT, 9)])
+        model = self.model(lambda kind, title, n: f"{keep_rows(10)}\n{MARKER}\n- STATEMENTS_REMOVED: 4 duplicates")
+        self.run_batch("--endpoint", model.url, "--merge-from", source, "--reviews", 0)
+        self.assertEqual(self.sql("SELECT evaluation, eval_status FROM documents"), [(keep_rows(10), 9)])
+
+    def test_review_that_names_the_tables_without_changes(self):
+        summary = "## CHANGES SUMMARY\n\nNO_CHANGES\n\n### High Law Aligned\n- Original: 14, updated: 14\n\n### Low Law Aligned\n- 0"
+        model = self.model(lambda kind, title, n: REPORT if kind == "evaluate" else summary)
+        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.assertEqual((len(model.calls), self.statuses()[1]), (2, 9))
+
+    def test_rows_broken_over_two_lines_can_be_repaired(self):
+        note = re.compile(r"(?m)^(\| [1-6] \| L0\d\d \|[^|]*\|[^|]*\|)")
+        broken = note.sub(r"\1\n", REPORT)
+        self.assertNotEqual(broken, REPORT)
+        model = self.model(lambda kind, title, n: broken if kind == "evaluate" else REPORT + f"{MARKER}\n- joined the broken rows")
+        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.assertEqual(self.sql("SELECT evaluation, eval_status FROM documents WHERE id = 1"), [(REPORT, 9)])
+
+    def test_reasoning_without_an_answer(self):
+        thoughts = {"evaluate": f"{keep_rows(5)}\nI still have to add the rest.\n</think>\n\n", "review": "If all were right I would reply NO_CHANGES.\n</think>\n\n"}
+        self.db = self.make_db("thoughts.db", [(1, None, None), (2, REPORT, 2)])
+        model = self.model(lambda kind, title, n: thoughts[kind])
+        self.run_batch("--endpoint", model.url, code=1)
+        self.assertEqual(self.statuses(), {1: 1, 2: 8})
+
+    def test_reviewer_is_told_about_missing_rows(self):
+        model = self.model(lambda kind, title, n: REPORT.replace("(0 statements)", "(3 statements)") if kind == "evaluate" else "NO_CHANGES")
+        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.assertIn("said 3 statements, but the table had 0", model.prompts[1])
 
     def test_zero_counts_in_a_review_are_not_changes(self):
         model = self.model(lambda kind, title, n: REPORT if kind == "evaluate" else "NO_CHANGES\n- STATEMENTS_ADDED: 0\n- STATEMENTS_MOVED: none")

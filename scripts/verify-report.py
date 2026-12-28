@@ -169,7 +169,7 @@ def lost_rows(report):
             if row["side"] == side and _is_placeholder(row["cells"]):
                 return f"{row['label']} is a placeholder, so rows of '{heading}' seem to be left out"
         for line in report["lines"][slice(*report["spans"][heading])][1:]:
-            if split_row(line) is None and SHORTENED_RE.search(line):
+            if _stated_count(report, heading) != total[side] and split_row(line) is None and SHORTENED_RE.search(line):
                 return f"'{heading}' seems to be shortened: {line.strip()[:80]}"
         stated = _stated_count(report, heading) or 0
         if stated - total[side] > 3 and total[side] * 2 < stated:

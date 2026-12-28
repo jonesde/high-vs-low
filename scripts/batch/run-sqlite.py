@@ -164,10 +164,11 @@ You are a High Law vs Low Law evaluator. Merge two evaluation reports of the sam
 - Two rows are duplicates when the same speaker judges the same conduct, in the same direction, at the same location, even if the quotes are cut differently. Keep one row for them.
 - For a combined row, keep B's primary rule first. Add a rule from A only if it describes a different feature of the same conduct, not because A lists it. Then count the sides again and rewrite the Decision Note.
 - Where A and B disagree on High or Low, go back to the document text and classify the statement again with Step 2. If it is still unclear, keep B.
+- If you combined rows of B, so that the result has fewer statements than B, write the marker {REPORT_END_MARKER} on its own line after the report, and then STATEMENTS_REMOVED with the reason.
 - Merge the Key Topics under B's names, with at most 14.
 - Include detailed sections only if A or B has them.
 
-You cannot run commands here. Do the checks in "Step 5: Write and Check the Report" yourself, then reply with only the finished report.
+You cannot run commands here. Do the checks in "Step 5: Write and Check the Report" yourself, then reply with the finished report.
 """
 
 
@@ -212,7 +213,13 @@ class Report(NamedTuple):
 def strip_thinking(reply: str) -> str:
     """Remove reasoning that the endpoint left in the reply. The opening tag is often part of the prompt, not of the reply."""
     parts = re.sub(r"<think>.*?</think>", "", reply, flags=re.DOTALL).split("</think>")
-    return next((part for part in reversed(parts) if part.strip()), "")
+    if parts[-1].strip() or len(parts) == 1:
+        return parts[-1]
+    # Nothing follows the last tag. Use the text before it only if it ends with a report's last table: then the tag was a stray
+    # one. Otherwise the model stopped after its reasoning, and a draft or a word in there is not an answer.
+    before = parts[-2].rstrip()
+    complete = all(heading in before for heading in verify.REQUIRED_HEADINGS)
+    return before if complete and before.splitlines()[-1].lstrip().startswith("|") else ""
 
 
 def changes_named(notes: str) -> List[str]:
@@ -224,7 +231,9 @@ def changes_named(notes: str) -> List[str]:
 def lost_statements(old: Report, new: Report) -> bool:
     """True if a report has clearly fewer statements than the one it replaces. A few combined duplicates are normal."""
     total = old.hl + old.ll
-    return total - (new.hl + new.ll) > max(2, total // 10)
+    lost = total - (new.hl + new.ll)
+    emptied = (old.hl and not new.hl) or (old.ll and not new.ll)
+    return lost > max(2, total // 10) or lost * 2 > total or bool(lost > 0 and emptied)
 
 
 def split_reply(reply: str) -> tuple:
@@ -258,6 +267,9 @@ def read_report(text: str, source: str, version: str) -> Report:
         except verify.ReportError as exc:
             damage = str(exc)
         result = verify.verify(text, source)
+        if damage:  # a row broken over two lines is one statement, and only its first part has a number
+            numbered = Counter(row["side"] for row in parsed["rows"] if row["cells"][0].isdigit())
+            result.update(hl=numbered["HL"], ll=numbered["LL"])
     except verify.ReportError as exc:
         raise UnusableReport(str(exc)) from exc
     return Report(text, result["hl"], result["ll"], float(result["score"]), version, miscounted + result["issues"], damage)
@@ -786,15 +798,17 @@ class Workflow:
         old = self.stored_report(doc, b, allow_damage=True)
 
         def read(reply):
-            merged = self._accept(endpoint, "merge", doc, split_reply(reply)[0], reply)
-            if lost_statements(old, merged):
-                raise UnusableReport(f"The merged report has fewer statements than report B: {old} became {merged}")
+            text, notes = split_reply(reply)
+            merged = self._accept(endpoint, "merge", doc, text, reply)
+            if lost_statements(old, merged) and "STATEMENTS_REMOVED" not in changes_named(notes):
+                raise UnusableReport(f"The merged report has fewer statements than report B, but no STATEMENTS_REMOVED: {old} became {merged}")
             return merged
         return self._ask_twice(endpoint, line, "merge", doc, self.prompts.merge, prompt, read)
 
-    def review(self, endpoint: Endpoint, line: ProgressLine, doc: Document, text: str, save: Callable[[Report], None]) -> Report:
-        """Review a report until a pass changes no statements, saving each corrected version."""
+    def review(self, endpoint: Endpoint, line: ProgressLine, doc: Document, text: str, save: Callable[[Report], None], issues: List[str]) -> Report:
+        """Review a report until a pass changes no statements, saving each corrected version. issues are from before it was corrected."""
         report, notes = self.stored_report(doc, text, allow_damage=True), None
+        report = report._replace(issues=list(dict.fromkeys(issues + report.issues)))
         for number in range(1, endpoint.reviews + 1):
             blocks = [block("Evaluation Report", report.text)]
             if report.issues:
@@ -834,7 +848,7 @@ class Workflow:
         """Return (updated report or None, change notes)."""
         def read(reply):
             text, notes = split_reply(reply)
-            if verify.HL_HEADING not in reply:
+            if not text and not all(heading in reply for heading in verify.REQUIRED_HEADINGS):
                 if "NO_CHANGES" not in reply or changes_named(reply):
                     raise UnusableReport(f"The review has neither an updated report nor NO_CHANGES: {' '.join(reply.split())[:150]!r}")
                 if report.damage:
@@ -870,9 +884,9 @@ class Workflow:
             return None
         report = self.evaluate(endpoint, line, self.db.load(row.id))
         self.db.save(row.id, EVALUATED, report, merged_from=None)
-        return self.review_job(endpoint, line, row.id, EVALUATED) or report
+        return self.review_job(endpoint, line, row.id, EVALUATED, report.issues) or report
 
-    def review_job(self, endpoint: Endpoint, line: ProgressLine, doc_id: int, status: Optional[int]) -> Optional[Report]:
+    def review_job(self, endpoint: Endpoint, line: ProgressLine, doc_id: int, status: Optional[int], issues: Optional[List[str]] = None) -> Optional[Report]:
         if not endpoint.reviews:
             doc = self.db.load(doc_id)
             self.stored_report(doc, doc.evaluation)  # raises if a review is needed first
@@ -882,7 +896,7 @@ class Workflow:
             logger.warning("ID=%s was changed by another program, skipping", doc_id)
             return None
         doc = self.db.load(doc_id)
-        report = self.review(endpoint, line, doc, doc.evaluation, lambda r: self.db.save(doc_id, REVIEWING, r))
+        report = self.review(endpoint, line, doc, doc.evaluation, lambda r: self.db.save(doc_id, REVIEWING, r), issues or [])
         self.db.save(doc_id, REVIEWED, report)
         return report
 
@@ -901,7 +915,7 @@ class Workflow:
             report = self.stored_report(doc, source_text, self.source.path, allow_damage=endpoint.reviews > 0)
         merged_from = ";".join(filter(None, [row.merged_from if doc.evaluation else "", self.fingerprints[row.id]]))
         self.db.save(row.id, MERGED, report, merged_from=merged_from)
-        return self.review_job(endpoint, line, row.id, MERGED) or report
+        return self.review_job(endpoint, line, row.id, MERGED, report.issues) or report
 
     def draft_job(self, endpoint: Endpoint, line: ProgressLine, seq: int, doc_id: int, status: int) -> Report:
         """Evaluate and review one draft. Drafts are saved only to doc_eval_draft."""
@@ -914,7 +928,7 @@ class Workflow:
             self.db.set_draft(doc_id, seq, D_EVALUATED, report)
         if endpoint.reviews:
             self.db.set_draft(doc_id, seq, D_REVIEWING)
-            report = self.review(endpoint, line, doc, report.text, lambda r: self.db.set_draft(doc_id, seq, D_REVIEWING, r))
+            report = self.review(endpoint, line, doc, report.text, lambda r: self.db.set_draft(doc_id, seq, D_REVIEWING, r), report.issues)
         self.db.set_draft(doc_id, seq, D_REVIEWED, report)
         return report
 
@@ -931,7 +945,7 @@ class Workflow:
         for text in texts[1:]:
             report = self.merge(endpoint, line, doc, a=text, b=report.text)
         self.db.save(doc_id, DRAFTED, report, merged_drafts=True, merged_from=None)
-        return self.review_job(endpoint, line, doc_id, DRAFTED) if endpoint.reviews else report
+        return self.review_job(endpoint, line, doc_id, DRAFTED, report.issues) if endpoint.reviews else report
 
     # Threads
 
