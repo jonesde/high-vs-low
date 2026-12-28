@@ -1,6 +1,7 @@
 ---
-name: relational-vs-legalistic-system-analysis
-description: Diagnose texts, institutions, organizations, cultural artifacts, policies, theological systems, platforms, and historical transitions by examining the quality of the relations they produce. The fundamental unit of analysis is the two-party relation; every larger social form is a network of such relations. Classify whether the governing mechanisms sustain mutual, generative relations or convert them into extractive, exclusionary, or hierarchical ones. Use when analyzing creator-audience dynamics, institutional capture, IP regimes, governance structures, doctrinal enforcement, platform rules, or any system in which protective mechanisms reshape the living quality of human connection.
+name: relational-analysis
+description: Diagnose texts, institutions, organizations, cultural artifacts, policies, theological systems, platforms, and historical transitions by examining the quality of the relations they produce. The fundamental unit of analysis is the two-party relation; every larger social form is a network of such relations. Classify whether the governing mechanisms sustain mutual, generative relations or convert them into extractive, exclusionary, or hierarchical ones. Use when analyzing creator-audience dynamics, institutional capture, IP regimes, governance structures, doctrinal enforcement, platform rules, or any system in which protective mechanisms reshape the living quality of human connection. To score the stances that a text takes, use high-vs-low instead; this skill diagnoses how a system works in practice.
+license: CC0-1.0
 ---
 
 # Relational vs. Legalistic System Analysis
@@ -27,7 +28,10 @@ Larger systems inherit the dominant quality of the relations they compose. An in
 
 ## 2. Analytical Axes
 
-Classify every target along two axes.
+Classify every target along two axes. Use one of the two poles when most of the decisive relations fall on that side.
+
+- **Mixed** (either axis): the decisive relations split between the poles and neither side dominates, or one relation is relational in some matters and legalistic in others. Say which relations or matters fall on which side.
+- **Fragmented** (network quality): the parties are connected too weakly or too separately for the network to have one dominant quality. Describe the separate clusters.
 
 **Axis 1 — Relational Orientation**
 | Relational                                      | Legalistic                                      |
@@ -53,6 +57,8 @@ Execute in sequence. Ground every claim in evidence from the target.
 
 ### Step 1: Linguistic & Semantic Triage
 Examine titles, mission statements, mottos, key terms, and recurring vocabulary.
+
+The words below are claims to test, not evidence. A system can speak of covenant and fellowship while it extracts, and can use words like "protected" or "authorized" for something that keeps a relation open. Record the words here, then let Step 2 decide what they are worth.
 
 **Relational markers**
 Shared experience, mutual transformation, memory, common dignity, reciprocity, stewardship, fellowship, covenant, open exchange, hospitality, resonance, noticing, response.
@@ -132,3 +138,10 @@ Structure every analysis exactly as follows.
 
 ### 5. Trajectory
 [Observed pattern and the endpoint that follows from the current quality of relations. State whether the system is destroying the living content it claims to protect.]
+```
+
+---
+
+## 6. Relation to high-vs-low
+
+The [high-vs-low skill](../SKILL.md) scores the stances a text takes against a table of distinction rules. If it helps the reader, name the rules that a mechanism illustrates, such as Impartiality and Status, Accountability of Power, Knowledge and Speech, or Law and Legalism. Use the short names and not the numbers, because numbers can change between versions of the table. Do not give a High Law / Low Law score here.
