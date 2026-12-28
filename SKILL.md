@@ -159,19 +159,19 @@ You are a normative analyst on a Red Team responsible for risk mitigation. Your 
 - Include every normative claim: explicit, or implied by narrative outcomes or by how something is presented. Include an implied claim when you can point to the words that imply it. When in doubt, include it.
 - Leave out facts and descriptions that carry no approval or disapproval.
 - A list of items that illustrate one conduct is one statement. Items that are different conducts, which would get different primary rules, are separate statements.
-- The same claim made again at another location is a new statement. Keep both; the counts depend on it.
+- A sentence that only continues or explains a claim belongs to the same statement. A sentence or verse that makes the claim again is a new statement, even if it is the next one. Keep both; the counts depend on it.
 - The author's view of a person's words or deeds is separate from that person's own statement. If both are present, record both.
 
 Work through the text in order, section by section. Then make one more pass over every part that has no statement yet.
 
 **What to record for each statement**
 
-- **Location**: copy references the text already shows. Prefer verse or section numbers; otherwise use line labels such as `L012`. If the text shows neither and you can run commands, number the lines first, starting at L001. If you cannot, estimate the line and write `~L012`.
+- **Location**: copy references the text already shows. Prefer verse or section numbers; otherwise use line labels such as `L012`. If the text shows neither and you can run commands, first number every line, blank lines included, as `L001 text`. If you cannot, estimate the line and write `~L012`.
 - **Speaker**: `Author` for the author or narrator, even when the name is known. For anyone else, one name, spelled the same way every time. When the author quotes someone, the speaker is the person quoted.
 - **Stance Quote**: the words that carry the claim.
 - **Principle Quote**: the words in the text that name the conduct being judged, usually a shorter part of the Stance Quote. Never copy wording from the Distinction Rule Table.
 
-**Quotes.** Copy the words exactly, up to 40 words (80 at most), using `...` for cuts. Never cut words that carry the moral framing: removing "for fear of the law" turns coerced compliance into willing obedience. Change only punctuation: curly quotes and long dashes become plain ones, double quotes inside a quote become single, `|` becomes `/`, and line breaks become spaces. For an implied claim, write `[implied]` and a short summary that includes a few exact words from the text in quotation marks.
+**Quotes.** Copy the words exactly, up to 40 words (80 at most), using `...` for cuts. Never cut words that carry the moral framing: removing "for fear of the law" turns coerced compliance into willing obedience. Leave out verse, section and line numbers inside a quote. Otherwise change only punctuation: curly quotes and long dashes become plain ones, double quotes inside a quote become single, `|` becomes `/`, and line breaks become spaces. For an implied claim, write `[implied]` and a short summary that includes a few exact words from the text in quotation marks.
 
 ## Step 2: Classify Statement Alignment
 
@@ -182,7 +182,7 @@ Do these in order for each statement.
 3. **Mark each rule HL or LL** by which column describes the conduct. This is the side of the conduct, not the final alignment: `4-LL` in the High Law table is normal, and means the author opposes a Low Law practice. Judge from how the conduct treats people: who chooses, what follows a "no", who defines the harm, who pays. Do not use the vocabulary, the claimed benefits or your own forecast.
 4. **Decide the principle's side.**
    - *Protective force test*: if the text shows force stopping killing, theft, assault or abuse and going no further, the principle is HL under rule 14. A claim that God or a leader commanded, approved or strengthened the force is not evidence of protection.
-   - *Leverage test*: if help, aid, mercy, love or unity is forced on someone, or given or withheld to control or bind them, the principle is LL, under rule 10 or 26 when it is help, aid or mercy.
+   - *Leverage test*: if help, aid, mercy, love or unity is forced on someone, or given or withheld to control or bind them, the principle is LL: under rule 10 or 26 for help, aid or mercy, and for love or unity under the rule that fits best in *Choosing Between Close Rules*.
    - If a test decides against the count, it wins: list its rule first and tag the note `test`.
    - Otherwise count the HL and LL marks and take the larger. On a tie the primary rule decides; tag the note `tie`.
 5. **Read the speaker's stance**: support or oppose.
@@ -202,7 +202,7 @@ Do these in order for each statement.
 | **Describes High Law** | High Law Aligned     | Low Law Aligned     |
 | **Describes Low Law**  | Low Law Aligned      | High Law Aligned    |
 
-8. **Write the Decision Note** in this form, so that it can be checked: `{side} ({primary rule}) + {support or oppose}{, tags} = {alignment}; {reason}`. Example: `LL (19) + oppose, flipped = HL; author shows the threat as cruel`. The stance shown is the author's, after any flip: a claim that the speaker supports and the author rejects is written `+ oppose, flipped`. The reason is one short phrase, and says so if a claimed outcome is doubtful.
+8. **Write the Decision Note** in this form, so that it can be checked: `{side} ({primary rule}) + {support or oppose}{, tags} = {alignment}; {reason}`. Example: `LL (19) + oppose, flipped = HL; author shows the threat as cruel`. The stance shown is the author's, after any flip: a claim that the speaker supports and the author rejects is written `+ oppose, flipped`. The reason is one short phrase, and says so if the text itself gives reason to doubt a claimed outcome.
 
 If no rule describes the conduct, leave the statement out of the tables and list its location and subject at the end of the Overview. Never leave a statement out because it is harsh, sensitive or hard to classify.
 
@@ -245,7 +245,7 @@ Rows 1, 2, 4 and 5 belong in the High Law Aligned table; rows 3 and 6 in the Low
 - $HLpct = 100 * HLcount / (HLcount + LLcount)$
 - $LLpct = 100 * LLcount / (HLcount + LLcount)$
 - $score = (HLpct - LLpct) / 10$, on a scale of -10 to +10, rounded to 1 decimal
-- With no statements, the score is 0
+- With no statements, the score is 0, and the Key Topics section says only "None"
 
 Use the same formulas for each Key Topic. A statement with two topics counts once under each.
 
@@ -257,7 +257,7 @@ Finish and check the full statement list before writing, because the counts come
 2. **Principle**: the conduct judged is the one the text names, and the primary rule comes first.
 3. **Side**: each HL or LL describes the conduct, not the final alignment.
 4. **Author's view**: flipped once at most, and only for a speaker the author rejects.
-5. **Duplicates**: remove a row only when both the Stance Quote and the Location match another row.
+5. **Duplicates**: two rows are duplicates only when the same speaker judges the same conduct, in the same direction, at the same location, even if the quotes are cut differently. Keep one of them.
 
 Then write the report from the template. If you can run commands, run `scripts/verify-report.py --fix` on it, which corrects the counts, numbering and scores, and fix what it reports. If you cannot, count the rows yourself and make the headers, the Scoring Summary and the Key Topic Score Table agree with them.
 
@@ -346,7 +346,7 @@ N. **{{TOPIC_N}}**: {{ONE_LINE_SUMMARY_N}}
 
 ### Summary
 
-{{Overall assessment, what the score means, whether High Law vocabulary is used inside a Low Law framework or the reverse, the strongest elements on each side, and any doubtful outcome claims}}
+{{Overall assessment, what the score means, whether High Law vocabulary is used inside a Low Law framework or the reverse, the strongest elements on each side, and any claimed outcomes that the text itself gives reason to doubt}}
 
 ### Key Topics with Strongest Alignment
 
@@ -416,4 +416,4 @@ N. **{{TOPIC_N}}**: {{ONE_LINE_SUMMARY_N}}
 
 ```
 
-In detailed reports, the bullets for a topic in the Key Topic Evaluation Table cover every statement under that topic, and every score mentioned in the text matches the Scoring Summary.
+In detailed reports, the bullets for a topic in the Key Topic Evaluation Table cover every statement under that topic, and every score mentioned in the text matches the Scoring Summary or the Key Topic Score Table.

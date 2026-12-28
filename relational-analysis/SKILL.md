@@ -30,7 +30,7 @@ Larger systems inherit the dominant quality of the relations they compose. An in
 
 Classify every target along two axes. Use one of the two poles when most of the decisive relations fall on that side.
 
-- **Mixed** (either axis): the decisive relations split between the poles and neither side dominates, or one relation is relational in some matters and legalistic in others. Say which relations or matters fall on which side.
+- **Mixed** (either axis, or network quality): the decisive relations split between the poles and neither side dominates, or one relation is relational in some matters and legalistic in others. Say which relations or matters fall on which side.
 - **Fragmented** (network quality): the parties are connected too weakly or too separately for the network to have one dominant quality. Describe the separate clusters.
 
 **Axis 1 — Relational Orientation**
@@ -121,7 +121,7 @@ Structure every analysis exactly as follows.
 - Target: [entity / text / system]
 - Axis 1: Relational / Legalistic / Mixed (state dominant polarity)
 - Axis 2: Generative-Protective / Extractive-Centralizing / Mixed
-- Dominant relational quality across the network: [Mutual-generative / Extractive-hierarchical / Fragmented]
+- Dominant relational quality across the network: [Mutual-generative / Extractive-hierarchical / Mixed / Fragmented]
 
 ### 2. Linguistic & Semantic Markers
 - Relational markers: [specific terms, quotes, concepts]

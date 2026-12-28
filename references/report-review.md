@@ -21,7 +21,7 @@ If you cannot run commands and have no script output, check these by hand: heade
 
 - Read every part of the text that no Location points to, and add each normative claim you find.
 - Look hardest for harsh, coercive or sensitive statements that were skipped or softened, and for claims implied by how the story turns out.
-- Split a row that judges two conducts, or one conduct in two directions. Combine rows that repeat one claim at one location.
+- Split a row that judges two conducts, or one conduct in two directions. Combine duplicates, as defined in Step 5 of SKILL.md.
 
 ## 3. Check each classification
 
@@ -50,7 +50,7 @@ Take each row on its own and work it out before you read its Decision Note.
 
 ## 6. Detailed reports only
 
-- Every score mentioned in the text matches the Scoring Summary. Old scores often survive after rows change.
+- Every score mentioned in the text matches the Scoring Summary or the Key Topic Score Table. Old scores often survive after rows change.
 - The strongest topics named are those with the highest and lowest scores in the Key Topic Score Table.
 - The Key Topic Evaluation Table and Key Topic Details have every topic once, in Key Topics order, and cover every statement under it.
 - Lists of High Law words used for Low Law principles, and the reverse, are complete.

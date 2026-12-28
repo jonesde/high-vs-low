@@ -18,7 +18,7 @@ Use this to read reports written with the v1.0 rule table, or to understand what
 | v1 | v2 | Note |
 |----|----|------|
 | 1 | 1 | unequal standards by status go to 5; moral frameworks used to control go to 20; "if it's good for me, it must be good for you" goes to 10; treating the least as one would treat God goes to 36 |
-| 3, 8, 9, 11, 29, 33 | same number | meaning widened; see below |
+| 3, 6, 8, 9, 11, 29, 33, 38 | same number | meaning widened; see below |
 | 4, 5 | 4 | merged |
 | 7 | 7 | repair after harm goes to 25, reconciliation to 16; the will stays in 6 |
 | 10 | 10 | dependents clause added; takes compassion's effect on autonomy from 26 |
