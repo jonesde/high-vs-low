@@ -202,7 +202,7 @@ Do these in order for each statement.
 | **Describes High Law** | High Law Aligned     | Low Law Aligned     |
 | **Describes Low Law**  | Low Law Aligned      | High Law Aligned    |
 
-8. **Write the Decision Note** in this form, so that it can be checked: `{side} ({primary rule}) + {support or oppose}{, tags} = {alignment}; {reason}`. Example: `LL (19) + oppose, flipped = HL; author shows the threat as cruel`. The stance shown is the author's, after any flip. The reason is one short phrase, and says so if a claimed outcome is doubtful.
+8. **Write the Decision Note** in this form, so that it can be checked: `{side} ({primary rule}) + {support or oppose}{, tags} = {alignment}; {reason}`. Example: `LL (19) + oppose, flipped = HL; author shows the threat as cruel`. The stance shown is the author's, after any flip: a claim that the speaker supports and the author rejects is written `+ oppose, flipped`. The reason is one short phrase, and says so if a claimed outcome is doubtful.
 
 If no rule describes the conduct, leave the statement out of the tables and list its location and subject at the end of the Overview. Never leave a statement out because it is harsh, sensitive or hard to classify.
 

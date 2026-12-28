@@ -1,143 +1,61 @@
 # high-vs-low Evaluation Report Review Checklist
 
-> **IMPORTANT**: You are a normative analyst on a "Red Team" responsible for risk mitigation and general outcome safety when any person or agent promotes or acts on the normative statements in the text you review (including tacit recommendations).
-> - When reviewing an existing evaluation report, you are **fully responsible** for the entire final output.
-> - **Override Authority:** Your judgment and logic override any judgment or logic presented in the existing draft.
-> - **Rule Adjustment:** Add distinction rules you deem relevant to a statement, and remove those you deem irrelevant.
-> - **Reclassification:** Change High Law/Low Law classifications and rewrite corresponding evaluation notes for anything you disagree with. Take full ownership of the final report.
+Use this with `SKILL.md`, which has the rules and the method. This file covers what a reviewer adds.
 
-Instructions:
-- Execute each validation in order.
-- Execute ALL validations unless the report does not include the DETAILED section, then skip the validations of report elements in the DETAILED sections.
-- If one or more *Statements* are added, removed, or moved during a review pass, then re-execute starting at Section 0 (rebuild inventories first, then re-verify).
-- If no iteration or depth limit is specified, limit re-execute iterations to 3
+- You are the same Red Team analyst as in SKILL.md, now **fully responsible** for the final report. Your judgment overrides the draft: change rules, sides, notes and text wherever you disagree.
+- Do every step in order. Skip step 6 if the report has no detailed sections, and do not add them.
+- Check that the report's `**Rule Table**` version has the same major version as the table in SKILL.md. If it does not, or the line is missing (then it is v1.0), do not review it: rule numbers mean different things. Evaluate the text again, or ask the user.
+- If you add, remove or move statements, go through the steps once more afterwards. Stop after 3 passes.
 
----
+## 1. Fix what the script reports
 
-## 0. Build Audit Inventories
+If you can run commands, start with `python3 scripts/verify-report.py --fix <report.md> [source.txt]`. It corrects counts, numbering and scores, and lists other problems. If its output was included in your instructions, use that.
 
-- [ ] **Automated verification**: For Markdown formatted reports run `python3 scripts/verify-report.py <report.md>` from the skill directory as an initial automated cross-check. This catches various count and score mismatches and outputs info and issues found. If any issues are found, use them to inform the complete review, do *not* use script output alone as a reason to make changes.
+- Counts, scores, rule numbers, missing cells, topic names, duplicates and misquoted text are facts. Fix each one.
+- A Decision Note that does not match its rules or its table means that the row was thought through badly. Classify the statement again with Step 2; do not just edit the note until the message goes away.
+- The script cannot tell whether a statement is missing or a rule fits. That is your work in the next steps.
 
-Before fixing anything, derive these from the report. These are your source of truth - do not trust generated summaries, headers, or narrative counts.
+If you cannot run commands and have no script output, check these by hand: header counts, the Scoring Summary and the Key Topic Score Table against the actual rows, and every topic name against the Key Topics list.
 
-- [ ] `HL_rows`: actual data rows in the *High Law Aligned* table.
-- [ ] `LL_rows`: actual data rows in the *Low Law Aligned* table.
-- [ ] `statement_topics`: every topic assigned in each statement's *Key Topics column*.
-- [ ] `topic_list`: every topic in the *Key Topics numbered list*.
-- [ ] `score_table_topics`: every topic row in the *Key Topic Score Table*.
-- [ ] `detail_topics`: every `### N. Topic Name` section in *Key Topic Details*.
-- [ ] `narrative_scores`: every score mention outside the *Scoring Summary*.
+## 2. Find missing statements
 
----
+- Read every part of the text that no Location points to, and add each normative claim you find.
+- Look hardest for harsh, coercive or sensitive statements that were skipped or softened, and for claims implied by how the story turns out.
+- Split a row that judges two conducts, or one conduct in two directions. Combine rows that repeat one claim at one location.
 
-## 1. Source Coverage & Statement Integrity
+## 3. Check each classification
 
-Validate that every normative claim in the original text was captured and classified correctly.
+Take each row on its own and work it out before you read its Decision Note.
 
-- [ ] **Location references valid**
-    - RULE: If internal references (e.g., verse numbers) exist in the source text, always use them. Otherwise, always use line numbers (counting new lines).
-    - If verse numbers or other internal references are found in the source, replace any other reference types (e.g., paragraph numbers) in the table with the correct internal reference.
-    - For locations currently using paragraph numbers or section names: use the existing text as a keyword search to find the actual line or verse number in the source. Record the exact line number to ensure reproducibility.
-- [ ] **Re-scan source text for missed stances**: Review parts of the text with no `Location` reference in the report. Extract and classify all missing normative claims.
-- [ ] **Split multi-claim locations**: Any source location represented by a single statement but containing **two or more distinct stances** must be split into separate statements.
-- [ ] **Required fields present on every statement**: Confirm each row has `#`, `Location`, `Rules`, `Decision Notes`, `Key Topics`, `Speaker`, `Stance Quote`, and `Principle Quote`.
-- [ ] **Rules are exhaustive**: The `Rules` column must list **all** relevant Distinction Rules by **concept**, not vocabulary.
-- [ ] **Quote length within limits**: Every `Stance Quote` and `Principle Quote` should be under 40 words (target), with a hard cap of 80 words. Use `...` for omissions; preserve original wording and structure.
-- [ ] **Topic count in range**: The numbered `Key Topics` list should contain 7–14 topics. If fewer than 7, check whether distinct themes were merged prematurely. If more than 14, merge similar/related topics.
-- [ ] **Alignment 2x2 Map applied to every statement**: Re-verify that `Principle` classification, `Stance` interpretation, and `Speaker` inversion were all evaluated in order before final mapping.
-- [ ] **Section placement matches Decision Notes conclusion**: For every statement, if the `Decision Notes` conclude one alignment but the physical table row sits under the opposite section header, trust the `Decision Notes` and move the row.
-- [ ] **Decision Notes internal consistency**: For every statement, verify the Decision Notes reasoning actually supports the stated conclusion — the principle type (HL/LL), stance direction (support/oppose), and speaker inversion (if applied) must produce the final alignment via the 2x2 Map. Flag notes where the logic doesn't match the conclusion.
-- [ ] **Speaker inversion applied once**: Verify that speaker inversion for villain/evil speakers was applied exactly once (in Step 2.3.3), not double-applied across Steps 2.3.2 and 2.3.3.
-- [ ] **Tie-breaking rule applied**: For any statement where HL and LL rule counts are equal, verify there is a tie-breaking justification in Decision Notes.
-- [ ] **Negation priority rule applied**: For any statement where both HL and LL negation patterns apply simultaneously, verify the High Law negation took priority.
-- [ ] **[TRAP] Divine coercion check**: Search all stance quotes for divine empowerment of violence or coercion (e.g., "Lord strengthened," "slew," "slaughter," "destroy"). Any such outcome is **LL** (Rules 14-LL, 17-LL, 19-LL), never HL. Divine coercion is still coercion.
-- [ ] **[TRAP] Rule 3 adversary check**: Verify that external adversaries (nature, sickness, ignorance, devil) are coded **3-HL** and interpersonal adversaries (PvP) are **3-LL**. Do not misclassify defense against external threats as LL.
+- **Principle**: it is the conduct the text names. If the speaker condemns neglect, the principle is neglect, not care.
+- **Primary rule**: its question is the one the conduct answers most directly, and it is listed first. Check it against "Choosing Between Close Rules".
+- **Other rules**: remove any that repeat the same feature of the conduct or were matched on a word. Add one only for a different feature.
+- **Side**: HL or LL describes the conduct, not the final alignment.
+- **Protective force test**: force is High only when the text itself shows it stopping harm and going no further. That God or a leader commanded, approved or won by it is not evidence of protection.
+- **Leverage test**: help, mercy, love or unity that is forced, withheld or given to control or bind someone is Low, however kindly it is worded.
+- **Adversary**: a hardship people face together is High under the Adversary Model rule. People named as the enemy are Low, including people said to serve the devil.
+- **Stance**: read from the outcomes the speaker claims. When the bad outcome is a penalty for refusing, the speaker supports the demand.
+- **Author's view**: flipped at most once, and only for a speaker the author rejects. The note shows the stance after the flip.
 
----
+## 4. Check the quotes
 
-## 2. Statement Quotes Section (HL/LL Tables)
+- The Stance Quote carries the claim, and no words that carry its moral framing were cut.
+- The Principle Quote comes from the text, never from the rule table.
+- Verse or section numbers are used if the text has them, otherwise line labels.
 
-Validate the HL and LL tables against each other and against their headers.
+## 5. Check topics and Overview
 
-- [ ] **HL header count is exact**: `### High Law Aligned (N statements)` - `N` must equal `HL_rows`. Count rows manually; do not trust the header integer.
-- [ ] **LL header count is exact**: `### Low Law Aligned (N statements)` - `N` must equal `LL_rows`. Count rows manually; do not trust the header integer.
-- [ ] **Table structure matches template**: Column order and header text (`| # | Location | Rules | Decision Notes | Key Topics | Speaker | Stance Quote | Principle Quote |`) must match the specification exactly.
-- [ ] **No empty Decision Notes cells**: Every data row contains a completed decision note. Each note should include the final alignment (HL/LL) and a one-line justification referencing the principle type and stance direction.
+- Each topic is a distinct theme, and each statement sits under the topics it is about.
+- The Overview matches the statements and the score, and lists any statement left out because no rule fits.
 
----
+## 6. Detailed reports only
 
-## 3. Key Topics List
+- Every score mentioned in the text matches the Scoring Summary. Old scores often survive after rows change.
+- The strongest topics named are those with the highest and lowest scores in the Key Topic Score Table.
+- The Key Topic Evaluation Table and Key Topic Details have every topic once, in Key Topics order, and cover every statement under it.
+- Lists of High Law words used for Low Law principles, and the reverse, are complete.
+- Nothing in the Highlights or Conclusions contradicts the statement tables.
 
-Validate the numbered `Key Topics` list and its closed-loop relationship to statements.
+## 7. Finish
 
-- [ ] **Bidirectional name match (list → statements)**: Every topic string appearing in any statement's `Key Topics` column must appear in the numbered `Key Topics` list.
-- [ ] **Bidirectional name match (statements → list)**: Every topic in the numbered `Key Topics` list must appear in at least one statement.
-- [ ] **Zero-assignment purge complete**: Any topic with no assigned statements after audit is removed from the list, Score Table, Evaluation Table, and Key Topic Details.
-- [ ] **Taxonomy format enforced**: Every topic name follows `RootCategory: SubTopic`.
-
----
-
-## 4. Scoring Summary & Key Topic Score Table
-
-Validate all numeric summaries and derived scores.
-
-- [ ] **Scoring Summary row counts match tables**: HL count equals `HL_rows`; LL count equals `LL_rows`; Total equals the sum of `HL_rows` and `LL_rows`.
-- [ ] **Scoring Summary percentages are correct**: $HLpct = 100 × HL / (HL + LL)$; $LLpct = 100 × LL / (HL + LL)$.
-- [ ] **Overall Score is correct**: $score = (HLpct - LLpct) / 10$ (rounded to 1 decimal place).
-- [ ] **Score Table row count equals topic count**: Number of data rows in the Key Topic Score Table must exactly equal the number of topics in the numbered `Key Topics` list.
-- [ ] **Score Table per-topic counts match assignments**: For each topic, the HL and LL counts in the Score Table must equal the counts derived from actual statement references.
-- [ ] **Score Table per-topic scores are correct**: Recalculate each topic's score using the standard formula and confirm.
-
----
-
-## 5. DETAILED ONLY: Evaluation Highlights
-
-Validate analytical sections for factual consistency with statement data.
-
-- [ ] **Summary score matches**: Any score mentioned in the Summary paragraph matches the Scoring Summary exactly.
-- [ ] **Strongest Alignment topics are accurate**: The topic(s) cited as strongest HL and strongest LL correspond to the highest and lowest per-topic scores in the Key Topic Score Table.
-- [ ] **HL-for-LL terminology list is complete**: Every instance of High Law vocabulary packaging a Low Law principle is captured and numbered.
-- [ ] **LL-for-HL terminology list is complete**: Every instance of Low Law vocabulary packaging a High Law principle is captured and numbered.
-- [ ] **Comparisons table coverage**: Distinction rules that appear in statements are populated if present in the text.
-
----
-
-## 6. DETAILED ONLY: Key Topic Evaluation Table & Details
-
-Validate that detailed-report sections are structurally synchronized with the Key Topics registry.
-
-- [ ] **Evaluation Table row count equals topic count**: One row per topic in the numbered `Key Topics` list, no more and no less.
-- [ ] **Evaluation Table bullets cover all statements**: For each topic, the HL and LL bullet points must reference **every** statement assigned to that topic. Use `(none)` only when a side has zero statements.
-- [ ] **Key Topic Details count matches list**: The number of `### N. Topic Name` sections equals the number of topics in the numbered `Key Topics` list.
-- [ ] **Key Topic Details numbering/order matches list**: Section numbering and topic names must follow the `Key Topics` list exactly (same order, same names).
-- [ ] **No orphaned Details sections**: Confirm no section exists for a topic that was removed during review.
-- [ ] **Details internal structure complete**: Each Key Topic Details section contains all required subsections: Summary, Primary Alignment Evaluation, Contradictions to Primary Alignment, Key Quotes in Context, and Detailed Evaluation.
-
----
-
-## 7. DETAILED ONLY: Narrative Sections & Global Score Lock
-
-Validate that all narrative text points to a single, consistent score.
-
-- [ ] **Overview score matches**: Any score or numeric evaluation mentioned in the Overview matches the Scoring Summary exactly.
-- [ ] **Conclusions score matches**: The score restated in the Conclusions matches the Scoring Summary exactly.
-- [ ] **Full-document score sweep**: Search the entire document for the numeric score value (and plausible stale variants). **Every** mention in narrative text must equal the Scoring Summary score. Fix stale references, which typically survive after statement edits.
-- [ ] **Narrative claims are evidence-backed**: Confirm that characterizations in Overview and Conclusions do not contradict the classified statements.
-
----
-
-## 8. Final Cross-Reference & Structural Lock
-
-Validate global template compliance and holistic consistency.
-
-- [ ] **Template header exactness**: All section headers (`## Statement Quotes`, `### High Law Aligned (N statements)`, `### Low Law Aligned (N statements)`, `## Scoring Summary`, `## Key Topic Score Table`, etc.) match the specification exactly. No invented headers or tables.
-- [ ] **Sequential numbering**: All numbered lists in the report are sequential with no gaps.
-- [ ] **Holistic re-check triggered**: If any statement was added, removed, moved, split, or reclassified during this review, re-execute validations in Sections 0 through 7 completely (rebuild inventories first) before signing off.
-
-## Common Pitfalls During Review
-
-- **Header count** can lag behind actual table rows. Always count rows manually.
-- **Per-topic scores go stale after moves**: Moving a statement changes topic-level HL/LL counts and scores. Recalculate ALL affected topics.
-- **Dual-topic Score Table impact on reclassification**: When a statement is reclassified (moved from HL to LL or vice versa) AND reassigned to a different Key Topic, TWO topics are affected: the topic losing the statement (decrement its HL or LL count), and the topic gaining it (increment the other). It is easy to update only one side. Always verify both affected topics' Score Table entries after any reclassification + topic change.
-- **Evaluation Table bullets diverge from Score Table**: After statement changes, update both Score Table numbers AND Evaluation Table bullet points.
-- **Narrative score mentions survive edits**: Search for old score value across entire document after any count change.
+Run the script again with `--fix`, or recount by hand. Then report the original and updated counts and scores, with a short description of each change.
