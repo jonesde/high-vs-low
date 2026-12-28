@@ -12,11 +12,11 @@ The rule text comes from SKILL.md, so the same command tests any later wording c
 Standard library only.
 """
 import argparse
+import http.client
 import json
 import os
 import re
 import sys
-import urllib.error
 import urllib.request
 from collections import Counter
 from itertools import combinations
@@ -73,7 +73,7 @@ def ask(args, system_prompt, statements):
 def rule_numbers(rating):
     """Rule numbers in the order cited; the first is the primary rule."""
     numbers = []
-    for rule in rating.get("rules", []):
+    for rule in rating.get("rules") or []:
         match = re.fullmatch(r"\s*(\d+)\s*-\s*(HL|LL)\s*", str(rule))
         if match and int(match.group(1)) not in numbers:
             numbers.append(int(match.group(1)))
@@ -160,11 +160,11 @@ def main():
         print(f'{batch[0]["id"]} to {batch[-1]["id"]}...', file=sys.stderr)
         try:
             ratings.extend(r for r in ask(args, system_prompt, batch) if isinstance(r, dict) and "id" in r)
-        except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
-            print(f"  failed: {exc}", file=sys.stderr)
-    if args.out:
-        with open(args.out, "w", encoding="utf-8") as f:
-            json.dump(ratings, f, indent=1)
+        except (OSError, http.client.HTTPException, ValueError, LookupError, TypeError) as exc:
+            print(f"  failed: {exc!r}", file=sys.stderr)
+        if args.out:  # after every batch, so that a later problem loses nothing
+            with open(args.out, "w", encoding="utf-8") as f:
+                json.dump(ratings, f, indent=1)
     sys.exit(0 if score({r["id"]: r for r in ratings}, statements) else 1)
 
 

@@ -7,6 +7,7 @@ Usage: python3 tests/test_scripts.py
 run-sqlite.py is run as a real command against a small local server that answers like an OpenAI-compatible endpoint.
 """
 import importlib.util
+import io
 import json
 import os
 import re
@@ -15,7 +16,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,13 +39,24 @@ def read(*path):
         return f.read()
 
 
-spec = importlib.util.spec_from_file_location("verify_report", VERIFY)
-verify = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(verify)
+def load(name, *path):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, *path))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+verify = load("verify_report", "scripts", "verify-report.py")
 
 REPORT, SOURCE = read("scripts", "batch", "test-report.md"), read("tests", "texts", "villain-speech.txt")
 REPORT_V1 = REPORT.replace("**Rule Table**: v2.0\n\n", "")
 DDL = read("scripts", "batch", "default-tables.sql")
+ROWS = re.search(r"\| 1 \| L005 .*?\n\n", REPORT, re.DOTALL).group(0)  # the 14 rows of the High Law table
+EMPTY_TABLE = verify.LL_HEADING + REPORT.split(verify.LL_HEADING)[1].split("\n\n---")[0]
+SHORTENED = [REPORT.replace(ROWS, new + "\n\n") for new in (
+    "(14 rows, unchanged from the original report)",
+    ROWS.split("\n")[0] + "\n| ... | (rows 2-14 unchanged) |",
+    ROWS.split("\n")[0] + "\n| ... | ... | ... | ... | ... | ... | ... | ... |")]
 
 
 class VerifyReportTest(unittest.TestCase):
@@ -87,6 +101,40 @@ class VerifyReportTest(unittest.TestCase):
             with self.assertRaises(verify.ReportError):
                 verify.fix(REPORT.replace(old, new, 1))
 
+    def test_fix_refuses_shortened_tables(self):
+        for report in SHORTENED:
+            with self.assertRaises(verify.ReportError):
+                verify.fix(report)
+
+    def test_placeholder_rows_are_not_statements(self):
+        for row in ("| (none) |  |  |  |  |  |  |  |", "| (none) | - | - | - | - | - | - | - |", "| N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |",
+                    "| ... | ... | ... | ... | ... | ... | ... | ... |", "| - | - | - | *No Low Law statements found* | - | - | - | - |"):
+            report = REPORT.replace(EMPTY_TABLE, EMPTY_TABLE.rstrip() + "\n" + row)
+            self.assertNotEqual(report, REPORT)
+            self.assertEqual((verify.verify(report)["ll"], verify.fix(report)), (0, REPORT), row)
+
+    def test_rows_without_outer_pipes(self):
+        rows = "\n".join(line.strip("| ") for line in ROWS.rstrip().split("\n")) + "\n\n"
+        self.assertEqual(verify.fix(REPORT.replace(ROWS, rows)), REPORT)
+
+    def test_report_without_statements(self):
+        empty = REPORT.replace(ROWS, "\n").replace("(14 statements)", "(0 statements)")
+        empty = re.sub(r"(## Key Topics\n).*?\n---", r"\1\nNone\n\n---", empty, flags=re.DOTALL)
+        result = verify.verify(verify.fix(empty))
+        self.assertEqual((result["issues"], str(result["score"])), ([], "0.0"))
+
+    def test_location_ranges_and_quotes_across_verses(self):
+        self.assertEqual(self.issues("| 3 | L005 |", "| 3 | L003-L005 |", SOURCE), "")
+        self.assertIn("location is", self.issues("| 3 | L005 |", "| 3 | L009-L011 |", SOURCE))
+        verses = verify.SourceText("16 For he loved the world,\n17 and sent his son to heal it.")
+        self.assertEqual((verses.find("the world, and sent his son"), verses.find("17 and sent")), ([1], [2]))
+
+    def test_two_conducts_in_one_quote_are_not_duplicates(self):
+        row = ROWS.split("\n")[0]
+        self.assertIn("same Location", "\n".join(verify.verify(REPORT.replace(row, row + "\n" + row))["issues"]))
+        other = row.rsplit("|", 2)[0] + '| "myself honest" |'
+        self.assertNotIn("same Location", "\n".join(verify.verify(REPORT.replace(row, row + "\n" + other))["issues"]))
+
     def test_missing_section_and_topics(self):
         self.assertIn("Missing section: ## Overview", self.issues("## Overview", "## Introduction"))
         other_topic = re.sub(r"(\| 1 \| L005 \|[^|]*\|[^|]*\|)[^|]*\|", r"\1 Other: Topic |", REPORT, count=1)
@@ -118,6 +166,9 @@ class FakeModel:
                 fake.prompts.append(prompt)
                 reply = fake.answer(kind, title, sum(c == (kind, title) for c in fake.calls))
                 reply = reply if isinstance(reply, dict) else {"text": reply}
+                if reply.get("drop"):
+                    self.close_connection = True
+                    return
                 self.send_response(reply.get("status", 200))
                 self.end_headers()
                 if reply.get("status", 200) != 200:
@@ -178,7 +229,8 @@ class RunSqliteTest(unittest.TestCase):
             conn.close()
 
     def run_batch(self, *options, first=None, code=0):
-        result = subprocess.run([sys.executable, RUN, first or self.db, *map(str, options)], capture_output=True, text=True, timeout=60)
+        result = subprocess.run([sys.executable, RUN, first or self.db, *map(str, options)], capture_output=True, text=True, timeout=60,
+                                env={**os.environ, "HVL_RETRY_DELAY": "0"})
         self.assertEqual(result.returncode, code, result.stdout[-3000:] + result.stderr[-2000:])
         return result.stdout + result.stderr
 
@@ -307,7 +359,7 @@ class RunSqliteTest(unittest.TestCase):
         self.run_batch("--endpoint", model.url, "--limit", 1, code=1)
         self.assertEqual(self.statuses()[1], 8)
         model.answer = lambda kind, title, n: "NO_CHANGES"
-        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.run_batch("--endpoint", model.url, "--where", "id = 1")
         self.assertEqual((self.statuses()[1], model.calls[-1]), (9, ("review", "Doc 1")))
 
     # Rule table versions
@@ -332,13 +384,112 @@ class RunSqliteTest(unittest.TestCase):
         self.assertEqual(sorted(model.calls), [("merge", "Doc 1"), ("merge", "Doc 3"), ("review", "Doc 1"), ("review", "Doc 2"), ("review", "Doc 3")])
         self.assertEqual(self.statuses(), {1: 9, 2: 9, 3: 9, 4: 9})
 
-    def test_interrupted_merge_continues(self):
-        self.db = self.make_db("target.db", [(1, REPORT, 9), (2, REPORT, 5), (3, REPORT, 4), (4, REPORT, 3)])
-        source = self.make_db("source.db", [(n, REPORT, 9) for n in range(1, 5)])
+    def test_merge_continues_and_never_repeats(self):
+        rows = [(1, REPORT, 9), (2, REPORT, 5), (3, REPORT, 4), (4, REPORT, 3), (5, None, 1)]
+        self.db = self.make_db("target.db", rows)
+        source = self.make_db("source.db", [(n, REPORT, 9) for n in range(1, 6)])
+        model = self.model(lambda kind, title, n: "no" if (kind, title) == ("review", "Doc 4") else "NO_CHANGES" if kind == "review" else REPORT)
+        merges = lambda: [title for kind, title in model.calls if kind == "merge"]
+        self.run_batch("--endpoint", model.url, "--merge-from", source, "--limit", 1)
+        self.assertEqual(merges(), ["Doc 1"])
+        self.run_batch("--endpoint", model.url, "--merge-from", source, code=1)
+        self.assertEqual((merges(), self.statuses()), (["Doc 1", "Doc 4", "Doc 3"], {1: 9, 2: 9, 3: 9, 4: 8, 5: 9}))
+        model.answer = lambda kind, title, n: "NO_CHANGES" if kind == "review" else REPORT
+        self.run_batch("--endpoint", model.url, "--merge-from", source)  # Doc 2 was merged by a version that kept no record
+        self.assertEqual((merges(), set(self.statuses().values())), (["Doc 1", "Doc 4", "Doc 3", "Doc 2"], {9}))
+        count = len(model.calls)
+        self.assertIn("5 documents already have", self.run_batch("--endpoint", model.url, "--merge-from", source))
+        self.assertEqual(len(model.calls), count)
+
+    def test_source_table_may_have_another_name(self):
+        source = self.make_db("source.db", [(1, REPORT, 9)])
+        self.sql("ALTER TABLE documents RENAME TO papers")
+        self.run_batch("--merge-from", source, "--table", "papers", "--reviews", 0)
+        self.assertEqual(self.sql("SELECT id, merged_from FROM papers WHERE evaluation IS NOT NULL"), [(1, "source.db")])
+
+    # Replies that would damage a good evaluation
+
+    def test_shortened_replies_never_replace_an_evaluation(self):
+        for report in SHORTENED:
+            self.db = self.make_db("short.db", [(1, REPORT, 2), (2, REPORT, 9)])
+            source = self.make_db("source.db", [(2, REPORT, 9)])
+            model = self.model(lambda kind, title, n: f"{report}\n{MARKER}\n## CHANGES SUMMARY\n- fixed a note")
+            self.run_batch("--endpoint", model.url, code=1)
+            self.run_batch("--endpoint", model.url, "--merge-from", source, code=1)
+            self.assertEqual(self.sql("SELECT DISTINCT evaluation, count_hl FROM documents"), [(REPORT, None)])
+            os.remove(self.db)
+            os.remove(source)
+
+    def test_only_the_final_report_of_a_reply_counts(self):
+        shorter = verify.fix(re.sub(r"\| 14 \| L015.*\n", "", REPORT))
+        heading = "# High Law vs Low Law Alignment Evaluation Report Review\n\n"
+        replies = {
+            "Doc 1": f"Draft:\n{shorter}\nWait, I missed one.\n</think>\n{REPORT}",
+            "Doc 2": f"{shorter}\n\nNow the final report:\n\n```markdown\n{REPORT}```",
+            "Doc 3": f"{heading}Row 14 was added.\n\n{REPORT}\n---\n\n## CHANGES SUMMARY\n\n- none"}
+        model = self.model(lambda kind, title, n: replies[title] if kind == "evaluate" else f"{heading}## CHANGES SUMMARY\nNO_CHANGES")
+        self.run_batch("--endpoint", model.url, "--limit", 3)
+        self.assertEqual(self.sql("SELECT DISTINCT evaluation, eval_status FROM documents WHERE id < 4"), [(REPORT, 9)])
+
+    def test_no_changes_in_the_reasoning_is_not_an_answer(self):
+        model = self.model(lambda kind, title, n: REPORT if kind == "evaluate" else "Should I say NO_CHANGES? No.</think>I corrected row 3." if n == 1 else "NO_CHANGES")
+        self.run_batch("--endpoint", model.url, "--limit", 1)
+        self.assertEqual(len(model.calls), 3)
+
+    # Continuing after problems
+
+    def test_documents_that_always_fail_do_not_block_the_others(self):
+        self.db = self.make_db("eight.db", [(n, None, None) for n in range(1, 9)])
+        model = self.model(lambda kind, title, n: {"text": REPORT, "finish": "length"} if title in ("Doc 1", "Doc 3", "Doc 5") else REPORT)
+        self.run_batch("--endpoint", model.url, "--reviews", 0, "--limit", 6, code=1)
+        self.run_batch("--endpoint", model.url, "--reviews", 0, code=1)
+        self.assertEqual([n for n, status in self.statuses().items() if status == 9], [2, 4, 6, 7, 8])
+
+    def test_one_outage_does_not_end_the_run(self):
+        self.db = self.make_db("ten.db", [(n, None, None) for n in range(1, 11)])
+        model = self.model(lambda kind, title, n: {"drop": True} if len(model.calls) <= 3 else REPORT)
+        self.run_batch("--endpoint", model.url, "--reviews", 0, "--parallel", 3, code=1)
+        self.assertEqual(sorted(self.statuses().values()), [1] * 3 + [9] * 7)
+
+    def test_unfinished_documents_of_other_modes(self):
+        self.db = self.make_db("mixed.db", [(1, None, 3), (2, None, 4), (3, None, 6), (4, REPORT, 4)])
         model = self.model()
-        self.run_batch("--endpoint", model.url, "--merge-from", source)
-        self.assertEqual([call for call in model.calls if call[0] == "merge"], [("merge", "Doc 3"), ("merge", "Doc 4")])
-        self.assertEqual(set(self.statuses().values()), {9})
+        self.assertIn("Left out 1 documents at status 4 (merging)", self.run_batch("--endpoint", model.url, "--reviews", 0))
+        self.assertEqual(self.statuses(), {1: 9, 2: 9, 3: 9, 4: 4})
+
+    def test_review_only_continues(self):
+        self.db = self.make_db("review.db", [(n, REPORT, 9) for n in range(1, 5)])
+        model = self.model(lambda kind, title, n: "hm" if title == "Doc 3" else "NO_CHANGES")
+        self.run_batch("--endpoint", model.url, "--skip-evaluation", code=1)
+        model.answer, model.calls[:] = (lambda kind, title, n: "NO_CHANGES"), []
+        self.run_batch("--endpoint", model.url, "--skip-evaluation")
+        self.assertEqual(model.calls, [("review", "Doc 3")])
+
+    def test_waits_for_a_locked_database(self):
+        run_sqlite = load("run_sqlite", "scripts", "batch", "run-sqlite.py")
+        db = run_sqlite.Database(self.db)
+        db._connect = lambda: sqlite3.connect(self.db, timeout=0.1)
+        other = sqlite3.connect(self.db, check_same_thread=False, isolation_level=None)
+        other.execute("BEGIN IMMEDIATE")
+        threading.Timer(0.5, lambda: (other.rollback(), other.close())).start()
+        start = time.monotonic()
+        db.set_status(1, 2)
+        self.assertEqual(self.statuses()[1], 2)
+        self.assertGreater(time.monotonic() - start, 0.4)
+
+    # Options
+
+    def test_reset_and_continue(self):
+        self.db = self.make_db("reset.db", [(n, REPORT, 9) for n in range(1, 4)])
+        model = self.model(lambda kind, title, n: {"status": 500} if title == "Doc 2" else REPORT)
+        self.assertIn("--no-reset", self.run_batch("--endpoint", model.url, "--reviews", 0, "--reset", code=1))
+        model.answer, model.calls[:] = (lambda kind, title, n: REPORT), []
+        self.run_batch("--endpoint", model.url, "--reviews", 0, "--reset", "--no-reset")
+        self.assertEqual(model.calls, [("evaluate", "Doc 2")])
+
+    def test_limit_must_be_positive(self):
+        for limit in ("0", "-1"):
+            self.run_batch("--reset-only", "--limit", limit, code=2)
 
     # Configuration and drafts
 
@@ -349,6 +500,15 @@ class RunSqliteTest(unittest.TestCase):
         self.run_batch("--reviews", 3, "--limit", 2, first=config)
         self.assertEqual([kind for kind, _ in model.calls], ["evaluate", "review", "evaluate", "review"])
         self.assertIn("unknown setting", self.run_batch(first=self.write_config("db: x.db\nreview: 1\n"), code=2))
+
+    @unittest.skipUnless(HAS_YAML, "needs PyYAML")
+    def test_config_values(self):
+        model = self.model()
+        self.run_batch("--reviews", 1, "--limit", 1, first=self.write_config(f"db: {self.db}\nendpoint: '{model.url}'\nskip-review: true\n"))
+        self.assertEqual([kind for kind, _ in model.calls], ["evaluate", "review"])
+        draft = "db: {}\nstub: true\nlimit: 1\ndrafts:\n  - {{name: one, reviews: , {}}}\n"
+        self.run_batch(first=self.write_config(draft.format(self.db, "api_key: ''")))
+        self.assertIn("unknown setting in drafts: paralel", self.run_batch(first=self.write_config(draft.format(self.db, "paralel: 3")), code=2))
 
     def draft_config(self, main, first, second, reviews=1, table="documents"):
         return self.write_config(f"""db: {self.db}
@@ -372,6 +532,9 @@ drafts:
         self.assertEqual(sorted(main.calls), [("merge", "Doc 1"), ("merge", "Doc 2"), ("review", "Doc 1"), ("review", "Doc 2")])
         self.assertEqual(self.sql("SELECT id, eval_status FROM papers WHERE evaluation IS NOT NULL"), [(1, 9), (2, 9)])
         self.assertEqual(self.sql("SELECT draft_status, COUNT(*) FROM doc_eval_draft GROUP BY 1"), [(6, 4)])
+        self.sql("DROP TABLE statement_rule")
+        self.sql("DROP TABLE statement")
+        self.assertIn("table papers", self.run_batch("--dry-run"))
 
     @unittest.skipUnless(HAS_YAML, "needs PyYAML")
     def test_failed_draft_waits_and_the_next_run_continues(self):
@@ -408,9 +571,30 @@ class ExtractTest(RunSqliteTest):
         self.db = self.make_db("statements.db", [(1, REPORT, 9), (2, REPORT_V1.replace("| 4-LL |", "| 10-HL (primary), 4-LL |"), 9)])
         self.assertIn("2 stored", self.extract())
         self.assertIn("2 unchanged", self.extract())
+        self.assertEqual(load("extract", "scripts", "db_stmt_extract.py").parse_rules("1-HL/6-LL; 35-LL, banana"), ({1: 1, 6: 0, 35: 0}, ["banana"]))
         self.assertEqual(self.sql("SELECT doc_id, rules_version, COUNT(*) FROM statement GROUP BY 1, 2"), [(1, "v2.0", 14), (2, "v1.0", 14)])
         self.assertEqual(self.sql("SELECT location, r.rule_id, r.law_align FROM statement s JOIN statement_rule r USING (statement_id) WHERE doc_id = 2 AND doc_group_seq = 1 ORDER BY r.rule_id DESC"),
                          [("L005", 10, 1), ("L005", 4, 0)])
+
+
+class RuleTestTest(unittest.TestCase):
+    def test_a_bad_batch_loses_nothing(self):
+        rule_test = load("run_rule_test", "tests", "run-rule-test.py")
+        answers = iter([[{"id": "S01", "rules": None, "alignment": "LL"}], LookupError("no choices"), ValueError("cut off"), []])
+
+        def ask(*_):
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        rule_test.ask = ask
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()) as output, redirect_stderr(io.StringIO()):
+            path = os.path.join(folder, "out.json")
+            sys.argv = ["run-rule-test.py", "--out", path]
+            with self.assertRaises(SystemExit):
+                rule_test.main()
+            self.assertEqual([rating["id"] for rating in rule_test.load_results(path).values()], ["S01"])
+        self.assertIn("Answered 1/80", output.getvalue())
 
 
 def load_tests(loader, _tests, _pattern):
@@ -418,6 +602,7 @@ def load_tests(loader, _tests, _pattern):
     suite.addTests(loader.loadTestsFromTestCase(VerifyReportTest))
     suite.addTests(loader.loadTestsFromTestCase(RunSqliteTest))
     suite.addTest(ExtractTest("test_extract_twice"))
+    suite.addTests(loader.loadTestsFromTestCase(RuleTestTest))
     return suite
 
 

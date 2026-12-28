@@ -18,7 +18,7 @@ SCHEMA_PATH = os.path.join(SCRIPTS_DIR, "batch", "default-tables.sql")
 COLUMNS = ["law_group", "doc_group_seq", "rules_version", "location", "rules", "decision_notes", "key_topics", "speaker",
            "stance_quote", "principle_quote"]
 # Older reports sometimes add a comment after a rule, as in "10-HL (primary)"
-RULE_RE = re.compile(r"(\d+)\s*[-\u2010-\u2015\u2212]\s*(HL|LL)\b", re.IGNORECASE)
+RULE_RE = re.compile(r"(?<!\d)(\d+)\s*[-\u2010-\u2015\u2212]\s*(HL|LL)\b", re.IGNORECASE)
 
 spec = importlib.util.spec_from_file_location("verify_report", os.path.join(SCRIPTS_DIR, "verify-report.py"))
 verify = importlib.util.module_from_spec(spec)
@@ -26,15 +26,12 @@ spec.loader.exec_module(verify)
 
 
 def parse_rules(cell):
-    """Return ({rule number: 1 for HL or 0 for LL}, [entries that are not rules])."""
-    rules, rejected = {}, []
-    for entry in filter(None, (e.strip() for e in cell.split(","))):
-        match = RULE_RE.match(entry)
-        if match:
-            rules.setdefault(int(match.group(1)), int(match.group(2).upper() == "HL"))
-        else:
-            rejected.append(entry)
-    return rules, rejected
+    """Return ({rule number: 1 for HL or 0 for LL}, [text that is not a rule])."""
+    text = re.sub(r"\([^)]*\)", " ", cell)
+    rules = {}
+    for number, side in RULE_RE.findall(text):
+        rules.setdefault(int(number), int(side.upper() == "HL"))
+    return rules, [part.strip() for part in re.split(r"[,;/]", RULE_RE.sub(",", text)) if part.strip()]
 
 
 def extract_statements(evaluation, version):
@@ -47,7 +44,7 @@ def extract_statements(evaluation, version):
             continue
         rejected = parse_rules(cells[verify.RULES])[1]
         if rejected:
-            problems.append(f"{row['label']} has entries that are not rules: {', '.join(rejected)}")
+            problems.append(f"{row['label']} has text that is not a rule: {', '.join(rejected)}")
         statements.append((int(row["side"] == "HL"), row["n"], version, *cells[1:]))
     return statements, problems
 

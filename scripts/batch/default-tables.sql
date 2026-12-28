@@ -5,7 +5,8 @@
 -- 1. Evaluate (default)
 --    - eval_status: NULL/0 -> 1 (evaluating) -> 2 (evaluated) -> 8 (reviewing) -> 9 (reviewed)
 -- 2. Merge from another database
---    - eval_status: any finished status -> 3 (planned) -> 4 (merging) -> 5 (merged) -> 8 -> 9
+--    - eval_status: any finished status -> 4 (merging) -> 5 (merged) -> 8 -> 9 (3, merge planned, is from older versions)
+--    - merged_from lists the file names of the databases merged in so far, separated by ";", so that none is merged twice
 -- 3. Drafts
 --    - eval_status: NULL/0 -> 6 (drafting) -> 7 (all drafts merged) -> 8 -> 9; ends at 7 when reviews are off
 --    - draft_status, for each draft endpoint: 0 -> 1 (evaluating) -> 2 (evaluated) -> 3 (reviewing) -> 4 (reviewed) -> 5 (merging) -> 6 (merged)
@@ -14,7 +15,7 @@
 
 -- rules_version is the version of the Distinction Rule Table that a report was made with, such as v2.0. Rule numbers mean
 -- different things in different major versions, so do not combine rows of v1 and v2 when counting by rule.
--- run-sqlite.py and db_stmt_extract.py add the rules_version and location columns to databases that lack them.
+-- run-sqlite.py and db_stmt_extract.py add the rules_version, merged_from and location columns to databases that lack them.
 
 CREATE TABLE IF NOT EXISTS documents (
     id INTEGER PRIMARY KEY AUTOINCREMENT, -- reference id, no meaning
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS documents (
     score REAL DEFAULT NULL,
     evaluation TEXT DEFAULT NULL,
     rules_version TEXT DEFAULT NULL,
+    merged_from TEXT DEFAULT NULL,
     -- eval_status: NULL/0=planned, 1=eval-in-progress, 2=eval-complete, 3=merge-planned, 4=merge-in-progress, 5=merge-complete, 6=drafts-in-progress, 7=drafts-complete, 8=review-in-progress, 9=review-complete
     eval_status INTEGER,
     type TEXT, -- book, scripture, speech, article, whitepaper, etc

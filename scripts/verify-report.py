@@ -39,6 +39,8 @@ DEFAULT_VERSION = "v1.0"
 
 VERSION_RE = re.compile(r"^\*\*Rule Table\*\*:\s*(v\d+(?:\.\d+)*)[ \t]*$", re.MULTILINE)
 RULE_RE = re.compile(r"(\d+)-(HL|LL)")
+LOCATION_RE = re.compile(r"(~?)L(\d+)(?:\s*[-\u2010-\u2015]\s*~?L?(\d+))?")
+PLACEHOLDER_RE = re.compile(r"(?:|-+|[\u2010-\u2015]+|n/?a|none\b.*|no .*(?:statements?|rows?)\b.*)", re.IGNORECASE)
 NOTE_RE = re.compile(r"(HL|LL)\s*\((\d+)\)\s*\+\s*(support|oppose)((?:\s*,\s*(?:test|tie|flipped|reported))*)\s*=\s*(HL|LL)\b")
 
 
@@ -88,10 +90,15 @@ def stamp_version(text, version):
 def split_row(line):
     """Split a table row on unescaped pipes, keeping empty cells. None if the line is not a table row."""
     line = line.strip()
-    if not line.startswith("|"):
-        return None
     cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)]
+    if not line.startswith("|"):  # Markdown allows rows without outer pipes
+        return cells if len(cells) > 3 else None
     return cells[1:-1] if cells[-1] == "" else cells[1:]
+
+
+def _is_placeholder(cells):
+    """True for a row such as '| (none) | | | |' that says a table is empty."""
+    return all(PLACEHOLDER_RE.fullmatch(cell.strip("*_() .\u2026")) for cell in cells)
 
 
 def _section(lines, heading):
@@ -120,9 +127,13 @@ def parse_report(text):
     spans = {h: _section(lines, h) for h in REQUIRED_HEADINGS}
     if not spans[HL_HEADING] or not spans[LL_HEADING]:
         raise ReportError("The report has no High Law Aligned or Low Law Aligned table")
-    rows = []
+    rows, placeholders = [], []
     for side, heading in (("HL", HL_HEADING), ("LL", LL_HEADING)):
-        for n, (i, cells) in enumerate(_data_rows(lines, spans[heading]), 1):
+        found = list(_data_rows(lines, spans[heading]))
+        if found and all(_is_placeholder(cells) for _, cells in found):
+            placeholders.extend(i for i, _ in found)
+            continue
+        for n, (i, cells) in enumerate(found, 1):
             rows.append({"side": side, "line": i, "cells": cells, "label": f"{side} row {n}", "n": n})
     topics = []
     if spans["## Key Topics"]:
@@ -130,7 +141,23 @@ def parse_report(text):
             match = re.match(r"\s*\d+\.\s+\*\*(.+?)\*\*", line)
             if match:
                 topics.append(match.group(1).strip().rstrip(":"))
-    return {"lines": lines, "spans": spans, "rows": rows, "topics": topics, "version": report_version(text)}
+    return {"lines": lines, "spans": spans, "rows": rows, "placeholders": placeholders, "topics": topics, "version": report_version(text)}
+
+
+def _stated_count(report, heading):
+    match = re.search(r"\((\d+) statements?\)", report["lines"][report["spans"][heading][0]])
+    return int(match.group(1)) if match else None
+
+
+def lost_rows(report):
+    """Return a message if a table has less than half of the rows its heading states, as when a model writes '(14 rows, unchanged)'."""
+    total = Counter(r["side"] for r in report["rows"])
+    for side, heading in (("HL", HL_HEADING), ("LL", LL_HEADING)):
+        stated = _stated_count(report, heading)
+        if stated and total[side] * 2 < stated:
+            return (f"'{heading}' says {stated} statements, but the table has {total[side]}, so rows seem to be missing. "
+                    "If none are, correct the number in the heading")
+    return ""
 
 
 def _row_topics(row):
@@ -223,12 +250,15 @@ def _words(text):
 class SourceText:
     """The evaluated text, searchable by quote."""
 
-    def __init__(self, text):
+    def __init__(self, text, keep_numbers=True):
         self.text, self.starts, self.lines = " ", [], []
+        self.unnumbered = SourceText(text, keep_numbers=False) if keep_numbers else None
         for n, line in enumerate(text.split("\n"), 1):
-            label = re.match(r"L(\d{3,})(?:\s|$)", line)
+            label = re.match(r"L(\d{3,}):?(?:\s|$)", line)
             if label:
                 n, line = int(label.group(1)), line[label.end():]
+            if not keep_numbers:  # so that a quote can run from one verse into the next
+                line = re.sub(r"^\s*(?:\d+:)?\d+[.)]?\s+", "", line)
             words = _words(line)
             if words:
                 self.starts.append(len(self.text))
@@ -249,7 +279,7 @@ class SourceText:
             if end != -1:
                 found.append(self.lines[bisect_right(self.starts, start + 1) - 1])
             start = self.text.find(pieces[0], start + 1)
-        return found
+        return found or (self.unnumbered.find(quote) if self.unnumbered else [])
 
 
 def _check_quotes(row, source):
@@ -268,10 +298,11 @@ def _check_quotes(row, source):
                 issues.append(f"{row['label']}: {name} is not in the source text: {quote[:80]}")
             elif column == STANCE:
                 lines = lines or where
-    location = re.match(r"(~?)L(\d+)", row["cells"][LOCATION])
+    location = LOCATION_RE.match(row["cells"][LOCATION])
     if location and lines:
-        slack = 5 if location.group(1) else 1
-        if min(abs(n - int(location.group(2))) for n in lines) > slack:
+        slack, first = 5 if location.group(1) else 1, int(location.group(2))
+        last = int(location.group(3) or first)
+        if not any(first - slack <= n <= last + slack for n in lines):
             issues.append(f"{row['label']}: location is {row['cells'][LOCATION]}, but the Stance Quote is at L{lines[0]:03d}")
     return issues
 
@@ -288,11 +319,11 @@ def _check_numbers(report, total, by_topic):
     issues, lines, spans = [], report["lines"], report["spans"]
     hl, ll = total["HL"], total["LL"]
     for heading, count in ((HL_HEADING, hl), (LL_HEADING, ll)):
-        stated = re.search(r"\((\d+) statements?\)", lines[spans[heading][0]])
-        if not stated:
+        stated = _stated_count(report, heading)
+        if stated is None:
             issues.append(f"'{heading}' has no '(N statements)' count")
-        elif int(stated.group(1)) != count:
-            issues.append(f"'{heading}' says {stated.group(1)}, but the table has {count} rows")
+        elif stated != count:
+            issues.append(f"'{heading}' says {stated}, but the table has {count} rows")
 
     score = calc_score(hl, ll)
     if spans[SUMMARY_HEADING]:
@@ -374,9 +405,9 @@ def verify(text, source=None, skill_path=SKILL_PATH):
             words = len(cells[column].split())
             if words > MAX_QUOTE_WORDS:
                 issues.append(f"{label}: {COLUMNS[column]} is {words} words, the limit is {MAX_QUOTE_WORDS}")
-        key = (cells[LOCATION], _words(cells[STANCE]))
+        key = (cells[LOCATION], _words(cells[STANCE]), _words(cells[PRINCIPLE]))
         if key in seen:
-            issues.append(f"{label}: same Stance Quote and Location as {seen[key]}")
+            issues.append(f"{label}: same Location, Stance Quote and Principle Quote as {seen[key]}")
         seen.setdefault(key, label)
         for topic in _row_topics(row):
             topic_use.add(topic)
@@ -417,8 +448,10 @@ def fix(text):
     missing = [h for h in REQUIRED_HEADINGS if not spans[h]]
     if missing:
         raise ReportError(f"Missing section: {', '.join(missing)}")
-    if not report["topics"]:
+    if report["rows"] and not report["topics"]:
         raise ReportError("The Key Topics list is empty")
+    if lost_rows(report):
+        raise ReportError(lost_rows(report))
     for row in report["rows"]:
         if len(row["cells"]) != len(COLUMNS):
             raise ReportError(f"{row['label']} has {len(row['cells'])} columns, should be {len(COLUMNS)}")
@@ -443,6 +476,8 @@ def fix(text):
     # Replace the later section first so the earlier line numbers stay valid
     for start, end, body in sorted([(*spans[SUMMARY_HEADING], summary), (*spans[SCORE_TABLE_HEADING], table)], reverse=True):
         lines[start + 1:end] = body
+    for i in sorted(report["placeholders"], reverse=True):  # the statement tables come before those sections
+        del lines[i]
     return "\n".join(lines)
 
 
